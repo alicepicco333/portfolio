@@ -11,8 +11,9 @@ import WorkExplorer from "../components/WorkExplorer";
 import InProgress from "../components/InProgress";
 import Archive from "../components/Archive";
 import Journey from "../components/Journey";
+import HydraPanel from "../components/HydraPanel";
 import portfolioData from "../data/portfolio.json";
-import { useIsomorphicLayoutEffect, byDateDesc } from "../utils";
+import { useIsomorphicLayoutEffect, byDateDesc, useMotionOn, usePrefersReducedMotion } from "../utils";
 
 // Finished work is shown in the work views; work in progress gets its own section.
 const FINISHED = ["Research and Design", "Design", "Research", "Live Coding"];
@@ -23,6 +24,31 @@ const Home = () => {
   const finished = projects.filter((p) => FINISHED.includes(p.category));
   const wip = projects.filter((p) => p.category === "Work in Progress");
   const archived = projects.filter((p) => p.category === "Archive");
+  const motionSetting = useMotionOn();
+  const reduced = usePrefersReducedMotion();
+
+  // smooth scrolling with Lenis, driven by the GSAP ticker (one loop) and kept in step with ScrollTrigger.
+  // Off with the motion switch, with reduced motion, and on touch screens, where native scrolling is better.
+  React.useEffect(() => {
+    if (!motionSetting || reduced || window.matchMedia("(pointer: coarse)").matches) return undefined;
+    let lenis = null;
+    let tick = null;
+    let alive = true;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!alive) return;
+      lenis = new Lenis({ lerp: 0.12, anchors: { offset: -64 } });
+      lenis.on("scroll", ScrollTrigger.update);
+      tick = (t) => lenis.raf(t * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    });
+    return () => {
+      alive = false;
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
+      gsap.ticker.lagSmoothing(500, 33);
+    };
+  }, [motionSetting, reduced]);
 
 
   useIsomorphicLayoutEffect(() => {
@@ -72,7 +98,10 @@ const Home = () => {
 
         <section id="about" aria-labelledby="about-title" className="scroll-mt-16 bg-olive px-4 py-16 text-white fu-gutter tablet:py-24">
           <div className="grid gap-x-8 gap-y-10 laptop:grid-cols-4">
-            <h2 id="about-title" className="fu-reveal fu-section-title">About</h2>
+            <div className="flex flex-col gap-8">
+              <h2 id="about-title" className="fu-reveal fu-section-title">About</h2>
+              <HydraPanel className="hidden max-w-[320px] laptop:flex" />
+            </div>
             <div className="flex flex-col gap-10 laptop:col-span-3">
               <p className="fu-reveal max-w-[980px] text-[28px] font-medium leading-[1.2] tracking-[-0.01em] tablet:text-phi2">{about.lead}</p>
               <div className="fu-reveal grid max-w-[980px] gap-6 text-[18px] leading-relaxed tablet:grid-cols-2">

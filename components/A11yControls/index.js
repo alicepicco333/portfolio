@@ -22,7 +22,23 @@ const A11yControls = ({ className = "", compact = false }) => {
     // the header and the accessibility page each have a copy, and the device can switch the theme
     const observer = new MutationObserver(sync);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion", "data-contrast", "data-theme"] });
-    return () => observer.disconnect();
+    // until the visitor picks a theme here, follow the device when it switches between light and dark
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const follow = () => {
+      let picked = null;
+      try {
+        picked = localStorage.getItem("ap-theme");
+      } catch (e) {}
+      if (picked) return;
+      const next = scheme.matches ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[next]);
+    };
+    scheme.addEventListener("change", follow);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener("change", follow);
+    };
   }, []);
 
   const toggleMotion = () => {

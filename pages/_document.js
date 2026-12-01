@@ -13,13 +13,13 @@ export default function Document() {
         {/* the browser bar takes the page colour; the script below switches it with the theme */}
         <meta name="theme-color" content="#D5D6DB" />
         {/* the visitor's settings before paint. The colour shuffle is gone: forget any palette saved earlier.
-            Theme: light for everyone, dark only when the visitor has picked it (the device setting is ignored). */}
+            Theme: the visitor's own pick, otherwise the device's light or dark setting. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
               'try{localStorage.removeItem("fu-palette");var h=document.documentElement,m=localStorage.getItem("ap-motion"),c=localStorage.getItem("ap-contrast");' +
               'if(!m&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)m="off";if(m)h.dataset.motion=m;if(c)h.dataset.contrast=c;' +
-              'var t=localStorage.getItem("ap-theme")==="dark"?"dark":"light";h.dataset.theme=t;' +
+              'var st=localStorage.getItem("ap-theme"),t=st==="dark"||st==="light"?st:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");h.dataset.theme=t;' +
               'var tc=document.querySelector(\'meta[name="theme-color"]\');if(tc)tc.content=t==="dark"?"#0E0E10":"#D5D6DB";' +
               '}catch(e){}',
           }}

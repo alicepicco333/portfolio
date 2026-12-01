@@ -386,8 +386,9 @@ html[data-contrast="high"] .skill-screen img { filter: grayscale(1) contrast(1.1
 .jr-era {
   transition: opacity 0.25s, border-color 0.25s;
 }
+/* ahead of "now": quieter, but still readable (ink at 60% on the page grey is about 5.6:1) */
 .jr-live .jr-item:not(.is-past) {
-  opacity: 0.15;
+  opacity: 0.6;
 }
 /* a project reached by keyboard reads in full even ahead of "now" */
 .jr-live .jr-item:focus-visible,
@@ -395,7 +396,7 @@ html[data-contrast="high"] .skill-screen img { filter: grayscale(1) contrast(1.1
   opacity: 1;
 }
 .jr-live .jr-era {
-  opacity: 0.4;
+  opacity: 0.6;
 }
 .jr-live .jr-era.is-on {
   opacity: 1;
@@ -419,3 +420,9 @@ html[data-contrast="high"] .project-theme { --olive: inherit; --olive-fill: inhe
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
+
+/* Lenis smooth scrolling (homepage, motion on): its recommended base rules */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }

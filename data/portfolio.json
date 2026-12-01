@@ -1374,6 +1374,7 @@
     },
     {
       "id": "18",
+      "tileMotion": "/videos/18-voice-test-loop.mp4",
       "title": "Glove, Visor, Rover",
       "description": "A speculative probe rover for gloved salvage workers on Proxima b: a glove squeeze, one hand and the voice steer it, and fixed rules overrule a local language model.",
       "introText": "A salvage worker in a sealed suit and thick gloves, his hands on a tool and his radio busy with the team, sends Junior, a probe rover, ahead with a squeeze, one hand and his voice, so he never has to walk up to a hazard himself. The setting is Proxima b as we imagined it: earlier inhabitants marked buried hazards in infrared that humans cannot see, and a fungus glows over them.",
@@ -1567,6 +1568,7 @@
     },
     {
       "id": "20",
+      "tileMotion": "/images/projects/unobravo/motion-splash.mp4",
       "title": "Unobravo Redesign",
       "description": "A research-led redesign of Unobravo's website and app that makes starting online therapy easier to understand, compare and trust.",
       "introText": "Unobravo connects people with therapists over video call. Its website tried to be a marketing page, a guide and an onboarding flow at once, and the app offered no explanation of the service at all. I redesigned both, from interviews to a tested Figma prototype. A concept redesign made for an HCI course; not affiliated with Unobravo.",

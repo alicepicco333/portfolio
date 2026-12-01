@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { NODES, RING, CLUSTERS, labelOf, skillsOfProject } from "../Graph/data";
 import Sigil from "../Sigil";
-import { categoryMeta, withBase, useIsomorphicLayoutEffect, usePrefersReducedMotion } from "../../utils";
+import { categoryMeta, withBase, useIsomorphicLayoutEffect, usePrefersReducedMotion, useMotionOn } from "../../utils";
 import { relaxRects, textWidth } from "../../utils/layout";
 import { scramble, drawIn, motionOn } from "../../utils/motion";
 import portfolioData from "../../data/portfolio.json";
@@ -57,7 +57,8 @@ function wheelLayout(projects, fs = 16) {
 
 // stillOnly: the grid always shows the still; the wheel card plays the loop unless motion is off
 const Media = ({ project, className = "", stillOnly = false, style }) => {
-  const reduced = usePrefersReducedMotion() || !motionOn();
+  const motionSetting = useMotionOn();
+  const reduced = usePrefersReducedMotion() || !motionSetting;
   const motion = project.tileMotion && !reduced && !stillOnly ? project.tileMotion : null;
   // homeCard: the homepage's graded copy of the card (design/grading); project pages keep true colour
   const still = project.homeCard || project.cardWebp || project.cardImage || project.imageSrc;
@@ -120,7 +121,8 @@ const IndexList = ({ projects }) => {
               const clip = i === at ? "inset(0 0 0 0)" : i < at ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)";
               return (
                 <div key={p.id} className="index-shot absolute inset-0" style={{ clipPath: clip, zIndex: i === at ? 2 : 1 }}>
-                  <Media project={p} stillOnly className="h-full w-full object-cover" />
+                  {/* only the row in view plays its loop; the others wait as stills */}
+                  <Media project={p} stillOnly={i !== at} className="h-full w-full object-cover" />
                 </div>
               );
             })}
