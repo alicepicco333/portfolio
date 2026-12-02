@@ -257,3 +257,6 @@
   .ob-stage { padding-top: 64px; } .ob-say { font-size: 20px; } .br-cols { font-size: 20px; } .br-foot nav { flex-wrap: wrap; }
   .ob-filter { gap: 8px 18px; flex-wrap: wrap; } .ob-filter button { font-size: 20px; }
 }
+
+.br-head p { margin: 0; font-size: 22px; font-weight: 500; }
+@media (max-width: 899px) { .br-head p { display: none; } .ob-say { order: -3; margin: 24px 0 0; } .ob-name { padding-top: 16px; } }

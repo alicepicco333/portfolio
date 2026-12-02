@@ -179,14 +179,14 @@ const Memes = (p) => (
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const EVERY = [
-  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.15], B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, say: "I write the visuals live, while the music plays." },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
   { id: "11", p: [-4.7, -0.6], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
   { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
   { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
-  { id: "0", p: [5.0, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
+  { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
   { id: "12", p: [-2.5, 1.35], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [2.6, 1.35], r: 0, s: 0.8, foot: [0, 1.2], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car, say: "It listens, and it stops when you make a fist." },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -579,8 +579,6 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         ))}
       </ul>
       <p className="sc-say">
-        HCI researcher and designer, Amsterdam.
-        <br />
         Open something, move it, or turn off the light.
       </p>
       <label className="sc-light">

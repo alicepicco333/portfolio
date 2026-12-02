@@ -262,7 +262,7 @@ const Objects = () => {
     <div id="top" className={`ob-page is-${view} min-h-screen bg-bone text-ink ${live ? "ob-moves" : ""}`}>
       <Seo title="Alice Picco, HCI researcher & designer" description={portfolioData.about.lead} />
       <header className="br-head">
-        <a href="#top">alice picco</a>
+        <p>HCI researcher and designer, Amsterdam</p>
         <nav aria-label="Main">
           <button type="button" aria-pressed={view === "list"} onClick={() => pick(view === "list" ? "objects" : "list")}>
             {view === "list" ? "objects" : "list"}
