@@ -121,7 +121,7 @@ export default function ProjectPage({ project, next }) {
         )}
 
         {p.summary?.brief && <Row title="The problem"><p>{p.summary.brief}</p></Row>}
-        {p.summary?.method && <Row title="What I did"><p>{p.summary.method}</p></Row>}
+        {p.summary?.method && <Row title={p.collaborators?.length ? "What we did" : "What I did"}><p>{p.summary.method}</p></Row>}
         {p.summary?.outcome && <Row title="The result"><p>{p.summary.outcome}</p></Row>}
         {p.decisions?.length > 0 && (
           <Row title="Key decisions">
@@ -157,7 +157,22 @@ export default function ProjectPage({ project, next }) {
           </Row>
         )}
         {!p.caseStudy && p.gallery === "deck" && p.gridImages.length > 0 && <Deck images={p.gridImages} title={p.title} />}
-        {!p.caseStudy && p.gallery === "sections" && p.gridImages.length > 0 && <PlateSections images={p.gridImages} title={p.title} />}
+        {!p.caseStudy && p.gallery === "sections" && p.gridImages.length > 0 && (
+          <>
+            {p.showSlides && p.gridImages.filter((im) => p.showSlides.some((n) => im.src.endsWith(n))).map((im) => (
+              <figure key={im.src} className="pj-wide pj-slide">
+                <a href={withBase(im.src)} target="_blank" rel="noreferrer" aria-label="Slide full size (opens in a new tab)">
+                  <img src={withBase(im.src)} alt="" loading="lazy" />
+                </a>
+                <figcaption>{im.caption}</figcaption>
+              </figure>
+            ))}
+            <details className="pj-more">
+              <summary>Show all {p.gridImages.length} slides</summary>
+              <PlateSections images={p.gridImages} title={p.title} />
+            </details>
+          </>
+        )}
         {plainGrid &&
           p.gridImages.map(({ src, caption }, k) => (
             <figure key={src} className="pj-wide">

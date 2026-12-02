@@ -1377,7 +1377,7 @@
       "tileMotion": "/videos/18-voice-test-loop.mp4",
       "title": "Glove, Visor, Rover",
       "description": "A speculative probe rover for gloved salvage workers on Proxima b: a glove squeeze, one hand and the voice steer it, and fixed rules overrule a local language model.",
-      "introText": "A salvage worker in a sealed suit and thick gloves, his hands on a tool and his radio busy with the team, sends Junior, a probe rover, ahead with a squeeze, one hand and his voice, so he never has to walk up to a hazard himself. The setting is Proxima b as we imagined it: earlier inhabitants marked buried hazards in infrared that humans cannot see, and a fungus glows over them.",
+      "introText": "Junior is a small robot that goes into danger so a person does not have to. You steer it with a glove, one open hand and your voice. We designed it for a science-fiction story: a salvage worker on the planet Proxima b, with full hands and hazards they cannot see. Then we built it, as an Arduino car and as a 3D rover you can try here.",
       "gridImages": [
         {
           "section": "Worldbuilding",
@@ -1465,7 +1465,7 @@
           "caption": "All sources from both presentations in one list, with a note on how every picture on these plates was made."
         }
       ],
-      "middleText": "What held up: every camera switch stops Junior first, and a work glove barely changed the gesture scores. Still open: a test with people who work in gloves rather than classmates, a wireless glove, a way home without drift, and consent for cloned voices.",
+      "middleText": "Junior always stops before the camera switches, and a work glove barely changed how well gestures were read. We still need to test it with people who wear gloves at work, build a wireless glove, and decide how to ask people for permission to clone their voice.",
       "highlightImage": "/images/projects/18-hl.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/18.jpg",
@@ -1488,28 +1488,28 @@
       "accent": "#2a6236",
       "accentHC": "#1f4d2b",
       "summary": {
-        "brief": "Salvage workers on Proxima b dig in sealed suits and thick gloves among hazards marked in infrared they cannot see, and checking a site means walking up to it.",
+        "brief": "A worker in a sealed suit and thick gloves has to check dangerous places. Their hands are busy and their radio is taken, so buttons and screens do not work.",
         "role": "A group project, in a team of four.",
-        "method": "A speculative world built on published research, a persona, weekly prototypes from a gesture car to the 3D Junior, and tests of the squeeze and gestures with three testers, plus logged response times.",
-        "outcome": "A prototype in two parts: the Arduino car, a two-hand gesture car that also takes voice commands, and the 3D Junior, which runs the whole system with one-hand gestures; a browser version is on this page.",
+        "method": "We built a prototype every week, from a car steered by gestures to the 3D rover. We tested the squeeze and the gestures with three people, and measured how fast Junior reacts.",
+        "outcome": "Two working parts: an Arduino car that follows two hands and spoken commands, and a 3D Junior that runs the whole system with one hand.",
         "stack": "Arduino, Python, MediaPipe, Whisper, Gemma 3 4B (Ollama), XTTS v2, force-sensitive resistor"
       },
       "facts": [
         [
           "0.38 s",
-          "median for a fixed-rule command such as “stop” (15 logged); speech recognition alone 0.25 s"
+          "to react to a fixed command such as “stop”"
         ],
         [
           "27 / 30",
-          "hard presses switched the camera; a natural grip did once in 40 (three testers)"
+          "hard squeezes were recognized"
         ],
         [
           "63 vs 64%",
-          "of gestures read in a work glove and bare-handed: 47 and 48 of 75, three testers"
+          "of gestures were read, with and without a work glove"
         ],
         [
           "Offline",
-          "speech, hand tracking and the language model all run on one laptop"
+          "everything runs on one laptop"
         ]
       ],
       "shows": "Multimodal input designed as relations between channels, with fixed limits on what a language model may decide, prototyped on a physical car and in a 3D world.",
@@ -1519,27 +1519,24 @@
       "rank": 2,
       "decisions": [
         {
-          "choice": "Narrow the whole suit to one rover and one glove.",
-          "why": "At the midterm the TAs said a whole suit “might be a lot”, and a rover keeps the worker away from the hazard: Junior goes up to it in his place.",
-          "result": "Hand, voice and squeeze each got a prototype of their own, week by week, before they were joined in the 3D Junior."
+          "choice": "One rover and one glove, instead of a whole suit.",
+          "why": "Our teachers said a whole suit might be too much. A rover also keeps the worker away from the danger."
         },
         {
-          "choice": "Fixed rules act before the language model, and the model never moves Junior.",
-          "why": "A command that goes through Gemma, like “check that one”, takes a median of 2.3 seconds (62 logged commands): too slow for an emergency.",
-          "result": "“Stop” works by voice, fist and squeeze, a driving hand cancels the autopilot, and the model only proposes which glow to check."
+          "choice": "“Stop” never waits for the AI.",
+          "why": "Going through the language model took about 2.3 seconds, too slow in an emergency. Fixed rules handle “stop”, and the AI can only suggest which spot to check."
         },
         {
-          "choice": "Let Junior speak in the cloned voices of the crew.",
-          "why": "After Sebeok's 1984 proposal to keep nuclear warnings alive by retelling them: Marvin could hear a warning in the voice of the teammate he lost.",
-          "result": "Built with XTTS v2: Junior answers three of us in our own voices, and anyone else in a blend of the three. A voice Marvin trusts also makes over-trust easier (Parasuraman & Riley, 1997)."
+          "choice": "Junior speaks in the cloned voices of the crew.",
+          "why": "The worker could hear a warning in a teammate’s voice. The risk is that a trusted voice makes people trust the robot too much."
         }
       ],
       "gallery": "sections",
       "tryIt": {
-        "title": "Try the 3D Junior",
+        "title": "Try it",
         "src": "/sim/junior/index.html",
         "poster": "/images/projects/18-try-poster.jpg",
-        "intro": "The 3D Junior, in your browser: drive it by keyboard or touch, or by hand and voice if you allow your webcam and microphone. Click a glowing patch to point at it; here the fixed rules pick the glow, without the language model.",
+        "intro": "Drive Junior with your keyboard or by touch. You can also use your hand and voice, if you allow the camera and microphone. Click a glowing patch to send Junior there.",
         "button": "Load the 3D Junior",
         "note": "About 4 MB, loaded when you press start. Camera and microphone are asked for only if you turn them on."
       },
@@ -1550,7 +1547,7 @@
         "poster": "/images/projects/18-voice-test-poster.jpg",
         "width": 464,
         "height": 832,
-        "caption": "A voice test of the Arduino car on 8 October 2026, filmed from above on a floor at home: setting a base, then moving, stopping, turning and reversing the car by voice, and sending it back to base.",
+        "caption": "The real car, filmed from above while it follows spoken commands.",
         "transcript": [
           "Set base.",
           "Move forward.",
@@ -1564,7 +1561,12 @@
         ],
         "captions": "/videos/18-voice-test.vtt",
         "loop": true
-      }
+      },
+      "showSlides": [
+        "18-p08.jpg",
+        "18-p12.jpg",
+        "18-p13.jpg"
+      ]
     },
     {
       "id": "20",
@@ -3112,7 +3114,24 @@
           ],
           "path": "/images/projects/unobravo/before-after/"
         },
-        "flowsNote": "The screens are in Italian, the language of Unobravo’s users and of the interviews and tests. The key text on each screen is translated under it."
+        "flowsNote": "The screens are in Italian, the language of Unobravo’s users and of the interviews and tests. The key text on each screen is translated under it.",
+        "show": [
+          "flows",
+          "pairs",
+          "motion",
+          "prototype",
+          "results"
+        ],
+        "showFlows": [
+          0,
+          3,
+          6
+        ],
+        "showMotion": [
+          1,
+          2,
+          3
+        ]
       },
       "date": "2026-03-08",
       "dateLabel": "2025 to 2026",

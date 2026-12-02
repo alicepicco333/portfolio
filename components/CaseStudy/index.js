@@ -245,6 +245,7 @@ export default function CaseStudy({ data, showStats = true }) {
     beforeAfterPairs,
   } = data;
 
+  const view0 = data.show;
   const [view, setViewState] = useState("all");
   useEffect(() => {
     if (!views) return undefined;
@@ -387,7 +388,7 @@ export default function CaseStudy({ data, showStats = true }) {
       <>
         <Lead>{data.flowsLead || "86 screens across seven flows, built from 34 components and 34 design tokens."}</Lead>
         {data.flowsNote && <p className="fu-meta max-w-[68ch] text-fieldgrey">{data.flowsNote}</p>}
-        {flows.map((f) => (
+        {flows.filter((_, i) => !data.showFlows || data.showFlows.includes(i)).map((f) => (
           <Figure key={f.src} {...f} />
         ))}
       </>
@@ -395,15 +396,9 @@ export default function CaseStudy({ data, showStats = true }) {
     pairs: ["design", beforeAfterPairs, "Before & after", () => <BeforeAfterPairs data={beforeAfterPairs} />],
     motion: ["design", motion.length > 0, "Motion", () => (
       <>
-        <Lead>
-          Motion makes the app feel alive without raising the pulse. The figures in every illustration sway on a slow
-          loop, every screen rises in with a short stagger, and moments that ask something of the user are acknowledged:
-          booking the first session ends with a check that springs in, and each finished questionnaire section blooms
-          one more petal until the Unobravo mark is whole. In the prototype, screens
-          morph into each other with gentle springs, the tab bar pill slides between tabs and answers pop when chosen.
-        </Lead>
-        <div className={`grid gap-8 tablet:grid-cols-2 ${motion.length === 4 ? "laptop:grid-cols-4" : "laptop:grid-cols-3"}`}>
-          {motion.map((m) => (
+        <Lead>Calm motion: figures sway slowly, the breathing circle guides you, and finishing a section makes a petal bloom.</Lead>
+        <div className={`grid gap-8 tablet:grid-cols-2 ${motion.length === 4 && !data.showMotion ? "laptop:grid-cols-4" : "laptop:grid-cols-3"}`}>
+          {motion.filter((_, i) => !data.showMotion || data.showMotion.includes(i)).map((m) => (
             <PhoneVideo key={m.src} {...m} />
           ))}
         </div>
@@ -517,6 +512,20 @@ export default function CaseStudy({ data, showStats = true }) {
   );
 
   const flexible = () => sections.map((section) => <FlexibleSection key={section.title} id={slug(section.title)} toc={toc} index={next()} section={section} />);
+
+  // a short version first, with everything else one click away
+  if (view0) {
+    const rest = order.filter((k) => !view0.includes(k));
+    return (
+      <div>
+        {view0.filter((k) => blocks[k][1]).map(renderBlock)}
+        <details className="pj-more">
+          <summary>Show the full research and design system</summary>
+          {rest.map(renderBlock)}
+        </details>
+      </div>
+    );
+  }
 
   return (
     <div>

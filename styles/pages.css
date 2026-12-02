@@ -94,3 +94,8 @@
 .pj-sec + .pj-wide { padding-top: var(--gap); }
 .pj-body > details:not([open]) { grid-column: 5 / -1; }
 @media (max-width: 899px) { .pj main .pj-body > p, .pj main .pj-sec > p { font-size: 20px; } .pj-sec > p { margin-top: 0; } }
+
+.pj-more { padding: var(--gap) 0 0; }
+.pj-more > summary { margin: 0 var(--pad); width: max-content; max-width: 100%; min-height: 48px; cursor: pointer; font-size: clamp(22px, 1.75vw, 28px); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.pj-more > summary:hover { color: rgb(var(--olive)); }
+.pj-slide:first-of-type { padding-top: var(--gap); }

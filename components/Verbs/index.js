@@ -6,7 +6,10 @@ import { useMotionOn, usePrefersReducedMotion } from "../../utils";
 // The five steps of the work, each acting out its own meaning. Each letter keeps its place in the line (the outer
 // span); only the inner one moves. The loop runs while a word is on screen; without motion the words are still.
 const ORDER = [4, 7, 1, 6, 3, 0, 5, 2, 8];
-const out = (v) => 1 - (1 - Math.max(0, Math.min(1, v))) ** 4;
+const glide = (v) => {
+  const x = Math.max(0, Math.min(1, v));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+};
 
 const Verb = ({ word, text, projects, live, short }) => {
   const row = useRef(null);
@@ -19,6 +22,7 @@ const Verb = ({ word, text, projects, live, short }) => {
       ins.forEach((n, i) => {
         n.style.transform = "";
         n.style.color = "";
+        n.style.opacity = "";
         n.firstChild.nodeValue = word[i];
       });
     reset();
@@ -28,39 +32,54 @@ const Verb = ({ word, text, projects, live, short }) => {
     let t0 = -1;
     let px = null;
     let over = 0;
+    let clock = 0;
     let last = 0;
     let boxes = [];
     const measure = () => {
+      // digits are wider than letters: hold every letter's space so the word never shifts
+      if (word === "counting") {
+        if (clock > 0 && clock < 4.5) return;
+        slots.forEach((n) => {
+          n.style.width = "";
+        });
+        const em = parseFloat(getComputedStyle(line.current).fontSize);
+        const w = slots.map((n) => n.getBoundingClientRect().width / em);
+        slots.forEach((n, k) => {
+          n.style.width = `${w[k]}em`;
+        });
+      }
       boxes = slots.map((s) => [s.offsetLeft, s.offsetWidth]);
     };
+    // how close the pointer is to a letter: a wide soft hill that follows the pointer with a delay
+    let soft = 0;
+    const near = (i, wide) => over * Math.exp(-(((soft - boxes[i][0] - boxes[i][1] / 2) / wide) ** 2));
     const acts = {
       listening: (n, i, t) => {
-        const near = px === null ? 0 : Math.max(0, 1 - Math.abs(px - boxes[i][0] - boxes[i][1] / 2) / 420);
-        n.style.transform = `translateY(${Math.sin(t * 5.5 - i * 0.85) * (0.025 + near * 0.13 + over * 0.03)}em)`;
+        n.style.transform = `translateY(${Math.sin(t * 1.7 - i * 0.6) * (0.018 + near(i, 260) * 0.06)}em)`;
       },
       ordering: (n, i, t) => {
-        // every letter starts in another letter's place and finds its own
+        // out of order and back again, in one slow movement that starts and ends at rest
         const from = ORDER.filter((k) => k < word.length)[i] ?? i;
-        const k = out((t - 0.25 - i * 0.09) / 1.1);
-        const dx = (boxes[from][0] - boxes[i][0]) * (1 - k);
-        n.style.transform = `translate(${dx}px, ${Math.sin(k * Math.PI) * (i % 2 ? -0.35 : 0.22)}em) rotate(${(1 - k) * (i % 2 ? 14 : -18)}deg)`;
+        const k = t < 1.4 ? glide(t / 1.4) : 1 - glide((t - 1.7 - i * 0.07) / 1.7);
+        const dx = (boxes[from][0] - boxes[i][0]) * k;
+        n.style.transform = `translate(${dx}px, ${k * (1 - k) * (i % 2 ? -0.9 : 0.9)}em)`;
       },
       counting: (n, i, t) => {
-        const done = t > 0.5 + i * 0.22;
-        const c = done ? word[i] : String(Math.floor(t * 22 + i * 3) % 10);
+        // each letter fades through three numbers and back to itself
+        const ph = Math.max(0, Math.min(4, (t - 0.2 - i * 0.14) * 1.5));
+        const step = Math.floor(ph + 0.5);
+        const c = step === 0 || step >= 4 ? word[i] : String((i * 3 + step * 4) % 10);
         if (n.firstChild.nodeValue !== c) n.firstChild.nodeValue = c;
-        n.style.color = done ? "" : "rgb(var(--olive))";
+        n.style.opacity = String(Math.abs(Math.cos(ph * Math.PI)));
+        n.style.transform = c === word[i] ? "" : `scaleX(${Math.min(1, boxes[i][1] / (n.offsetWidth || 1))})`;
+        n.style.color = c === word[i] ? "" : "rgb(var(--olive))";
       },
       shaping: (n, i, t) => {
-        const near = px === null ? 0 : Math.max(0, 1 - Math.abs(px - boxes[i][0] - boxes[i][1] / 2) / 300);
-        const s = 1 + Math.sin(t * 1.6 + i * 0.7) * 0.05 + near * 0.5;
-        n.style.transform = `scale(${1 + near * 0.04}, ${s})`;
+        n.style.transform = `scaleY(${1 + Math.sin(t * 0.9 + i * 0.5) * 0.03 + near(i, 190) * 0.32})`;
       },
       playing: (n, i, t) => {
-        const b = (t * (1 + over * 0.6) + i * 0.17) % 1.9;
-        const hop = b < 0.6 ? Math.sin((b / 0.6) * Math.PI) : 0;
-        n.style.transform = `translateY(${-hop * (0.13 + over * 0.2)}em) rotate(${hop * (i % 2 ? 9 : -9)}deg)`;
-        n.style.color = over > 0.4 && hop > 0.2 ? "rgb(var(--olive))" : "";
+        const a = 0.035 + near(i, 260) * 0.09;
+        n.style.transform = `translateY(${-a * (1 + Math.sin(t * 1.5 + i * 1.1))}em) rotate(${Math.sin(t * 1.2 + i * 0.9) * (1.5 + near(i, 260) * 4)}deg)`;
       },
     };
     const act = acts[word];
@@ -70,7 +89,10 @@ const Verb = ({ word, text, projects, live, short }) => {
       if (t0 < 0) t0 = now;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      over += ((px === null ? 0 : 1) - over) * Math.min(1, dt * 6);
+      const here = px === null ? 0 : 1;
+      if (here) soft += (px - soft) * (over < 0.02 ? 1 : 1 - Math.exp(-dt * 5));
+      over += (here - over) * (1 - Math.exp(-dt * 3));
+      clock = (now - t0) / 1000;
       ins.forEach((n, i) => act(n, i, (now - t0) / 1000));
       if (seen && !document.hidden) raf = requestAnimationFrame(frame);
     };
@@ -83,7 +105,7 @@ const Verb = ({ word, text, projects, live, short }) => {
         seen = e.isIntersecting;
         if (seen && !was) {
           measure();
-          t0 = -1;
+          if (t0 < 0 || clock > 4.5 || clock === 0) t0 = word === "ordering" || word === "counting" ? -1 : t0;
           run();
         }
       },
@@ -94,8 +116,8 @@ const Verb = ({ word, text, projects, live, short }) => {
       px = e.clientX - line.current.getBoundingClientRect().left;
     };
     const enter = () => {
-      if (word === "ordering" || word === "counting") t0 = -1;
-      measure();
+      // play again, but never in the middle of a run
+      if ((word === "ordering" || word === "counting") && clock > 4.5) t0 = -1;
     };
     const leave = () => {
       px = null;
