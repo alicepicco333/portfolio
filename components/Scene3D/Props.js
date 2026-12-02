@@ -128,8 +128,8 @@ export const Label = ({ live, hot }) => {
   );
 };
 
-// Rijksmuseum: the halte prototype on a phone; screens swipe on
-const SCREENS = ["player", "host", "start"].map((n) => `/images/objects/halte-${n}.webp`);
+// Rijksmuseum: the group's Figma prototype on a phone; screens swipe on
+const SCREENS = [1, 2, 3, 4].map((n) => `/images/objects/rijks-${n}.webp`);
 export const HaltePhone = ({ live, hot }) => {
   const tex = useLoader(THREE.TextureLoader, SCREENS.map(withBase));
   tex.forEach((t) => {
@@ -161,10 +161,10 @@ export const HaltePhone = ({ live, hot }) => {
     s.t += dt * (hot ? 2 : 1);
     if (s.t > 3.2) {
       s.t = 0;
-      s.at = (s.at + 1) % 3;
+      s.at = (s.at + 1) % tex.length;
       mat.uniforms.k.value = 0;
       mat.uniforms.A.value = tex[s.at];
-      mat.uniforms.B.value = tex[(s.at + 1) % 3];
+      mat.uniforms.B.value = tex[(s.at + 1) % tex.length];
     }
     const k = Math.max(0, Math.min(1, (s.t - 2.75) / 0.45));
     mat.uniforms.k.value = 1 - (1 - k) ** 3;

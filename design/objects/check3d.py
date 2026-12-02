@@ -14,7 +14,7 @@ with sync_playwright() as p:
     for i, (n, dy) in enumerate((("Luki", -90), ("Teigetje", -90))):
         r = L(n); g.mouse.move(r["x"] + r["width"] / 2, r["y"] + dy); g.wait_for_timeout(1500); print("hover", n, g.locator(".sc-labels .is-on").all_inner_texts()); g.screenshot(path=f".next/h{i}.png")
     g.mouse.move(400, 830); g.wait_for_timeout(700)
-    r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 170
+    r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 125
     g.mouse.move(x, y); g.wait_for_timeout(600); g.mouse.down(); g.mouse.move(x + 90, y + 30, steps=8); g.mouse.up(); g.wait_for_timeout(1500); n = L("Glove"); print("drag", round(n["x"] - r["x"]), g.url)
     g.locator(".sc-reset").click(); g.wait_for_timeout(1200)
     r = L("Thesis"); g.mouse.click(r["x"] + r["width"] / 2, r["y"] - 70); g.mouse.move(800, 600); g.wait_for_timeout(2500); print("switch click night", g.locator(".sc-light input").input_value(), g.locator(".sc-stage").get_attribute("data-dark")); g.screenshot(path=".next/s4.png")

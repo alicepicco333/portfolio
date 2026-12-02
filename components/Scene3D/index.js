@@ -214,14 +214,14 @@ const Memes = (p) => (
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const THINGS = [
-  { id: "14", p: [2.75, -2.7], r: -0.16, s: 1, foot: [0, 0], up: 3.5, B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "14", p: [2.75, -2.7], r: -0.16, s: 1, foot: [0, 0], up: 3.7, B: Wall, say: "I write the visuals live, while the music plays." },
   { id: "22", p: [-2.55, -0.6], r: 0.14, s: 0.5, foot: [0, 0.3], B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
   { id: "11", p: [-4.5, -1.2], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
   { id: "20", p: [-0.75, -0.45], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
   { id: "17", p: [0.85, -0.45], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
-  { id: "0", p: [4.85, -0.5], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
+  { id: "0", p: [4.9, -1.2], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
   { id: "12", p: [-3.7, 2.2], r: 0.16, s: 0.82, foot: [0, 0.95], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [3.35, 1.75], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "18", p: [3.2, 1.85], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
   { id: "13", p: [-0.7, 2.15], r: -0.08, s: 1.05, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
 ];
 
