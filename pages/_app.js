@@ -1,4 +1,5 @@
 import "../styles/globals.css";
+import "../styles/objects.css";
 
 const App = ({ Component, pageProps }) => (
   <>

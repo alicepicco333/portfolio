@@ -1,0 +1,45 @@
+import React, { useEffect, useRef, useState } from "react";
+import { withBase } from "../../utils";
+
+// A phone playing app screens one after another: each clip runs once, then the next slides in.
+// The clips are upright (720 x 1556) and the phone keeps that shape, so nothing is cropped.
+const PhoneMockup = ({ clips, playing = true }) => {
+  const [at, setAt] = useState(0);
+  const els = useRef([]);
+  const count = clips.length;
+
+  useEffect(() => {
+    els.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === at && playing) {
+        v.currentTime = 0;
+        v.play().catch(() => {});
+      } else v.pause();
+    });
+  }, [at, playing]);
+
+  return (
+    <div className="phone-body" aria-hidden="true">
+      <div className="phone-screen">
+        {clips.map((c, i) => (
+          <video
+            key={c}
+            ref={(el) => {
+              els.current[i] = el;
+            }}
+            data-pos={i === at ? "now" : i === (at + count - 1) % count ? "before" : "next"}
+            src={withBase(c)}
+            poster={withBase(c.replace(".mp4", "-poster.jpg"))}
+            preload={i === at || i === (at + 1) % count ? "auto" : "none"}
+            muted
+            playsInline
+            tabIndex={-1}
+            onEnded={() => setAt((n) => (n === i ? (i + 1) % count : n))}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default PhoneMockup;
