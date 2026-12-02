@@ -9,10 +9,16 @@ with sync_playwright() as p:
     g = page(1440, 900); g.goto(U, wait_until="load"); g.wait_for_timeout(14000); g.screenshot(path=".next/s1.png")
     f = g.evaluate("new Promise(r=>{let n=0,t=performance.now();const k=()=>{n++;performance.now()-t>3000?r(n/3):requestAnimationFrame(k)};k()})"); print("fps software", round(f, 1), g.evaluate("(()=>{const c=document.createElement('canvas').getContext('webgl2');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)})()"))
     L = lambda n: g.locator(".sc-labels a", has_text=n).bounding_box()
-    r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 160
+    r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 190
     g.mouse.move(x, y); g.wait_for_timeout(1500); print("hover", g.locator(".sc-labels a.is-on").all_inner_texts())
     g.mouse.down(); g.mouse.move(x - 100, y + 60, steps=5); g.mouse.up(); g.wait_for_timeout(2500); n = L("Glove"); print("drag", round(n["x"] - r["x"]), round(n["y"] - r["y"]), g.url)
     g.screenshot(path=".next/s2.png"); g.locator(".sc-reset").click()
+    g.wait_for_timeout(1500)
+    c = L("Stolen"); g.mouse.move(560, 850); g.mouse.down(); g.mouse.move(160, 840, steps=10); g.wait_for_timeout(1500); g.screenshot(path=".next/s4.png"); g.mouse.up(); n = L("Stolen"); print("orbit moved bronze", round(n["x"] - c["x"]), g.url)
+    g.locator(".sc-reset").click(); g.wait_for_timeout(1500); print("back", round(L("Stolen")["x"] - c["x"]))
+    [g.locator(".sc-turn button").nth(1).click() for _ in range(6)]; g.wait_for_timeout(1800); g.screenshot(path=".next/s6.png"); g.locator(".sc-reset").click(); g.wait_for_timeout(1500)
+    g.mouse.move(700, 500); g.mouse.wheel(0, 420); g.wait_for_timeout(1500); print("scroll over scene", g.evaluate("scrollY")); g.screenshot(path=".next/s5.png")
+    g.evaluate("document.getElementById('about').scrollIntoView()"); g.wait_for_timeout(1500); print("page height", g.evaluate("document.body.scrollHeight")); g.evaluate("scrollTo(0,0)"); g.wait_for_timeout(1500)
     g.locator(".sc-labels a", has_text="Meme").focus(); g.keyboard.press("ArrowRight"); g.wait_for_timeout(1200); print("reset button after key", g.locator(".sc-reset").count())
     g.keyboard.press("Enter"); g.wait_for_timeout(6000); print("open", g.url); g.close()
     g = page(1440, 900, color_scheme="dark", reduced_motion="reduce"); g.goto(U); g.wait_for_timeout(9000); g.screenshot(path=".next/s3.png"); g.close()

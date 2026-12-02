@@ -3,11 +3,17 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Seo from "../components/Seo";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
+import About from "../components/About";
+import Journey from "../components/Journey";
+import Archive from "../components/Archive";
 import PhoneMockup from "../components/PhoneMockup";
 import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
-import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
+import { withBase, byDateDesc, useMotionOn, usePrefersReducedMotion } from "../utils";
 
 // the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
 const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false });
@@ -295,6 +301,12 @@ const Objects = () => {
       ob.disconnect();
     };
   }, []);
+  const all = useMemo(() => [...portfolioData.projects].sort(byDateDesc), []);
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const t = setTimeout(() => ScrollTrigger.refresh(), 400);
+    return () => clearTimeout(t);
+  }, [view, three]);
   const pick = (v) => {
     setView(v);
     window.history.replaceState(window.history.state, "", v === "list" ? "#list" : window.location.pathname);
@@ -305,6 +317,7 @@ const Objects = () => {
       <Header />
       <main id="main-content" tabIndex={-1} className={live ? "ob-live" : ""}>
         <h1 className="sr-only">Alice Picco, HCI researcher and designer</h1>
+        <section id="work" aria-label="Work" className={`ob-work scroll-mt-16 is-${view}`}>
         <div className="ob-switch" role="group" aria-label="View the work as">
           {["objects", "list"].map((v) => (
             <button key={v} type="button" aria-pressed={view === v} onClick={() => pick(v)}>
@@ -319,7 +332,12 @@ const Objects = () => {
         ) : (
           <Surface projects={portfolioData.projects} live={live} />
         )}
+        </section>
+        <About />
+        <Journey projects={all.filter((p) => p.category !== "Archive")} />
+        <Archive projects={all.filter((p) => p.category === "Archive")} />
       </main>
+      <Footer />
     </div>
   );
 };

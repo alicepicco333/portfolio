@@ -18,7 +18,8 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const { email, name } = data;
   const { pathname } = useRouter();
-  const onHome = pathname === "/";
+  const onHome = pathname === "/" || pathname === "/objects";
+  const home = pathname === "/objects" ? "/objects" : "/";
   const { active } = useActiveSection(onHome ? ["map", "work", "in-progress", "about", "journey", "contact"] : []);
   const current = (id) => (id === "contact" && pathname === "/contact") || (onHome && id !== "contact" && (active === id || (id === "work" && active === "in-progress")));
   // at rest (the page at its top) the header has no rule under it; the rule comes in once the page scrolls
@@ -47,7 +48,7 @@ const Header = () => {
             return (
               <Link
                 key={s.id}
-                href={s.href || `/#${s.id}`}
+                href={s.href || `${home}#${s.id}`}
                 aria-current={on ? (s.href ? "page" : "location") : undefined}
                 className={`py-1 underline-offset-[7px] transition-colors duration-150 hover:text-olive ${on ? "underline decoration-2" : ""}`}
               >
@@ -76,7 +77,7 @@ const Header = () => {
       {open && (
         <nav id="mobile-menu" className="border-t border-ink bg-bone px-4 pb-6 tablet:hidden" aria-label="Mobile">
           {SECTIONS.map((s) => (
-            <Link key={s.id} href={s.href || `/#${s.id}`} onClick={() => setOpen(false)} className="block border-b border-ink/20 py-4 text-[32px] font-semibold tracking-[-0.02em]">
+            <Link key={s.id} href={s.href || `${home}#${s.id}`} onClick={() => setOpen(false)} className="block border-b border-ink/20 py-4 text-[32px] font-semibold tracking-[-0.02em]">
               {s.label}
             </Link>
           ))}
