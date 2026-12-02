@@ -146,3 +146,4 @@
 .sc-turn, .sc-reset, .ob-switch button:not([aria-pressed="true"]) { color: rgb(var(--ink)); }
 
 .sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
+.sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }

@@ -86,8 +86,8 @@ const Body = ({ kind, project, live }) => {
   if (kind === "poster") return <div className="ob-poster">{img(`${O}poster.webp`)}</div>;
   return (
     <div className="ob-card">
-      <span>Collective Decisions in Shared Spaces</span>
-      <i>MSc thesis, in progress</i>
+      <span>Collective Decision Making in Shared Spaces</span>
+      <i>In progress</i>
     </div>
   );
 };

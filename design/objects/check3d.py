@@ -17,9 +17,9 @@ with sync_playwright() as p:
     r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 125
     g.mouse.move(x, y); g.wait_for_timeout(600); g.mouse.down(); g.mouse.move(x + 90, y + 30, steps=8); g.mouse.up(); g.wait_for_timeout(1500); n = L("Glove"); print("drag", round(n["x"] - r["x"]), g.url)
     g.locator(".sc-reset").click(); g.wait_for_timeout(1200)
-    r = L("Thesis"); g.mouse.click(r["x"] + r["width"] / 2, r["y"] - 70); g.mouse.move(800, 600); g.wait_for_timeout(2500); print("switch click night", g.locator(".sc-light input").input_value(), g.locator(".sc-stage").get_attribute("data-dark")); g.screenshot(path=".next/s4.png")
+    r = L("Collective"); g.mouse.click(r["x"] + r["width"] / 2, r["y"] - 70); g.mouse.move(800, 600); g.wait_for_timeout(2500); print("switch click night", g.locator(".sc-light input").input_value(), g.locator(".sc-stage").get_attribute("data-dark")); g.screenshot(path=".next/s4.png")
     g.locator(".sc-light input").fill("0.5"); g.wait_for_timeout(1500); g.screenshot(path=".next/s5.png"); g.locator(".sc-light input").fill("0")
-    r = L("Thesis"); print("after switch", g.url); g.screenshot(path=".next/h2.png")
+    r = L("Collective"); print("after switch", g.url); g.screenshot(path=".next/h2.png")
     for _ in range(6): g.locator(".sc-turn button").nth(1).click()
     g.wait_for_timeout(1800); g.screenshot(path=".next/s6.png"); g.locator(".sc-reset").click(); g.wait_for_timeout(1000)
     g.locator(".sc-labels a", has_text="Meme").focus(); g.keyboard.press("Enter"); g.wait_for_timeout(5000); print("open", g.url); g.close()

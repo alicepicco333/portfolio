@@ -179,14 +179,14 @@ const Memes = (p) => (
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const THINGS = [
-  { id: "14", p: [2.95, -2.4], r: -0.16, s: 1, foot: [0, 0], up: 3.7, B: Wall, say: "I write the visuals live, while the music plays." },
-  { id: "22", p: [-2.8, -0.6], r: 0.14, s: 0.5, foot: [0, 0.3], B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
-  { id: "11", p: [-4.75, -0.6], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "14", p: [2.95, -2.2], r: -0.16, s: 1, foot: [0, 0], up: 3.7, B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "22", p: [-3.55, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 1.16, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
+  { id: "11", p: [-4.5, -0.5], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
   { id: "20", p: [-0.95, -0.6], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
   { id: "17", p: [0.75, -0.6], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-1.15, 2.2], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [2.5, 1.9], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "12", p: [-2.3, 1.75], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "18", p: [2.45, 1.6], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
 ];
 
 const LIMIT = 1.15; // how far the scene turns each way: past this you would see plain backs
@@ -198,7 +198,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   const lift = useRef(0);
   const tilt = useRef(null);
   const sq = useRef(0);
-  const born = useRef(-0.25 - THINGS.indexOf(t) * 0.09);
+  const born = useRef(t.fixed ? 1 : -0.25 - THINGS.indexOf(t) * 0.09);
   const vel = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
@@ -206,8 +206,9 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   useEffect(() => {
     api.current[t.id] = {
       nudge: (x, z) => {
+        if (t.fixed) return;
         const c = (n, a, b) => Math.max(a, Math.min(b, n));
-        pos.current = [c(pos.current[0] + x, -6, 6), c(pos.current[1] + z, -4, 3.3)];
+        pos.current = [c(pos.current[0] + x, -6, 6), c(pos.current[1] + z, -2.8, 3.3)];
         api.current.moved();
         invalidate();
       },
@@ -234,7 +235,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       if (b >= 0.55 && sq.current === 0) sq.current = 1;
     } else {
       o.visible = true;
-      o.position.set(ease(ox, x, dt, k), ease(o.position.y, lift.current + (hot && live && !lift.current ? 0.07 : 0), dt, k), ease(o.position.z, z, dt, k));
+      o.position.set(ease(ox, x, dt, k), ease(o.position.y, lift.current + (hot && live && !t.fixed && !lift.current ? 0.07 : 0), dt, k), ease(o.position.z, z, dt, k));
     }
     vel.current = ease(vel.current, lift.current ? (o.position.x - ox) / Math.max(dt, 0.004) : 0, dt, 8);
     tilt.current.rotation.z = live ? Math.max(-0.35, Math.min(0.35, -vel.current * 0.035)) : 0;
@@ -268,11 +269,12 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     const move = (ev) => {
       if (!far && Math.hypot(ev.clientX - start[0], ev.clientY - start[1]) < 6) return;
       far = true;
+      if (t.fixed) return;
       api.current.dragging = true;
       lift.current = 0.28;
       if (on(ev)) {
         const c = (n, a, b) => Math.max(a, Math.min(b, n));
-        pos.current = [c(hit.x + grab[0], -6, 6), c(hit.z + grab[1], -4, 3.3)];
+        pos.current = [c(hit.x + grab[0], -6, 6), c(hit.z + grab[1], -2.8, 3.3)];
         api.current.moved();
         invalidate();
       }
@@ -281,7 +283,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
-      if (far) {
+      if (far && !t.fixed) {
         api.current.dust = [...pos.current];
         sq.current = 1;
       }
@@ -491,7 +493,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
   };
-  // the switch switches; everything else opens. Its name opens the thesis.
+  // the switch switches; everything else opens. Its name opens the project.
   api.current.press = (id) => (id === "22" ? setNight(api.current.night > 0.5 ? 0 : 1) : api.current.open(id));
   const key = (e, id) => {
     const s = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, -0.3], ArrowDown: [0, 0.3] }[e.key];
@@ -519,6 +521,15 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[60, 40]} />
           <shadowMaterial opacity={0.26} />
+        </mesh>
+        {/* the back wall, with its skirting board */}
+        <mesh position={[0, 6, -3.52]} receiveShadow raycast={() => null}>
+          <planeGeometry args={[70, 12]} />
+          <shadowMaterial opacity={0.22} />
+        </mesh>
+        <mesh position={[0, 0.16, -3.48]} receiveShadow castShadow>
+          <boxGeometry args={[70, 0.32, 0.08]} />
+          <meshStandardMaterial color="#eeeef2" roughness={0.9} />
         </mesh>
         <Torch api={api} live={live} />
         <Dust api={api} live={live} />

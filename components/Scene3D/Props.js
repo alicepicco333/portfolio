@@ -179,7 +179,7 @@ export const HaltePhone = ({ live, hot }) => {
   );
 };
 
-// The thesis: the light switch of a shared room. Clicking it turns the light on or off for everyone; the dots are
+// Collective Decision Making in Shared Spaces: the light switch of a shared room. Clicking it turns the light on or off for everyone; the dots are
 // the people in the room, and some (amber) are uncomfortable either way. Never who.
 const CROWD = Array.from({ length: 12 }, (_, i) => i);
 export const Switch = ({ live, hot, api }) => {
@@ -198,12 +198,7 @@ export const Switch = ({ live, hot, api }) => {
   });
   return (
     <>
-      {/* a piece of the wall it belongs to */}
-      <mesh position={[0, 1.3, -0.14]} castShadow receiveShadow>
-        <boxGeometry args={[2.3, 2.6, 0.26]} />
-        <meshStandardMaterial color="#ecedf0" roughness={0.95} />
-      </mesh>
-      <group position={[0, 1.5, 0]}>
+      <group position={[0, 3.1, 0]}>
         <mesh geometry={body} castShadow>
           <meshStandardMaterial color="#fbfbfc" roughness={0.35} />
         </mesh>
@@ -217,7 +212,7 @@ export const Switch = ({ live, hot, api }) => {
           </mesh>
         </group>
       </group>
-      <group ref={dots} position={[-0.77, 0.42, 0.005]}>
+      <group ref={dots} position={[-0.77, 2.05, 0.005]}>
         {CROWD.map((i) => (
           <mesh key={i} position={[i * 0.14, 0, 0]}>
             <circleGeometry args={[0.048, 20]} />
