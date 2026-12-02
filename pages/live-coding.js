@@ -36,7 +36,7 @@ const LiveCoding = ({ items }) => (
         <p className="pj-lead">I write code in front of people, and the code makes the pictures. Everyone can see it change.</p>
       </div>
       {items.map((p) => (
-        <article key={p.id} className="lc">
+        <div key={p.id} className="lc">
           <section className="pj-sec">
             <h2 className="pj-h2">{p.title}</h2>
             <div className="pj-body">
@@ -59,7 +59,7 @@ const LiveCoding = ({ items }) => (
               <img src={withBase(p.image)} alt="" loading="lazy" />
             )}
           </figure>
-        </article>
+        </div>
       ))}
     </main>
     <Footer />
