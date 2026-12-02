@@ -4,6 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Seo from "../components/Seo";
 import A11yControls from "../components/A11yControls";
+import BigText from "../components/BigText";
 import PhoneMockup from "../components/PhoneMockup";
 import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
@@ -126,7 +127,7 @@ const Surface = ({ projects, live }) => {
           </Link>
         );
       })}
-      <p className="ob-name" aria-hidden="true">alice picco</p>
+      <BigText className="ob-name" by="letter" text="alice picco" live={live} />
       <p className="ob-say">HCI researcher and designer, Amsterdam.</p>
       {moved && (
         <button type="button" className="ob-reset" onClick={() => setPos({})}>
@@ -258,7 +259,7 @@ const Objects = () => {
     window.history.replaceState(window.history.state, "", v === "list" ? "#list" : window.location.pathname);
   };
   return (
-    <div id="top" className="ob-page min-h-screen bg-bone text-ink">
+    <div id="top" className={`ob-page is-${view} min-h-screen bg-bone text-ink ${live ? "ob-moves" : ""}`}>
       <Seo title="Alice Picco, HCI researcher & designer" description={portfolioData.about.lead} />
       <header className="br-head">
         <a href="#top">alice picco</a>
@@ -283,7 +284,7 @@ const Objects = () => {
         )}
         </section>
         <section id="about" aria-label="About" className="br-about">
-          <p className="br-big">{portfolioData.about.lead}</p>
+          <BigText className="br-big" text={portfolioData.about.lead} live={live} />
           <div className="br-cols">
             {portfolioData.about.paragraphs.map((t) => (
               <p key={t.slice(0, 20)}>{t}</p>
@@ -293,7 +294,7 @@ const Objects = () => {
         <section aria-label="How I work" className="br-how">
           {portfolioData.about.practice.map((p) => (
             <div key={p.title}>
-              <h2>{p.title}</h2>
+              <BigText as="h2" by="letter" text={p.title} live={live} />
               <p>{p.items}</p>
             </div>
           ))}
@@ -301,11 +302,16 @@ const Objects = () => {
       </main>
       <footer className="br-foot">
         <Link href="/contact" className="br-huge">
-          contact
+          <BigText as="span" by="letter" text="contact" live={live} />
         </Link>
         <div>
           <A11yControls compact />
-          <Link href="/accessibility">accessibility</Link>
+          <nav aria-label="Footer">
+            <a href="#top">top</a>
+            <a href="#about">about</a>
+            <Link href="/resume">cv</Link>
+            <Link href="/accessibility">accessibility</Link>
+          </nav>
         </div>
       </footer>
     </div>

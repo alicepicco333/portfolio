@@ -348,34 +348,63 @@ export const Dust = ({ api, live }) => {
   );
 };
 
-// the name, painted across the wall: ink by day, the blue by night
-export const Name = ({ api }) => {
-  const m = useRef();
-  const [x, t] = useMemo(() => canvasTex(4096, 1024), []);
+// the name on the wall: letters rise one by one, lean away from the pointer, and change with the light
+const NAME = "alice picco";
+const EM = 2.62;
+const GAP = -0.045;
+const NIGHTBLUE = new THREE.Color("#8c8cff");
+const INK = new THREE.Color("#0e0e10");
+const makeLetters = () => {
+  const P = 360;
+  const font = `600 ${P}px "Inter Tight", sans-serif`;
+  const [m] = canvasTex(8, 8);
+  m.font = font;
+  let x = 0;
+  const out = [...NAME].map((ch) => {
+    const w = m.measureText(ch).width / P;
+    const at = x + w / 2;
+    x += w + GAP;
+    if (ch === " ") return null;
+    const [c, t] = canvasTex(Math.ceil((w + 0.2) * P), Math.ceil(1.3 * P));
+    c.font = font;
+    c.fillStyle = "#fff";
+    c.fillText(ch, 0.1 * P, 0.95 * P);
+    return { ch, t, w: (w + 0.2) * EM, at };
+  });
+  const k = 12.5 / ((x - GAP) * EM);
+  return { k, list: out.filter(Boolean).map((l) => ({ ...l, x: (l.at - (x - GAP) / 2) * EM })) };
+};
+export const Name = ({ api, live }) => {
+  const [set, setSet] = useState(makeLetters);
+  const g = useRef();
+  const t = useRef(live ? -0.2 : 9);
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
-    const paint = () => {
-      x.clearRect(0, 0, 4096, 1024);
-      x.fillStyle = "#fff";
-      x.textAlign = "center";
-      x.font = '600 400px "Inter Tight", sans-serif';
-      x.letterSpacing = "-20px";
-      const w = x.measureText("alice picco").width;
-      x.font = `600 ${(400 * 4040) / w}px "Inter Tight", sans-serif`;
-      x.letterSpacing = `${(-20 * 4040) / w}px`;
-      x.fillText("alice picco", 2048, 790);
-      t.needsUpdate = true;
+    document.fonts.load('600 360px "Inter Tight"').then(() => {
+      setSet(makeLetters());
       invalidate();
-    };
-    paint();
-    document.fonts.load('600 400px "Inter Tight"').then(paint, paint);
-  }, [x, t, invalidate]);
-  const a = useMemo(() => new THREE.Color("#0e0e10"), []);
-  useFrame(() => m.current.color.copy(a).lerp(BLUE, Math.max(0, api.current.nightNow * 1.4 - 0.4)));
+    });
+  }, [invalidate]);
+  useFrame(({ pointer }, dt) => {
+    t.current += Math.min(dt, 0.05);
+    g.current.children.forEach((m, i) => {
+      const b = Math.max(0, Math.min(1, (t.current - i * 0.07) / 0.8));
+      const rise = (1 - (1 - b) ** 4 - 1) * 4;
+      const dx = m.userData.x * set.k * 0.15 - pointer.x;
+      const near = live ? Math.max(0, 1 - Math.abs(dx) / 0.28) * Math.max(0, Math.min(1, pointer.y * 1.6)) : 0;
+      m.position.y = ease(m.position.y, (live ? rise : 0) + near * 0.16, live ? dt : 1, 10);
+      m.rotation.z = ease(m.rotation.z, -Math.sign(dx) * near * 0.13, live ? dt : 1, 8);
+      m.material.color.copy(INK).lerp(NIGHTBLUE, Math.max(0, api.current.nightNow * 1.6 - 0.6));
+    });
+  });
   return (
-    <mesh position={[0, 2.62, -3.5]} raycast={() => null}>
-      <planeGeometry args={[13.1, 3.275]} />
-      <meshBasicMaterial ref={m} map={t} transparent depthWrite={false} toneMapped={false} />
-    </mesh>
+    <group ref={g} position={[0, 2.3, -3.5]} scale={set.k}>
+      {set.list.map((l, i) => (
+        <mesh key={i} position={[l.x, live ? -4 : 0, i * 0.002]} userData={{ x: l.x }} raycast={() => null}>
+          <planeGeometry args={[l.w, 1.3 * EM]} />
+          <meshBasicMaterial map={l.t} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
   );
 };

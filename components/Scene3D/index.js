@@ -179,14 +179,14 @@ const Memes = (p) => (
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const EVERY = [
-  { id: "14", p: [3.5, -2.3], r: -0.16, s: 0.62, foot: [0, 0.4], B: Wall, say: "I write the visuals live, while the music plays." },
-  { id: "22", p: [-2.75, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
-  { id: "11", p: [-4.6, -0.4], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
-  { id: "20", p: [-0.95, -0.3], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
-  { id: "17", p: [0.85, -0.3], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
-  { id: "0", p: [5.0, -0.4], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-2.35, 1.5], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [2.6, 1.5], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.15], B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
+  { id: "11", p: [-4.7, -0.6], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
+  { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
+  { id: "0", p: [5.0, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
+  { id: "12", p: [-2.5, 1.35], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "18", p: [2.6, 1.35], r: 0, s: 0.8, foot: [0, 1.2], B: Car, say: "It listens, and it stops when you make a fist." },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -352,9 +352,9 @@ const Rig = ({ live, api, going }) => {
       q.lean += ((live ? pointer.x * 0.1 * calm : 0) - q.lean) * k * 0.4;
       q.rise += ((live ? pointer.y * 0.5 * calm : 0) - q.rise) * k * 0.4;
       const w = q.yaw + q.lean + q.sc * 0.55;
-      const R = (11.3 + q.sc * 2) * far;
+      const R = (11.9 + q.sc * 2) * far;
       camera.position.set(Math.sin(w) * R, (5.0 + q.rise + q.pitch + q.sc * 6) * far, Math.cos(w) * R);
-      look.current.set(0, 1.0 - q.sc * 0.4, 0);
+      look.current.set(0, 1.42 - q.sc * 0.4, 0);
       a.yawNow = w;
     }
     camera.lookAt(look.current);
@@ -388,7 +388,11 @@ const Light = ({ api, live, stage }) => {
     sun.current.color.setRGB(1 - Math.min(1, n * 1.6) * 0.45, 1 - Math.min(1, n * 1.6) * 0.42, 1);
     sky.current.intensity = 0.42 + day * 1.7;
     const dark = n > 0.62;
-    if (stage.current && stage.current.dataset.dark !== String(dark)) stage.current.dataset.dark = String(dark);
+    if (stage.current && stage.current.dataset.dark !== String(dark)) {
+      stage.current.dataset.dark = String(dark);
+      const page = stage.current.closest(".ob-page");
+      if (page) page.dataset.dark = String(dark);
+    }
   });
   return (
     <>
@@ -457,6 +461,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   // render only while the scene is on screen; the page's scroll moves the camera
   useEffect(() => {
     const el = stage.current;
+    const page = el.closest(".ob-page");
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
     io.observe(el);
     const read = () => {
@@ -466,6 +471,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     window.addEventListener("scroll", read, { passive: true });
     return () => {
       io.disconnect();
+      if (page) delete page.dataset.dark;
       window.removeEventListener("scroll", read);
     };
   }, []);
@@ -526,7 +532,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <planeGeometry args={[60, 40]} />
           <shadowMaterial opacity={0.26} />
         </mesh>
-        {!only && <Name api={api} />}
+        {!only && <Name api={api} live={live} />}
         {/* the back wall, with its skirting board */}
         <mesh visible={!only} position={[0, 6, -3.52]} receiveShadow raycast={() => null}>
           <planeGeometry args={[70, 12]} />
