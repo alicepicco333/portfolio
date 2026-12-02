@@ -37,16 +37,15 @@ const THINGS = [
   { id: "18", x: 66, y: 72, w: 24, pic: "car" },
   { id: "20", x: 44, y: 42, w: 14, phone: true },
   { id: "0", x: 90, y: 40, w: 11, pic: "bronze" },
-  { id: "12", x: 24, y: 72, w: 17, memes: true },
+  { id: "12", x: 24, y: 72, w: 17, pic: "memes" },
   { id: "11", x: 11, y: 36, w: 14, pic: "tag" },
   { id: "17", x: 59, y: 32, w: 11, pic: "rijks" },
-  { id: "14", x: 76, y: 28, w: 17, pic: "screen" },
+  { id: "14", x: 76, y: 28, w: 17, pic: "screen", name: "Live coding", to: "/live-coding" },
   { id: "22", x: 27, y: 30, w: 8, pic: "switch" },
 ];
 
 const Body = ({ t, live }) => {
   if (t.phone) return <PhoneMockup clips={PHONE} playing={live} />;
-  if (t.memes) return <div className="ob-memes">{["troll", "pepe", "gusta", "doge"].map((m) => <span key={m}>{img(`${O}meme-${m}.webp`)}</span>)}</div>;
   return img(`${O}flat-${t.pic}.webp`);
 };
 
@@ -112,7 +111,7 @@ const Surface = ({ projects, live }) => {
         return (
           <Link
             key={t.id}
-            href={`/projects/${t.id}`}
+            href={t.to || `/projects/${t.id}`}
             className={`ob-thing ob-k-${t.pic || "other"}`}
             style={{ "--x": `${x}%`, "--y": `${y}%`, "--w": `${t.w}cqw`, "--r": "0deg" }}
             draggable={false}
@@ -128,7 +127,7 @@ const Surface = ({ projects, live }) => {
               <Body t={t} live={live} />
             </span>
             <span className="ob-label">
-              {short(p)}
+              {t.name || short(p)}
               {p.category === "Work in Progress" && <em>in progress</em>}
             </span>
           </Link>

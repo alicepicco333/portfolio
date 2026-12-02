@@ -111,3 +111,7 @@
 @keyframes ba-in { from { opacity: 0; } }
 .ob-moves .ba-phone img { animation: ba-in 350ms ease-out; }
 @media (max-width: 899px) { .pj main .pj-body > .ba { display: block; } .ba-tabs { flex-direction: row; flex-wrap: wrap; gap: 0 20px; margin-bottom: 20px; } .ba-tabs button { font-size: 20px; } .ba-panel { gap: 14px; } .ba-phone { border-width: 5px; border-radius: 24px; } .ba-phone img { border-radius: 19px; } }
+
+.lc + .lc { margin-top: calc(var(--gap) * 0.6); }
+.pj main .lc .pj-sec { padding-bottom: 40px; }
+.pj main .pj-body > .lc-meta { font-size: 20px; } .lc-meta a { margin-left: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } .lc-meta a:hover { color: rgb(var(--olive)); }

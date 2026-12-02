@@ -4,8 +4,8 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
-import { useBake } from "./bake";
-import { Dust, HaltePhone, Label, Name, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
+import { Hit, useBake } from "./bake";
+import { Dust, HaltePhone, Knit, Name, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -125,7 +125,7 @@ const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metaln
 const Wall = ({ live }) => {
   const g = useRef();
   useBake(g);
-  const tex = useClips([`${O}wall.mp4`], live, "/images/projects/14-g2.jpg");
+  const tex = useClips([`${O}wall.mp4`, `${O}wall2.mp4`], live, "/images/projects/14-g2.jpg");
   const W = 3.2;
   const H = 2.4;
   const Y = 2.0;
@@ -159,52 +159,85 @@ const Wall = ({ live }) => {
   );
 };
 
-// stickers stood up on little blocks; they hop when you point at them
-const Sticker = ({ name, pos, size, ry, live, hot, n }) => {
+// The Meme Ontology: a graph that floats over the table, with the stickers as its nodes. Edges turn with the graph;
+// the stickers keep facing you
+const NODES = [["troll", -1.05, 0.55, 0.15, 1.15], ["gusta", 0.95, 0.75, -0.25, 1.05], ["doge", 0.8, -0.75, 0.3, 0.95], ["pepe", -0.85, -0.7, -0.2, 1.05]];
+const DOTS = [[0, 0.05, 0.1], [0.05, 1.15, 0.2], [-1.75, -0.1, -0.3], [1.7, -0.05, 0.2], [0, -1.15, -0.25]];
+const AT = [...NODES.map((n) => [n[1], n[2], n[3]]), ...DOTS];
+const EDGES = [[0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [0, 6], [3, 6], [1, 7], [2, 7], [2, 8], [3, 8], [0, 3]];
+const MemeNode = ({ name, size, turn }) => {
   const map = useTex(`${O}meme-${name}.webp`);
   const g = useRef();
-  const w = size;
-  const h = (size * map.image.height) / map.image.width;
-  useFrame(({ clock }, dt) => {
-    const up = hot && live ? Math.abs(Math.sin(clock.elapsedTime * 6 + n * 0.9)) * 0.3 : 0;
-    g.current.position.y = ease(g.current.position.y, up, dt, 12);
+  useFrame(() => {
+    g.current.rotation.y = -turn.current;
   });
+  const h = (size * map.image.height) / map.image.width;
   return (
-    <group position={pos} rotation={[0, ry, 0]}>
-      <group ref={g}>
-        {[0, 1].map((i) => (
-          <mesh key={i} position={[0, h / 2 + 0.06, -i * 0.03]} castShadow={i === 0}>
-            <planeGeometry args={[w, h]} />
-            <meshStandardMaterial map={map} alphaTest={0.45} color={i ? "#d8d8de" : "#fff"} side={THREE.DoubleSide} roughness={0.6} />
-          </mesh>
-        ))}
-        <mesh position={[0, 0.05, 0]} castShadow>
-          <boxGeometry args={[w * 0.4, 0.1, 0.22]} />
-          <meshStandardMaterial color="#2b292e" />
-        </mesh>
-      </group>
+    <group ref={g}>
+      <mesh castShadow>
+        <planeGeometry args={[size, h]} />
+        <meshStandardMaterial map={map} alphaTest={0.45} side={THREE.DoubleSide} roughness={0.6} />
+      </mesh>
     </group>
   );
 };
-const Memes = (p) => (
-  <>
-    <Sticker {...p} name="troll" pos={[-0.62, 0, -0.25]} size={1.15} ry={0.25} n={0} />
-    <Sticker {...p} name="gusta" pos={[0.6, 0, -0.4]} size={1.05} ry={-0.1} n={1} />
-    <Sticker {...p} name="doge" pos={[0.75, 0, 0.5]} size={0.85} ry={-0.25} n={2} />
-    <Sticker {...p} name="pepe" pos={[-0.3, 0, 0.6]} size={0.95} ry={0.1} n={3} />
-  </>
-);
+const Memes = ({ live, hot }) => {
+  const g = useRef();
+  const net = useRef();
+  const turn = useRef(0);
+  useBake(net);
+  const bars = useMemo(
+    () =>
+      EDGES.map(([a, b]) => {
+        const p = new THREE.Vector3(...AT[a]);
+        const q = new THREE.Vector3(...AT[b]);
+        const d = q.clone().sub(p);
+        return { at: p.clone().add(q).multiplyScalar(0.5), len: d.length(), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()) };
+      }),
+    []
+  );
+  useFrame(({ clock }, dt) => {
+    const t = live ? clock.elapsedTime : 0;
+    turn.current = ease(turn.current, live ? Math.sin(t * 0.45) * 0.4 + (hot ? 0.7 : 0) : 0.2, live ? dt : 1, 3);
+    g.current.rotation.y = turn.current;
+    g.current.position.y = 1.5 + Math.sin(t * 0.9) * 0.07;
+  });
+  return (
+    <group ref={g} position={[0, 1.5, 0]}>
+      <group ref={net}>
+        {bars.map((b, i) => (
+          <mesh key={i} position={b.at} quaternion={b.q}>
+            <cylinderGeometry args={[0.022, 0.022, b.len, 8]} />
+            <meshStandardMaterial color="#1a1aff" />
+          </mesh>
+        ))}
+        {DOTS.map((d, i) => (
+          <mesh key={i} position={d}>
+            <sphereGeometry args={[i ? 0.1 : 0.15, 18, 14]} />
+            <meshStandardMaterial color="#1a1aff" />
+          </mesh>
+        ))}
+      </group>
+      {NODES.map(([name, x, y, z, size]) => (
+        <group key={name} position={[x, y, z + 0.22]}>
+          <MemeNode name={name} size={size} turn={turn} />
+        </group>
+      ))}
+      <Hit s={[3.6, 2.6, 1]} p={[0, 0, 0]} />
+    </group>
+  );
+};
 
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const EVERY = [
-  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", say: "I write the visuals live, while people watch." },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
-  { id: "11", p: [-4.7, -0.6], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "11", p: [-4.35, 0.15], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit, say: "I designed and built this Amsterdam label's website." },
   { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
   { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-2.5, 1.35], r: 0.16, s: 0.85, foot: [0, 1.0], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "12", p: [-2.45, 2.05], r: 0.16, s: 0.58, foot: [0, 0.5], B: Memes, say: "5,000 memes, and how each one changes." },
   { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car, say: "It listens, and it stops when you make a fist." },
 ];
 
@@ -222,6 +255,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   const sq = useRef(0);
   const born = useRef(t.fixed ? 1 : -0.1 - THINGS.indexOf(t) * 0.07);
   const vel = useRef(0);
+  const fell = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
 
@@ -249,7 +283,8 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     const ox = o.position.x;
     if (live && born.current < 1) {
       // each thing drops onto the surface, one after another
-      born.current = Math.min(1, born.current + Math.min(dt, 0.08) * 2);
+      if (!fell.current) fell.current = performance.now();
+      born.current = Math.min(1, -0.1 - THINGS.indexOf(t) * 0.07 + (performance.now() - fell.current) / 500);
       const b = Math.max(0, born.current);
       const hop = b < 0.55 ? 1 - (b / 0.55) ** 2 : Math.abs(Math.sin(((b - 0.55) / 0.45) * Math.PI)) * 0.06;
       o.position.set(x, hop * 5, z);
@@ -517,15 +552,16 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const [seen, setSeen] = useState(true);
   const [turning, setTurning] = useState(false);
   const [dpr, setDpr] = useState([1, 1.5]);
+  const url = (id) => EVERY.find((t) => t.id === id).to || `/projects/${id}`;
   api.current.moved = () => setMoved(true);
   api.current.open = (id) => {
     if (going) return;
     if (!live) {
-      router.push(`/projects/${id}`);
+      router.push(url(id));
       return;
     }
     setGoing(id);
-    setTimeout(() => router.push(`/projects/${id}`), 650);
+    setTimeout(() => router.push(url(id)), 650);
   };
   const poke = useRef(() => {});
   const setNight = (v) => {
@@ -646,7 +682,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
             }}
           >
             <a
-              href={withBase(`/projects/${t.id}/`)}
+              href={withBase(`${url(t.id)}/`)}
               className={hot === t.id ? "is-on" : ""}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -659,7 +695,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               onMouseEnter={() => setHot(t.id)}
               onMouseLeave={() => setHot(null)}
             >
-              {short(projects.find((p) => p.id === t.id))}
+              {t.name || short(projects.find((p) => p.id === t.id))}
               {projects.find((p) => p.id === t.id).category === "Work in Progress" && <em>in progress</em>}
               <small>{t.say}</small>
             </a>

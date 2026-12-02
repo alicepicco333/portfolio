@@ -30,6 +30,7 @@ const Footer = () => {
         <nav aria-label="Footer">
           <a href="#top">top</a>
           <Link href="/">work</Link>
+          <Link href="/live-coding">live coding</Link>
           <Link href="/resume">cv</Link>
           <Link href="/accessibility">accessibility</Link>
         </nav>

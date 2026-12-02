@@ -167,6 +167,11 @@ const Verb = ({ word, text, projects, live, short }) => {
               <Link href={`/projects/${p.id}`}>{short(p)}</Link>
             </li>
           ))}
+          {word === "playing" && (
+            <li>
+              <Link href="/live-coding">All live coding</Link>
+            </li>
+          )}
         </ul>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
@@ -11,8 +11,6 @@ export const useTex = (src) => {
   return t;
 };
 const BLUE = new THREE.Color("#1a1aff");
-const PALE = new THREE.Color("#9c9cff");
-const AMBER = new THREE.Color("#f08a00");
 const canvasTex = (w, h) => {
   const c = document.createElement("canvas");
   c.width = w;
@@ -39,94 +37,133 @@ export const faceGeo = (shape, w, h) => {
   return geo;
 };
 
-// Teigetje & Woelrat: a clothing label that plays the site's own loader (the tulip fills, the name follows)
-const TULIP = "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
-export const Label = ({ live, hot }) => {
-  const W = 1.5;
-  const H = 2.15;
-  const [x, tex] = useMemo(() => canvasTex(600, 860), []);
-  const path = useMemo(() => new Path2D(TULIP), []);
-  const t = useRef(live ? 0 : 9);
-  const was = useRef(false);
-  const g = useRef();
+// Teigetje & Woelrat: a folded knit with the woven label that closes their site sewn on it
+const YARN = ["#a53a22", "#14686f", "#1d1c1e", "#c9742c"];
+export const Knit = ({ live, hot }) => {
+  const lab = useRef();
   const invalidate = useThree((s) => s.invalidate);
-  const draw = (s) => {
-    const fill = Math.min(1, s / 1.3);
-    const name = Math.max(0, Math.min(1, (s - 1.3) / 0.6));
-    x.fillStyle = "#0c0c0d";
-    x.fillRect(0, 0, 600, 860);
-    x.save();
-    x.translate(300 - 60 * 2.5, 215);
-    x.scale(2.5, 2.5);
-    x.beginPath();
-    x.rect(0, 160 - 160 * fill, 120, 160);
-    x.clip();
-    x.fillStyle = "#fff";
-    x.fill(path, "evenodd");
-    x.restore();
-    x.globalAlpha = name;
-    x.fillStyle = "#fff";
-    x.textAlign = "center";
-    x.font = '400 62px "EB Garamond", Georgia, serif';
-    x.fillText("Teigetje&Woelrat®", 300, 720);
-    x.globalAlpha = 1;
-    tex.needsUpdate = true;
-  };
+  const knit = useMemo(() => {
+    // one repeat of the stitches, in stripes of their colours
+    const [x, t] = canvasTex(512, 1024);
+    const sw = 32;
+    const sh = 22;
+    for (let r = 0; r * sh < 1024; r++) {
+      const y = r * sh;
+      const band = [0, 0, 0, 1, 1, 2, 3, 2, 1, 1, 0, 0][Math.floor((r / 47) * 12) % 12];
+      x.fillStyle = "#17120f";
+      x.fillRect(0, y, 512, sh);
+      for (let c = 0; c * sw < 512; c++) {
+        x.fillStyle = YARN[band];
+        [-1, 1].forEach((k) => {
+          x.beginPath();
+          x.ellipse(c * sw + sw / 2 + k * 7, y + sh / 2, 6.4, 15, k * 0.5, 0, Math.PI * 2);
+          x.fill();
+        });
+        x.strokeStyle = "rgba(255,255,255,0.14)";
+        x.lineWidth = 2;
+        [-1, 1].forEach((k) => {
+          x.beginPath();
+          x.moveTo(c * sw + sw / 2 + k * 3, y + sh + 1);
+          x.lineTo(c * sw + sw / 2 + k * 11, y - 1);
+          x.stroke();
+        });
+      }
+    }
+    t.wrapS = THREE.RepeatWrapping;
+    return t;
+  }, []);
+  const [lx, label] = useMemo(() => canvasTex(720, 410), []);
   useEffect(() => {
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap&text=Teigetje%26Wolra%C2%AE";
-    document.head.appendChild(l);
-    const again = () => {
-      draw(t.current);
+    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&display=swap&text=KnitedArTgjWolamsx%26%C2%AE%20";
+    const paint = () => {
+      lx.fillStyle = "#0b0b0c";
+      lx.fillRect(0, 0, 720, 410);
+      lx.fillStyle = "rgba(255,255,255,0.05)";
+      for (let y = 0; y < 410; y += 6) lx.fillRect(0, y, 720, 2); // the weave
+      lx.strokeStyle = "#fff";
+      lx.lineWidth = 9;
+      lx.strokeRect(36, 36, 648, 338);
+      lx.fillStyle = "#0b0b0c";
+      lx.fillRect(330, 20, 60, 34);
+      lx.fillStyle = "#fff";
+      lx.save();
+      lx.translate(342, 8);
+      lx.scale(0.3, 0.3);
+      lx.fill(new Path2D(TULIP), "evenodd");
+      lx.restore();
+      lx.textAlign = "center";
+      lx.font = '500 78px "EB Garamond", Georgia, serif';
+      ["Knitted Art", "Teigetje & Woelrat®", "Amsterdam"].forEach((t, i) => lx.fillText(t, 360, 146 + i * 92, 610));
+      label.needsUpdate = true;
       invalidate();
     };
-    l.onload = () => document.fonts.load('62px "EB Garamond"').then(again, again);
-    draw(t.current);
+    l.onload = () => document.fonts.load('500 78px "EB Garamond"', "Knit").then(paint, paint);
+    document.head.appendChild(l);
+    paint();
     return () => l.remove();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  const [slab, face, cord] = useMemo(() => {
-    const s = roundRect(W, H, 0.12);
-    const hole = new THREE.Path();
-    hole.absarc(0, H / 2 - 0.2, 0.065, 0, Math.PI * 2, true);
-    s.holes.push(hole);
-    const b = new THREE.ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: false, curveSegments: 20 }).translate(0, 0, -0.04);
-    const c = new THREE.CatmullRomCurve3([[0, H - 0.2, 0.05], [0.18, H + 0.18, 0.16], [0.62, H - 0.05, 0.3], [1.0, 1.0, 0.42], [1.02, 0.2, 0.55], [1.3, 0.03, 0.8], [0.8, 0.03, 1.05], [0.35, 0.03, 0.85], [0.75, 0.03, 0.62]].map((p) => new THREE.Vector3(...p)));
-    return [b, faceGeo(s, W, H), new THREE.TubeGeometry(c, 70, 0.018, 8)];
+  }, [lx, label, invalidate]);
+  const W = 2.7;
+  const cloth = useMemo(() => {
+    // the knit seen from the side: up the back, over the top in two soft folds, down the front
+    const side = new THREE.CatmullRomCurve3([[-0.95, 0.02], [-1.0, 0.55], [-0.86, 1.05], [-0.4, 1.2], [0.15, 1.16], [0.62, 1.12], [0.92, 0.9], [0.96, 0.5], [1.0, 0.16], [1.18, 0.03], [1.5, 0.025]].map(([z, y]) => new THREE.Vector3(0, y, z)));
+    const g = new THREE.PlaneGeometry(1, 1, 40, 72);
+    const p = g.attributes.position;
+    const uv = g.attributes.uv;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      const u = uv.getX(i);
+      const k = 1 - uv.getY(i);
+      side.getPointAt(k, v);
+      const e = Math.abs(u - 0.5) * 2;
+      const soft = Math.max(0, e - 0.86) / 0.14;
+      const wave = Math.sin(u * 9 + k * 5) * 0.022 + Math.sin(u * 4.2 - k * 7) * 0.03;
+      p.setXYZ(i, (u - 0.5) * W, Math.max(0.015, v.y * (1 - soft * soft * 0.12) + (v.y > 0.1 ? wave : 0)), v.z + (v.y > 0.1 ? wave * 1.2 : wave * 2));
+      uv.setXY(i, u * 2.2, uv.getY(i) * 1.0);
+    }
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  const ends = useMemo(() => {
+    const q = new THREE.Shape();
+    q.moveTo(-0.8, 0.02).lineTo(-0.82, 0.55).quadraticCurveTo(-0.74, 0.98, -0.3, 1.0).lineTo(0.4, 0.95).quadraticCurveTo(0.74, 0.85, 0.76, 0.45).lineTo(0.78, 0.02).closePath();
+    return new THREE.ExtrudeGeometry(q, { depth: W - 0.2, bevelEnabled: false }).rotateY(-Math.PI / 2).translate((W - 0.2) / 2, 0, 0);
   }, []);
   useFrame((_, dt) => {
-    if (hot && !was.current && live) t.current = 0;
-    was.current = hot;
-    if (t.current < 2.2) {
-      t.current += dt;
-      draw(t.current);
-    }
-    g.current.rotation.x = ease(g.current.rotation.x, hot && live ? -0.1 : -0.3, dt);
+    // pointed at, the label lifts off the knit along its sewn edge
+    lab.current.rotation.x = ease(lab.current.rotation.x, hot && live ? -0.5 : -0.06, dt, 6);
   });
   return (
     <>
-      <group ref={g} rotation={[-0.3, 0, 0]}>
-        <mesh geometry={slab} position={[0, H / 2, 0]} castShadow>
-          <meshStandardMaterial color="#0c0c0d" roughness={0.85} />
+      <mesh geometry={cloth} castShadow receiveShadow>
+        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh geometry={ends} castShadow raycast={() => null}>
+        <meshStandardMaterial color="#6f2a1b" roughness={1} />
+      </mesh>
+      <group ref={lab} position={[0, 0.98, 1.0]}>
+        <mesh position={[0, -0.41, 0.012]} castShadow>
+          <boxGeometry args={[1.5, 0.855, 0.02]} />
+          <meshStandardMaterial color="#0b0b0c" roughness={0.9} />
         </mesh>
-        <mesh geometry={face} position={[0, H / 2, 0]}>
-          <meshStandardMaterial map={tex} roughness={0.8} />
+        <mesh position={[0, -0.41, 0.0235]}>
+          <planeGeometry args={[1.5, 0.855]} />
+          <meshStandardMaterial map={label} roughness={0.85} />
         </mesh>
-        <mesh position={[0, H - 0.2, 0.002]}>
-          <torusGeometry args={[0.075, 0.018, 10, 28]} />
-          <meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.3} />
-        </mesh>
+        {[-0.66, -0.4, -0.13, 0.13, 0.4, 0.66].map((x) => (
+          <mesh key={x} position={[x, -0.015, 0.03]}>
+            <boxGeometry args={[0.1, 0.022, 0.012]} />
+            <meshBasicMaterial color="#f4f4f7" />
+          </mesh>
+        ))}
       </group>
-      <mesh geometry={cord} position={[0, -0.06, -0.55]} castShadow>
-        <meshStandardMaterial color="#f1f1ee" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 0.52, -0.62]} rotation={[0.38, 0, 0]} castShadow>
-        <boxGeometry args={[0.35, 1.15, 0.03]} />
-        <meshStandardMaterial color="#0c0c0d" />
-      </mesh>
     </>
   );
 };
+
+const TULIP =
+  "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
 
 // Rijksmuseum: the group's Figma prototype on a phone; screens swipe on
 const SCREENS = [1, 2, 3, 4].map((n) => `/images/objects/rijks-${n}.webp`);
@@ -179,30 +216,15 @@ export const HaltePhone = ({ live, hot }) => {
   );
 };
 
-// Collective Decision Making in Shared Spaces: the light switch of a shared room. Clicking it turns the light on or off for everyone; the dots are
-// the people in the room, and some (amber) are uncomfortable either way. Never who.
-const CROWD = Array.from({ length: 12 }, (_, i) => i);
+// Collective Decision Making in Shared Spaces: the light switch of the room
 export const Switch = ({ live, hot, api }) => {
   const rocker = useRef();
-  const dots = useRef();
-  const tints = useMemo(() => CROWD.map(() => new THREE.Color("#1a1aff")), []);
-  useLayoutEffect(() => {
-    const m = new THREE.Matrix4();
-    CROWD.forEach((i) => dots.current.setMatrixAt(i, m.makeTranslation(i * 0.14, 0, 0)));
-    dots.current.instanceMatrix.needsUpdate = true;
-  }, []);
   const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(1.5, 1.5, 0.12), { depth: 0.08, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 12 }), []);
   const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.92, 0.92, 0.06), { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 }), []);
   useFrame((_, dt) => {
     const off = api.current.night > 0.5;
     const d = live ? dt : 1;
     rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.13 * (hot ? 0.75 : 1), d, 18);
-    CROWD.forEach((i) => {
-      const unhappy = off ? i % 3 === 0 : i % 4 === 1;
-      tints[i].lerp(unhappy ? AMBER : off ? PALE : BLUE, Math.min(1, d * 6));
-      dots.current.setColorAt(i, tints[i]);
-    });
-    dots.current.instanceColor.needsUpdate = true;
   });
   return (
     <>
@@ -220,10 +242,6 @@ export const Switch = ({ live, hot, api }) => {
           </mesh>
         </group>
       </group>
-      <instancedMesh ref={dots} args={[null, null, CROWD.length]} position={[-0.77, 1.02, 0.005]} raycast={() => null}>
-        <circleGeometry args={[0.048, 16]} />
-        <meshBasicMaterial toneMapped={false} />
-      </instancedMesh>
     </>
   );
 };
