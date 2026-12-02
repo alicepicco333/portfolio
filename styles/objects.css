@@ -144,3 +144,5 @@
 .sc-light input:focus-visible { outline: 3px solid rgb(var(--olive)); outline-offset: 4px; }
 .sc-turn button:active, .ob-switch button:active, .sc-reset:active { transform: translateY(2px); }
 .sc-turn, .sc-reset, .ob-switch button:not([aria-pressed="true"]) { color: rgb(var(--ink)); }
+
+.sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }

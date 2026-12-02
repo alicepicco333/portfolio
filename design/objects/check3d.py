@@ -11,7 +11,7 @@ with sync_playwright() as p:
     L = lambda n: g.locator(".sc-labels a", has_text=n).bounding_box()
     print("light start", g.locator(".sc-light").inner_text(), g.locator(".sc-light input").input_value())
     g.locator(".sc-light input").fill("0"); g.wait_for_timeout(1800); g.screenshot(path=".next/s1.png")
-    for i, (n, dy) in enumerate((("Luki", -90), ("Teigetje", -90))):
+    for i, (n, dy) in enumerate((("Teigetje", -90),)):
         r = L(n); g.mouse.move(r["x"] + r["width"] / 2, r["y"] + dy); g.wait_for_timeout(1500); print("hover", n, g.locator(".sc-labels .is-on").all_inner_texts()); g.screenshot(path=f".next/h{i}.png")
     g.mouse.move(400, 830); g.wait_for_timeout(700)
     r = L("Glove"); x, y = r["x"] + r["width"] / 2, r["y"] - 125
