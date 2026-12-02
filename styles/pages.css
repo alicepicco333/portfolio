@@ -1,0 +1,41 @@
+/* every page in the homepage's manner: one very large title, nothing under 18px, no boxes around things */
+@media screen {
+  .br-page { position: relative; --pad: clamp(16px, 2.2vw, 32px); background: rgb(var(--bone)); color: rgb(var(--ink)); }
+  .br-mark { gap: 14px; } .br-mark b { font-weight: 600; } .br-mark span:empty { display: none; }
+  .br-head .br-mark::after { display: none; }
+  .br-head nav { align-items: center; }
+  .br-head [aria-current]::after { transform: scaleX(1); }
+  .br-row + .br-row { margin-top: 6px; }
+  .br-foot nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .skip-link { font-size: 18px; }
+
+  .br-page main { padding-top: 72px; }
+  .br-page .ob-page main { padding-top: 0; } .br-page .ob-page.is-list main { padding-top: 72px; }
+  .br-page main [class*="px-4"] { padding-inline: var(--pad); }
+  /* type */
+  .br-page main [class*="text-[10px]"], .br-page main [class*="text-[11px]"], .br-page main [class*="text-[12px]"], .br-page main [class*="text-[13px]"], .br-page main [class*="text-[14px]"], .br-page main [class*="text-[15px]"], .br-page main [class*="text-[16px]"], .br-page main [class*="text-[17px]"], .br-page main .text-xs, .br-page main .text-sm, .br-page main .text-base, .br-page main .fu-meta, .br-page main .fu-btn { font-size: 18px; line-height: 1.4; }
+  .br-page main { font-size: 20px; }
+  .br-page main [class*="text-[18px]"], .br-page main [class*="text-[19px]"], .br-page main .text-lg { font-size: 22px; line-height: 1.42; }
+  .br-page main .font-mono, .br-page main .fu-btn { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+  .br-page main h1 { font-size: clamp(46px, 9.4vw, 168px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 600; max-width: none; text-wrap: balance; overflow-wrap: break-word; }
+  .br-page main h2.fu-title, .br-page main h2.fu-section-title { font-size: clamp(34px, 4.4vw, 76px); line-height: 0.96; letter-spacing: -0.045em; font-weight: 600; }
+  .br-page main section[class*="laptop:grid-cols-4"] > div:has(> h1) { grid-column: 1 / -1; order: -1; padding-top: 8vh; }
+  .br-page main div[class*="laptop:grid-cols-4"] > div:has(> h1), .br-page main div[class*="laptop:grid-cols-4"] > h1 { grid-column: 1 / -1; padding-top: 8vh; }
+  .br-page main h1 + p, .br-page main h1 ~ p { font-size: clamp(24px, 2.5vw, 42px); line-height: 1.16; letter-spacing: -0.02em; max-width: 30em; }
+  .br-page main article { max-width: none; } .br-page main article > * { max-width: 900px; } .br-page main article > h1 { max-width: none; padding-top: 8vh; }
+  .br-page main dd.text-olive { font-size: clamp(40px, 5vw, 84px); letter-spacing: -0.05em; }
+  .br-page main a .fu-display { font-size: clamp(44px, 8vw, 140px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600; }
+  /* no boxes */
+  .br-page main section.border-t, .br-page main section[class*="border-t"] { border-top: 0; }
+  .br-page main img.border, .br-page main img[class*="border-"], .br-page main .border-ink:not(input):not(textarea):not(button):not(select) { border-color: transparent; }
+  .br-page main .fu-btn { background: none; color: inherit; border: 0; padding: 0; margin-right: 24px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; font-size: 22px; }
+  .br-page main .fu-btn:hover { background: none; color: rgb(var(--olive)); }
+  .br-page main input, .br-page main textarea, .br-page main select { font-size: 22px; background: none; border: 0; border-bottom: 2px solid rgb(var(--ink)); padding-inline: 0; border-radius: 0; }
+  .br-page main input:focus, .br-page main textarea:focus { outline: 3px solid rgb(var(--olive)); outline-offset: 4px; }
+  .br-page main .fu-band { background: none; color: inherit; --ink: inherit; }
+}
+@media screen and (max-width: 899px) {
+  .br-head .br-mark { display: inline-flex !important; } .br-head .br-mark span { display: none; }
+  .br-head nav { width: auto !important; gap: 18px !important; }
+}
+@media print { .br-head, .br-foot { display: none; } }

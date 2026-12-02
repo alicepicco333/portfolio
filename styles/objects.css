@@ -149,7 +149,7 @@
 .sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }
 
 /* ——— brutalist pass: one size of small text, very large type, no boxes ——— */
-.ob-page { --pad: clamp(16px, 2.2vw, 32px); font-size: 16px; }
+.br-page { --pad: clamp(16px, 2.2vw, 32px); font-size: 16px; }
 .br-head { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 var(--pad); background: rgb(var(--bone)); }
 .br-head nav { display: flex; gap: clamp(14px, 2vw, 32px); }
 .br-head a, .br-head button, .br-foot div a { min-height: 44px; display: inline-flex; align-items: center; }

@@ -5,7 +5,7 @@ with sync_playwright() as p:
     er = []
     def page(w, h, **k):
         g = b.new_page(viewport={"width": w, "height": h}, **k); g.set_default_timeout(90000); g.on("pageerror", lambda e: er.append(str(e)[:300])); g.on("console", lambda m: er.append(m.text[:200]) if m.type == "error" else None); return g
-    U = "http://127.0.0.1:3007/portfolio/objects/"
+    U = "http://127.0.0.1:3007/portfolio/"
     g = page(1440, 900); g.goto(U, wait_until="load"); g.wait_for_timeout(14000); g.screenshot(path=".next/s1.png")
     f = g.evaluate("new Promise(r=>{let n=0,t=performance.now();const k=()=>{n++;performance.now()-t>3000?r(n/3):requestAnimationFrame(k)};k()})"); print("fps software", round(f, 1), g.evaluate("(()=>{const c=document.createElement('canvas').getContext('webgl2');const e=c.getExtension('WEBGL_debug_renderer_info');return c.getParameter(e.UNMASKED_RENDERER_WEBGL)})()"))
     L = lambda n: g.locator(".sc-labels a", has_text=n).bounding_box()

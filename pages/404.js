@@ -10,11 +10,11 @@ const NotFound = () => (
     <Header />
     <main id="main-content" tabIndex={-1} className="px-4 pb-32 pt-16 tablet:px-10">
       <p className="font-mono text-[14px] text-graphite">404</p>
-      <h1 className="fu-display mt-2 max-w-[900px] text-[44px] tablet:text-phi3">This page is not on the map.</h1>
+      <h1 className="fu-display mt-2 max-w-[900px] text-[44px] tablet:text-phi3">This page is not on the table.</h1>
       <p className="mt-6 max-w-[640px] text-[19px] leading-relaxed">The link may be old, or a project may have moved. Try one of these instead:</p>
       <ul className="mt-6 flex flex-wrap gap-3">
         <li>
-          <Link href="/#work" className="fu-btn fu-btn-primary">
+          <Link href="/" className="fu-btn fu-btn-primary">
             Selected work
           </Link>
         </li>
@@ -24,7 +24,7 @@ const NotFound = () => (
           </Link>
         </li>
         <li>
-          <Link href="/#contact" className="fu-btn fu-btn-secondary">
+          <Link href="/contact" className="fu-btn fu-btn-secondary">
             Contact
           </Link>
         </li>

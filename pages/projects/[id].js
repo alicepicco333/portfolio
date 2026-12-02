@@ -67,7 +67,6 @@ export async function getStaticProps({ params }) {
 
 export default function ProjectPage({ project, number, next }) {
   const { short } = categoryMeta(project.category);
-  const archived = project.category === "Archive";
   const steps = stepsOf(project.id);
 
   return (
@@ -85,10 +84,9 @@ export default function ProjectPage({ project, number, next }) {
       <main id="main-content" tabIndex={-1}>
         <section className="grid gap-x-4 gap-y-8 px-4 pb-8 pt-6 tablet:px-10 laptop:grid-cols-4 laptop:pb-10 laptop:pt-10">
           <div className="flex flex-col gap-1">
-            <Link href={archived ? "/#archive" : "/#work"} className="fu-meta -my-2 inline-flex min-h-[40px] w-max items-center text-fieldgrey hover:text-ink">
-              {archived ? "← Archive" : "← Selected work"}
+            <Link href="/#list" className="fu-meta -my-2 inline-flex min-h-[40px] w-max items-center text-fieldgrey hover:text-ink">
+              ← All work
             </Link>
-            <span className="fu-meta pt-4 text-fieldgrey">{number}</span>
             <span className="fu-title text-xl">{short}</span>
           </div>
           <div className="flex flex-col gap-8 laptop:col-span-3">

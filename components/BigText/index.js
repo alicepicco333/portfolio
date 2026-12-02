@@ -1,9 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useMotionOn, usePrefersReducedMotion } from "../../utils";
 
 // Large text that rises in when it arrives on screen: by word, or by letter (letters also lift under the pointer).
 // Without motion, or without JavaScript, the text is simply there. Screen readers get it whole.
-const BigText = ({ as: Tag = "p", text, by = "word", live, className = "", ...rest }) => {
+const BigText = ({ as: Tag = "p", text, by = "word", className = "", ...rest }) => {
   const el = useRef(null);
+  const motionSetting = useMotionOn();
+  const reduced = usePrefersReducedMotion();
+  const live = motionSetting && !reduced;
   const [state, setState] = useState("still");
   useEffect(() => {
     if (!live) {

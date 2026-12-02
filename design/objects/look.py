@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.path.expandvars(r"%LOCALAPPDATA%\\ms-playwright\\chromium-1243\\chrome-win64\\chrome.exe"), args=["--ignore-gpu-blocklist"]); er = []
     def page(w, h):
-        g = b.new_page(viewport={"width": w, "height": h}, color_scheme="light"); g.on("pageerror", lambda e: er.append(str(e)[:200])); g.goto("http://127.0.0.1:3007/portfolio/objects/"); g.wait_for_timeout(4500); return g
+        g = b.new_page(viewport={"width": w, "height": h}, color_scheme="light"); g.on("pageerror", lambda e: er.append(str(e)[:200])); g.goto("http://127.0.0.1:3007/portfolio/"); g.wait_for_timeout(4500); return g
     g = page(1440, 900); g.locator(".sc-light input").fill("0"); g.wait_for_timeout(1500); g.screenshot(path=".next/b0.png")
     g.locator(".sc-light input").fill("1"); g.mouse.move(620, 520); g.wait_for_timeout(2000); g.screenshot(path=".next/b1.png"); print("hover", g.locator(".sc-labels .is-on").all_inner_texts())
     r = g.locator(".sc-labels a", has_text="Collective").bounding_box(); g.mouse.click(r["x"] + r["width"] / 2, r["y"] - 45); g.wait_for_timeout(800); print("switch", g.locator(".sc-light input").input_value())

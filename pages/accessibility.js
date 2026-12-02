@@ -26,12 +26,12 @@ const Accessibility = () => (
             Your settings
           </h2>
           <p className="mt-3 text-[18px] leading-relaxed">
-            You can also change all three settings in the navigation bar of every page (in the menu on phones). Your choices are saved on this device only.
+            You can also change all three settings at the bottom of every page. Your choices are saved on this device only.
           </p>
           <A11yControls className="mt-4" />
           <ul className="mt-5 list-disc space-y-2 pl-5 text-[18px] leading-relaxed">
             <li>
-              <strong>Motion</strong> turns off the map&rsquo;s entrance, the glow, card transitions and the looping previews.
+              <strong>Motion</strong> turns off the moving text, the moving objects and the looping videos.
               It is off by default if your device asks for reduced motion.
             </li>
             <li>
