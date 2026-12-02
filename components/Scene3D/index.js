@@ -4,17 +4,11 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
+import { Dust, Folder, HaltePhone, Label, Lamp, Room, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
 const O = "/images/objects/";
-const useTex = (src) => {
-  const t = useLoader(THREE.TextureLoader, withBase(src));
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
-  return t;
-};
-
 // a playlist of muted clips on one video texture; with motion off it holds one frame
 const useClips = (clips, live, still) => {
   const invalidate = useThree((s) => s.invalidate);
@@ -52,30 +46,14 @@ const useClips = (clips, live, still) => {
   return tex;
 };
 
-const ease = (from, to, dt, k = 7) => from + (to - from) * Math.min(1, dt * k);
-
-const PHONE = "splash section booked medita breathe call".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
+const PHONE = "section medita breathe".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
 const Phone = ({ live, hot }) => {
-  const tex = useClips(PHONE, live, "/images/projects/unobravo/motion-booked-poster.jpg");
+  const tex = useClips(PHONE, live, "/images/projects/unobravo/motion-medita-poster.jpg");
   const g = useRef();
   const H = 3.2;
   const W = (H * 720) / 1556;
-  const round = (w, h, r) => {
-    const q = new THREE.Shape();
-    const x = w / 2;
-    const y = h / 2;
-    q.moveTo(-x + r, -y).lineTo(x - r, -y).quadraticCurveTo(x, -y, x, -y + r).lineTo(x, y - r).quadraticCurveTo(x, y, x - r, y);
-    q.lineTo(-x + r, y).quadraticCurveTo(-x, y, -x, y - r).lineTo(-x, -y + r).quadraticCurveTo(-x, -y, -x + r, -y);
-    return q;
-  };
-  const body = useMemo(() => new THREE.ExtrudeGeometry(round(W + 0.1, H + 0.1, 0.27), { depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06), [W]);
-  const screen = useMemo(() => {
-    const geo = new THREE.ShapeGeometry(round(W, H, 0.23), 14);
-    const p = geo.attributes.position;
-    const uv = geo.attributes.uv;
-    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / W + 0.5, p.getY(i) / H + 0.5);
-    return geo;
-  }, [W]);
+  const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(W + 0.1, H + 0.1, 0.27), { depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06), [W]);
+  const screen = useMemo(() => faceGeo(roundRect(W, H, 0.23), W, H), [W]);
   useFrame((_, dt) => {
     g.current.rotation.y = ease(g.current.rotation.y, hot && live ? 0.32 : 0.12, dt);
   });
@@ -152,50 +130,6 @@ const Wall = ({ live }) => {
   );
 };
 
-const Tag = ({ live, hot }) => {
-  const map = useTex(`${O}coat.webp`);
-  const g = useRef();
-  useFrame(({ clock }, dt) => {
-    const a = live ? Math.sin(clock.elapsedTime * (hot ? 4 : 1.3)) * (hot ? 0.22 : 0.035) : 0;
-    g.current.rotation.z = ease(g.current.rotation.z, a, dt, 6);
-  });
-  const steel = <meshStandardMaterial color="#2b292e" roughness={0.35} metalness={0.6} />;
-  return (
-    <>
-      {[-0.95, 0.95].map((x) => (
-        <group key={x}>
-          <mesh position={[x, 1.35, 0]} castShadow>
-            <cylinderGeometry args={[0.035, 0.035, 2.7, 16]} />
-            {steel}
-          </mesh>
-          <mesh position={[x, 0.03, 0]} castShadow>
-            <boxGeometry args={[0.1, 0.06, 0.8]} />
-            {steel}
-          </mesh>
-        </group>
-      ))}
-      <mesh position={[0, 2.7, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
-        <cylinderGeometry args={[0.035, 0.035, 1.97, 16]} />
-        {steel}
-      </mesh>
-      <group ref={g} position={[0, 2.68, 0]}>
-        <mesh position={[0, -0.14, 0]}>
-          <cylinderGeometry args={[0.009, 0.009, 0.3, 8]} />
-          {steel}
-        </mesh>
-        <mesh position={[0, -1.2, 0]} castShadow>
-          <boxGeometry args={[1.4, 1.88, 0.035]} />
-          <meshStandardMaterial color="#f4f4f7" roughness={0.8} />
-        </mesh>
-        <mesh position={[0, -1.22, 0.02]}>
-          <planeGeometry args={[1.26, 1.676]} />
-          <meshStandardMaterial map={map} roughness={0.7} />
-        </mesh>
-      </group>
-    </>
-  );
-};
-
 // stickers stood up on little blocks; they hop when you point at them
 const Sticker = ({ name, pos, size, ry, live, hot, n }) => {
   const map = useTex(`${O}meme-${name}.webp`);
@@ -232,118 +166,31 @@ const Memes = (p) => (
   </>
 );
 
-const Record = ({ live, hot }) => {
-  const map = useTex(`${O}record.webp`);
-  const g = useRef();
-  useFrame((_, dt) => {
-    const t = hot && live ? 1 : 0;
-    g.current.children.forEach((c, i) => {
-      c.rotation.y = ease(c.rotation.y, (i % 2 ? 1 : -1) * 0.02 * i + t * (i - 4) * -0.07, dt);
-      c.position.y = ease(c.position.y, 0.02 + i * (0.035 + t * 0.035), dt);
-    });
-  });
-  return (
-    <group ref={g}>
-      {Array.from({ length: 9 }, (_, i) => (
-        <group key={i} position={[0, 0.02 + i * 0.035, 0]}>
-          <mesh castShadow receiveShadow>
-            <boxGeometry args={[2.1, 0.02, 1.42]} />
-            <meshStandardMaterial color={i === 4 ? "#1a1aff" : "#ecedf0"} roughness={0.9} />
-          </mesh>
-          {i === 8 && (
-            <mesh position={[0, 0.0115, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-              <planeGeometry args={[2.06, 1.37]} />
-              <meshStandardMaterial map={map} roughness={0.9} />
-            </mesh>
-          )}
-        </group>
-      ))}
-    </group>
-  );
-};
-
-const Poster = ({ live, hot }) => {
-  const map = useTex(`${O}poster.webp`);
-  const g = useRef();
-  useFrame((_, dt) => {
-    g.current.rotation.x = ease(g.current.rotation.x, hot && live ? -0.02 : -0.2, dt);
-  });
-  const w = 2.6;
-  const h = (w * 1132) / 1600;
-  return (
-    <group ref={g} rotation={[-0.2, 0, 0]}>
-      <mesh position={[0, h / 2 + 0.6, 0]} castShadow>
-        <boxGeometry args={[w + 0.06, h + 0.06, 0.05]} />
-        <meshStandardMaterial color="#f7f7f9" roughness={0.8} />
-      </mesh>
-      <mesh position={[0, h / 2 + 0.6, 0.028]}>
-        <planeGeometry args={[w, h]} />
-        <meshStandardMaterial map={map} roughness={0.85} />
-      </mesh>
-      {[-0.95, 0.95].map((x) => (
-        <mesh key={x} position={[x, 0.65, -0.06]} castShadow>
-          <boxGeometry args={[0.07, 1.3, 0.07]} />
-          <meshStandardMaterial color="#2b292e" />
-        </mesh>
-      ))}
-    </group>
-  );
-};
-
-// the thesis: a folded card standing like a tent
-const Card = () => {
-  const map = useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = 720;
-    c.height = 420;
-    const x = c.getContext("2d");
-    x.fillStyle = "#ecedf0";
-    x.fillRect(0, 0, 720, 420);
-    x.fillStyle = "#0e0e10";
-    x.font = '700 74px "Inter Tight", sans-serif';
-    ["Collective", "Decisions in", "Shared Spaces"].forEach((l, i) => x.fillText(l, 40, 100 + i * 80));
-    x.fillStyle = "#1a1aff";
-    x.font = '500 40px "JetBrains Mono", monospace';
-    x.fillText("MSc thesis, in progress", 40, 372);
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    return t;
-  }, []);
-  const tilt = 0.42;
-  const h = 0.76;
-  return (
-    <>
-      {[1, -1].map((s) => (
-        <mesh key={s} position={[0, (h / 2) * Math.cos(tilt), s * (h / 2) * Math.sin(tilt)]} rotation={[-s * tilt, 0, 0]} castShadow>
-          <boxGeometry args={[1.3, h, 0.02]} />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <meshStandardMaterial key={i} attach={`material-${i}`} color="#ecedf0" map={i === 4 && s === 1 ? map : null} roughness={0.9} />
-          ))}
-        </mesh>
-      ))}
-    </>
-  );
-};
-
-// p: place on the surface; r: turn; foot: where its label lies, from its place; B: what is drawn
+// say: one line in Alice's voice, shown with the name when you point at the thing
 const THINGS = [
-  { id: "14", p: [3.2, -2.7], r: -0.2, foot: [0, 0], up: 3.25, B: Wall },
-  { id: "17", p: [-2.35, -2.9], r: 0.16, foot: [0, 0], up: 2.95, B: Poster },
-  { id: "11", p: [-4.75, -0.6], r: 0.35, foot: [0, 0.65], B: Tag },
-  { id: "20", p: [0.15, 0.1], r: 0, foot: [0, 0.35], B: Phone },
-  { id: "0", p: [5.1, 0.2], r: -0.2, foot: [0, 0.7], B: Bronze },
-  { id: "12", p: [-2.3, 0.55], r: 0.1, foot: [0, 1.0], B: Memes },
-  { id: "18", p: [2.5, 1.25], r: 0, foot: [0, 1.6], B: Car },
-  { id: "13", p: [-3.7, 2.75], r: 0.2, foot: [0, 1.0], B: Record },
-  { id: "22", p: [0.1, 3.0], r: -0.06, foot: [0, 0.5], B: Card },
+  { id: "14", p: [3.75, -2.7], r: -0.26, foot: [0, 0], up: 3.25, B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "22", p: [-2.75, -2.5], r: 0.16, foot: [0, 0], up: 3.1, B: Room, say: "Who decides how a shared room feels? Open the window." },
+  { id: "11", p: [-4.75, -0.1], r: 0.32, foot: [0, 0.75], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "20", p: [-0.6, 0.15], r: 0.04, foot: [0, 0.4], B: Phone, say: "Starting therapy online, made easier to understand." },
+  { id: "17", p: [1.25, -0.6], r: -0.06, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
+  { id: "0", p: [5.2, 0.1], r: -0.25, foot: [0, 0.7], B: Bronze, say: "Thirty looted objects, and how each one left home." },
+  { id: "12", p: [-2.75, 0.95], r: 0.12, foot: [0, 1.05], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "18", p: [3.1, 1.55], r: 0, foot: [0, 1.6], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "13", p: [0.1, 2.5], r: -0.1, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
+  { id: "lamp", p: [-5.45, -2.4], r: 0.2, foot: [0, 0], up: 3.05, B: Lamp, say: "Click me." },
 ];
 
+const LIMIT = 1.15; // how far the scene turns each way: past this you would see plain backs
+const clampYaw = (v) => Math.max(-LIMIT, Math.min(LIMIT, v));
 const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const Thing = ({ t, live, hot, setHot, api }) => {
   const g = useRef();
   const pos = useRef([...t.p]);
   const lift = useRef(0);
+  const tilt = useRef(null);
+  const sq = useRef(0);
+  const born = useRef(-0.25 - THINGS.indexOf(t) * 0.09);
+  const vel = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
 
@@ -367,7 +214,25 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     const [x, z] = pos.current;
     const o = g.current;
     const k = live ? 14 : 1e4;
-    o.position.set(ease(o.position.x, x, dt, k), ease(o.position.y, lift.current, dt, k), ease(o.position.z, z, dt, k));
+    const ox = o.position.x;
+    if (live && born.current < 1) {
+      // each thing drops onto the surface, one after another
+      born.current = Math.min(1, born.current + Math.min(dt, 0.05) * 1.7);
+      const b = Math.max(0, born.current);
+      const hop = b < 0.55 ? 1 - (b / 0.55) ** 2 : Math.abs(Math.sin(((b - 0.55) / 0.45) * Math.PI)) * 0.06;
+      o.position.set(x, hop * 5, z);
+      o.visible = born.current > 0;
+      if (b >= 0.55 && sq.current === 0) sq.current = 1;
+    } else {
+      o.visible = true;
+      o.position.set(ease(ox, x, dt, k), ease(o.position.y, lift.current + (hot && live && !lift.current ? 0.07 : 0), dt, k), ease(o.position.z, z, dt, k));
+    }
+    vel.current = ease(vel.current, lift.current ? (o.position.x - ox) / Math.max(dt, 0.004) : 0, dt, 8);
+    tilt.current.rotation.z = live ? Math.max(-0.35, Math.min(0.35, -vel.current * 0.035)) : 0;
+    // a small squash on landing
+    sq.current *= Math.exp(-dt * 6);
+    const w2 = live ? Math.sin(sq.current * 9) * sq.current * 0.07 : 0;
+    tilt.current.scale.set(1 + w2, 1 - w2, 1 + w2);
     const el = api.current.labels[t.id];
     if (el) {
       const w = api.current.yawNow;
@@ -407,6 +272,10 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
+      if (far) {
+        api.current.dust = [...pos.current];
+        sq.current = 1;
+      }
       lift.current = 0;
       api.current.grab = false;
       api.current.dragging = false;
@@ -431,9 +300,11 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       }}
       onPointerOut={() => setHot((h) => (h === t.id ? null : h))}
     >
-      <Suspense fallback={null}>
-        <B live={live} hot={hot} />
-      </Suspense>
+      <group ref={tilt}>
+        <Suspense fallback={null}>
+          <B live={live} hot={hot} api={api} />
+        </Suspense>
+      </group>
     </group>
   );
 };
@@ -476,18 +347,78 @@ const Rig = ({ live, api, going }) => {
   return null;
 };
 
+// day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in
+const DAY = new THREE.Color("#d5d6db");
+const DUSK = new THREE.Color("#c9a58f");
+const NIGHT = new THREE.Color("#0e0e10");
+const Light = ({ api, live, stage }) => {
+  const sun = useRef();
+  const sky = useRef();
+  const bg = useMemo(() => new THREE.Color(), []);
+  const { scene } = useThree();
+  useFrame((_, dt) => {
+    const a = api.current;
+    a.nightNow = ease(a.nightNow, a.night, live ? dt : 1, 4);
+    const n = a.nightNow;
+    if (n < 0.5) bg.copy(DAY).lerp(DUSK, n * 2);
+    else bg.copy(DUSK).lerp(NIGHT, n * 2 - 1);
+    if (!scene.background) scene.background = new THREE.Color();
+    scene.background.copy(bg);
+    const day = 1 - n;
+    const w = a.window || 0;
+    // the sun goes down to the left as the day ends
+    sun.current.position.set(-5 - n * 5, 9 - n * 7.2, 6 - n * 3);
+    sun.current.intensity = 0.12 + day * 2.1 + w * 0.5 * day;
+    sun.current.color.setRGB(1, 1 - Math.min(1, n * 1.6) * 0.32, 1 - Math.min(1, n * 1.6) * 0.6);
+    sky.current.intensity = 0.28 + day * 1.85;
+    const dark = n > 0.62;
+    if (stage.current && stage.current.dataset.dark !== String(dark)) stage.current.dataset.dark = String(dark);
+  });
+  return (
+    <>
+      <hemisphereLight ref={sky} args={["#ffffff", "#b4b6c2", 2]} />
+      <directionalLight
+        ref={sun}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
+        shadow-camera-left={-10}
+        shadow-camera-right={10}
+        shadow-camera-top={9}
+        shadow-camera-bottom={-9}
+        shadow-camera-far={40}
+      />
+    </>
+  );
+};
+
+// how late it is in Amsterdam: 0 by day, 1 at night
+const amsterdam = () => {
+  const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
+  const t = h + m / 60;
+  const night = t < 6 || t >= 21 ? 1 : t < 8 ? (8 - t) / 2 : t > 17 ? (t - 17) / 4 : 0;
+  return { text: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`, night };
+};
+
 const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const router = useRouter();
   const [hot, setHot] = useState(null);
   const [going, setGoing] = useState(null);
   const [moved, setMoved] = useState(false);
-  const api = useRef({ labels: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0 });
+  const api = useRef({ labels: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0 });
+  const [night, setNightState] = useState(0);
+  const [clock, setClock] = useState(null);
   const stage = useRef(null);
   const [seen, setSeen] = useState(true);
   const [turning, setTurning] = useState(false);
   api.current.moved = () => setMoved(true);
   api.current.open = (id) => {
     if (going) return;
+    if (id === "lamp") {
+      setNight(api.current.night > 0.5 ? 0 : 1);
+      return;
+    }
     if (!live) {
       router.push(`/projects/${id}`);
       return;
@@ -496,6 +427,21 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     setTimeout(() => router.push(`/projects/${id}`), 650);
   };
   const poke = useRef(() => {});
+  const setNight = (v) => {
+    api.current.night = v;
+    setNightState(v);
+    poke.current();
+  };
+  // the light starts as it is in Amsterdam now (or dark, if the page's dark theme is on)
+  useEffect(() => {
+    const now = amsterdam();
+    setClock(now.text);
+    const n = dark ? 1 : now.night;
+    api.current.nightNow = n;
+    setNight(n);
+    const t = setInterval(() => setClock(amsterdam().text), 20000);
+    return () => clearInterval(t);
+  }, [dark]);
   // render only while the scene is on screen; the page's scroll moves the camera
   useEffect(() => {
     const el = stage.current;
@@ -512,7 +458,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     };
   }, []);
   const turn = (d) => {
-    api.current.yaw += d;
+    api.current.yaw = clampYaw(api.current.yaw + d);
     setMoved(true);
     poke.current();
   };
@@ -523,7 +469,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     api.current.orbit = true;
     setTurning(true);
     const move = (ev) => {
-      api.current.yaw = s[2] - (ev.clientX - s[0]) * 0.006;
+      api.current.yaw = clampYaw(s[2] - (ev.clientX - s[0]) * 0.006);
       api.current.pitch = Math.max(-3, Math.min(6, s[3] + (ev.clientY - s[1]) * 0.02));
       if (Math.abs(ev.clientX - s[0]) > 8) setMoved(true);
       poke.current();
@@ -561,25 +507,12 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           gl.domElement.addEventListener("webglcontextlost", onFail);
         }}
       >
-        {dark && <fog attach="fog" args={["#0e0e10", 14, 21]} />}
-        <hemisphereLight args={["#ffffff", dark ? "#22222c" : "#b4b6c2", dark ? 2 : 2.1]} />
-        <directionalLight
-          position={[-5, 9, 6]}
-          intensity={dark ? 2 : 2.2}
-          castShadow
-          shadow-mapSize={[2048, 2048]}
-          shadow-bias={-0.0004}
-          shadow-normalBias={0.03}
-          shadow-camera-left={-9}
-          shadow-camera-right={9}
-          shadow-camera-top={8}
-          shadow-camera-bottom={-7}
-          shadow-radius={5}
-        />
+        <Light api={api} live={live} stage={stage} />
         <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[60, 40]} />
-          {dark ? <meshStandardMaterial color="#17171b" roughness={1} transparent opacity={0.75} /> : <shadowMaterial opacity={0.26} />}
+          <shadowMaterial opacity={0.26} />
         </mesh>
+        <Dust api={api} live={live} />
         {THINGS.map((t) => (
           <Thing key={t.id} t={t} live={live} hot={hot === t.id} setHot={setHot} api={api} />
         ))}
@@ -593,6 +526,12 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               api.current.labels[t.id] = el;
             }}
           >
+            {t.id === "lamp" ? (
+              <button type="button" className={hot === t.id ? "is-on" : ""} aria-pressed={night > 0.5} onClick={() => api.current.open(t.id)} onKeyDown={(e) => key(e, t.id)} onFocus={() => setHot(t.id)} onBlur={() => setHot(null)} onMouseEnter={() => setHot(t.id)} onMouseLeave={() => setHot(null)}>
+                Lamp
+                <small>{t.say}</small>
+              </button>
+            ) : (
             <a
               href={withBase(`/projects/${t.id}/`)}
               className={hot === t.id ? "is-on" : ""}
@@ -608,13 +547,19 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               onMouseLeave={() => setHot(null)}
             >
               {short(projects.find((p) => p.id === t.id))}
+              <small>{t.say}</small>
             </a>
+            )}
           </li>
         ))}
       </ul>
       <p className="sc-say">
-        I&rsquo;m an HCI researcher and designer. These are things I made. <span>Open one, move it, or drag the floor to look around.</span>
+        I&rsquo;m Alice, an HCI researcher and designer. This is my table. <span>Open something, move it, or turn off the sun.</span>
       </p>
+      <label className="sc-light">
+        <span>{clock ? `${clock} in Amsterdam` : "Light"}</span>
+        <input type="range" min="0" max="1" step="0.01" value={night} aria-label="Light, from day to night" onChange={(e) => setNight(+e.target.value)} />
+      </label>
       <div className="sc-turn" role="group" aria-label="Turn the scene">
         <button type="button" aria-label="Turn left" onClick={() => turn(-Math.PI / 6)}>
           &larr;
@@ -629,7 +574,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           className="sc-reset"
           onClick={() => {
             THINGS.forEach((t) => api.current[t.id].reset());
-            api.current.yaw = Math.round(api.current.yaw / (Math.PI * 2)) * Math.PI * 2;
+            api.current.yaw = 0;
             api.current.pitch = 0;
             poke.current();
             setMoved(false);

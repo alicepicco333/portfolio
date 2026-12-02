@@ -26,7 +26,7 @@ const canGL = () => {
 };
 
 // Draft homepage: the projects as things on a surface (drag them, click to open), or as one sortable table.
-const PHONE = "splash section booked medita breathe call".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
+const PHONE = "section medita breathe".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
 const O = "/images/objects/";
 const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} className={cls} />;
 
