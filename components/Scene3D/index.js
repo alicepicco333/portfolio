@@ -103,27 +103,13 @@ const Bronze = ({ live, hot }) => {
   );
 };
 
-// the live set: a projector on the table throws the visuals on a screen that stands on a tripod
+// the live set, on a screen that stands on a tripod
 const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metalness={0.3} />;
-const Wall = ({ live, hot }) => {
+const Wall = ({ live }) => {
   const tex = useClips([`${O}wall.mp4`], live, "/images/projects/14-g2.jpg");
-  const beam = useRef();
   const W = 3.2;
   const H = 2.4;
   const Y = 2.0;
-  const PZ = 2.0;
-  const PX = -0.45;
-  // light from the lens to the four corners of the picture
-  const cone = useMemo(() => {
-    const L = [PX, 0.42, PZ - 0.3];
-    const c = [[-W / 2, Y - H / 2, 0.06], [W / 2, Y - H / 2, 0.06], [W / 2, Y + H / 2, 0.06], [-W / 2, Y + H / 2, 0.06]];
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(c.flatMap((p, i) => [...L, ...p, ...c[(i + 1) % 4]]), 3));
-    return g;
-  }, []);
-  useFrame((_, dt) => {
-    beam.current.opacity = ease(beam.current.opacity, hot ? 0.16 : 0.07, live ? dt : 1);
-  });
   return (
     <group>
       <mesh position={[0, Y, 0]} castShadow>
@@ -150,27 +136,6 @@ const Wall = ({ live, hot }) => {
           </mesh>
         </group>
       ))}
-      <group position={[PX, 0, PZ]}>
-        <mesh position={[0, 0.3, 0]} castShadow>
-          <boxGeometry args={[0.95, 0.4, 0.75]} />
-          <meshStandardMaterial color="#f4f4f7" roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 0.06, 0]}>
-          <boxGeometry args={[0.8, 0.12, 0.6]} />
-          <Dark />
-        </mesh>
-        <mesh position={[0, 0.42, -0.4]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.15, 0.15, 0.12, 28]} />
-          <Dark />
-        </mesh>
-        <mesh position={[0.3, 0.505, 0.2]}>
-          <boxGeometry args={[0.14, 0.015, 0.14]} />
-          <meshBasicMaterial color="#1a1aff" toneMapped={false} />
-        </mesh>
-      </group>
-      <mesh geometry={cone} raycast={() => null}>
-        <meshBasicMaterial ref={beam} color="#dfe6ff" transparent opacity={0.07} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
-      </mesh>
     </group>
   );
 };
@@ -221,7 +186,7 @@ const THINGS = [
   { id: "17", p: [0.85, -0.45], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
   { id: "0", p: [4.9, -1.2], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
   { id: "12", p: [-3.7, 2.2], r: 0.16, s: 0.82, foot: [0, 0.95], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [3.2, 1.85], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "18", p: [2.55, 1.7], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
   { id: "13", p: [-0.7, 2.15], r: -0.08, s: 1.05, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
 ];
 
