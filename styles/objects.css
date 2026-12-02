@@ -275,3 +275,6 @@
 @media (max-width: 899px) { .vb { grid-template-columns: 1fr; gap: 14px; padding: 36px 0; } .br-page main .vb h2 { font-size: 22vw; } .vb-side a { min-height: 44px; } }
 .vb-in { will-change: transform; }
 .vb-in { flex: none; transform-origin: 50% 82%; }
+
+.vb-count { position: absolute; left: calc(100% + 0.12em); top: 0.06em; font-size: 0.3em; line-height: 1; letter-spacing: -0.03em; color: rgb(var(--olive)); font-variant-numeric: tabular-nums; }
+.vb-in { color: inherit; }

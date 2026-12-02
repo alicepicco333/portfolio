@@ -14,17 +14,20 @@ const glide = (v) => {
 const Verb = ({ word, text, projects, live, short }) => {
   const row = useRef(null);
   const line = useRef(null);
+  const tally = useRef(null);
   useEffect(() => {
     const el = row.current;
-    const slots = [...line.current.children];
+    const slots = [...line.current.querySelectorAll(".vb-slot")];
     const ins = slots.map((s) => s.firstChild);
-    const reset = () =>
+    const reset = () => {
+      if (tally.current) tally.current.textContent = "";
       ins.forEach((n, i) => {
         n.style.transform = "";
         n.style.color = "";
         n.style.opacity = "";
         n.firstChild.nodeValue = word[i];
       });
+    };
     reset();
     if (!live) return undefined;
     let raf = 0;
@@ -35,20 +38,8 @@ const Verb = ({ word, text, projects, live, short }) => {
     let clock = 0;
     let last = 0;
     let boxes = [];
-    const LONG = word === "counting" ? 1.8 : 4.5;
+    const LONG = word === "counting" ? 2.4 : 4.5;
     const measure = () => {
-      // digits are wider than letters: hold every letter's space so the word never shifts
-      if (word === "counting") {
-        if (clock > 0 && clock < LONG) return;
-        slots.forEach((n) => {
-          n.style.width = "";
-        });
-        const em = parseFloat(getComputedStyle(line.current).fontSize);
-        const w = slots.map((n) => n.getBoundingClientRect().width / em);
-        slots.forEach((n, k) => {
-          n.style.width = `${w[k]}em`;
-        });
-      }
       boxes = slots.map((s) => [s.offsetLeft, s.offsetWidth]);
     };
     // how close the pointer is to a letter: a wide soft hill that follows the pointer with a delay
@@ -66,14 +57,16 @@ const Verb = ({ word, text, projects, live, short }) => {
         n.style.transform = `translate(${dx}px, ${k * (1 - k) * (i % 2 ? -0.9 : 0.9)}em)`;
       },
       counting: (n, i, t) => {
-        // each letter turns into a number and back
-        const ph = Math.max(0, Math.min(2, (t - 0.1 - i * 0.07) * 2.3));
-        const step = Math.floor(ph + 0.5);
-        const c = step === 0 || step >= 2 ? word[i] : String((i * 3 + step * 4) % 10);
-        if (n.firstChild.nodeValue !== c) n.firstChild.nodeValue = c;
-        n.style.opacity = String(Math.abs(Math.cos(ph * Math.PI)));
-        n.style.transform = c === word[i] ? "" : `scaleX(${Math.min(1, boxes[i][1] / (n.offsetWidth || 1))})`;
-        n.style.color = c === word[i] ? "" : "rgb(var(--olive))";
+        // the letters are counted: each lights up in turn and the number beside the word goes up with it
+        const c = (t - 0.2) * 5;
+        const w = Math.exp(-(((c - i - 0.5) / 0.75) ** 2));
+        n.style.color = w > 0.01 ? `color-mix(in srgb, rgb(var(--olive)) ${Math.round(w * 100)}%, currentColor)` : "";
+        n.style.transform = `translateY(${-w * 0.05}em)`;
+        if (i === 0 && tally.current) {
+          const k = Math.max(0, Math.min(word.length, Math.ceil(c)));
+          const v = k ? String(k) : "";
+          if (tally.current.textContent !== v) tally.current.textContent = v;
+        }
       },
       shaping: (n, i, t) => {
         n.style.transform = `scaleY(${1 + Math.sin(t * 0.9 + i * 0.5) * 0.03 + near(i, 190) * 0.32})`;
@@ -151,6 +144,7 @@ const Verb = ({ word, text, projects, live, short }) => {
               <span className="vb-in">{c}</span>
             </span>
           ))}
+          {word === "counting" && <span className="vb-count" ref={tally} />}
         </span>
       </h2>
       <div className="vb-side">
