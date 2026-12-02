@@ -3060,7 +3060,7 @@
         },
         "flowsLead": "86 screens across seven flows, built from 34 components, 34 design tokens and a small set of calm illustrations.",
         "beforeAfterPairs": {
-          "lead": "Screenshots of the original app next to the redesign, screen by screen. Each pair notes what changed and which usability issue it answers.",
+          "lead": "The original app next to my redesign. Pick a screen to see what changed.",
           "pairs": [
             {
               "key": "welcome",

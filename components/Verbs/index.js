@@ -35,10 +35,11 @@ const Verb = ({ word, text, projects, live, short }) => {
     let clock = 0;
     let last = 0;
     let boxes = [];
+    const LONG = word === "counting" ? 1.8 : 4.5;
     const measure = () => {
       // digits are wider than letters: hold every letter's space so the word never shifts
       if (word === "counting") {
-        if (clock > 0 && clock < 4.5) return;
+        if (clock > 0 && clock < LONG) return;
         slots.forEach((n) => {
           n.style.width = "";
         });
@@ -65,10 +66,10 @@ const Verb = ({ word, text, projects, live, short }) => {
         n.style.transform = `translate(${dx}px, ${k * (1 - k) * (i % 2 ? -0.9 : 0.9)}em)`;
       },
       counting: (n, i, t) => {
-        // each letter fades through three numbers and back to itself
-        const ph = Math.max(0, Math.min(4, (t - 0.2 - i * 0.14) * 1.5));
+        // each letter turns into a number and back
+        const ph = Math.max(0, Math.min(2, (t - 0.1 - i * 0.07) * 2.3));
         const step = Math.floor(ph + 0.5);
-        const c = step === 0 || step >= 4 ? word[i] : String((i * 3 + step * 4) % 10);
+        const c = step === 0 || step >= 2 ? word[i] : String((i * 3 + step * 4) % 10);
         if (n.firstChild.nodeValue !== c) n.firstChild.nodeValue = c;
         n.style.opacity = String(Math.abs(Math.cos(ph * Math.PI)));
         n.style.transform = c === word[i] ? "" : `scaleX(${Math.min(1, boxes[i][1] / (n.offsetWidth || 1))})`;
@@ -105,7 +106,7 @@ const Verb = ({ word, text, projects, live, short }) => {
         seen = e.isIntersecting;
         if (seen && !was) {
           measure();
-          if (t0 < 0 || clock > 4.5 || clock === 0) t0 = word === "ordering" || word === "counting" ? -1 : t0;
+          if (t0 < 0 || clock > LONG || clock === 0) t0 = word === "ordering" || word === "counting" ? -1 : t0;
           run();
         }
       },
@@ -117,7 +118,7 @@ const Verb = ({ word, text, projects, live, short }) => {
     };
     const enter = () => {
       // play again, but never in the middle of a run
-      if ((word === "ordering" || word === "counting") && clock > 4.5) t0 = -1;
+      if ((word === "ordering" || word === "counting") && clock > LONG) t0 = -1;
     };
     const leave = () => {
       px = null;

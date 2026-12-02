@@ -648,60 +648,40 @@ export function BeforeAfterPairs({ data }) {
   const p = pairs[i];
   const go = (n) => setI((n + pairs.length) % pairs.length);
   const onKey = (e, idx) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const n = (idx + (e.key === "ArrowRight" ? 1 : pairs.length - 1)) % pairs.length;
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = (idx + step + pairs.length) % pairs.length;
     go(n);
     document.getElementById(`ba-tab-${pairs[n].key}`)?.focus();
   };
   return (
-    <div className="flex flex-col gap-5">
-      {lead && <p className="max-w-[68ch] text-lg leading-relaxed">{lead}</p>}
-      <div role="tablist" aria-label="Screen" className="flex flex-wrap gap-2">
-        {pairs.map((pair, idx) => (
-          <button
-            key={pair.key}
-            id={`ba-tab-${pair.key}`}
-            role="tab"
-            type="button"
-            aria-selected={idx === i}
-            aria-controls="ba-panel"
-            tabIndex={idx === i ? 0 : -1}
-            onClick={() => go(idx)}
-            onKeyDown={(e) => onKey(e, idx)}
-            className={`px-3 py-2 text-[14px] ${idx === i ? "bg-ink text-bone" : "bg-paper hover:bg-khaki"}`}
-          >
-            {pair.label}
-          </button>
-        ))}
-      </div>
-      <div id="ba-panel" role="tabpanel" aria-labelledby={`ba-tab-${p.key}`} className="bg-paper p-4 tablet:p-8">
-        <div className="grid grid-cols-2 gap-4 tablet:gap-10">
+    <>
+      {lead && <p>{lead}</p>}
+      <div className="ba">
+        <div role="tablist" aria-label="Screen" aria-orientation="vertical" className="ba-tabs">
+          {pairs.map((pair, idx) => (
+            <button key={pair.key} id={`ba-tab-${pair.key}`} role="tab" type="button" aria-selected={idx === i} aria-controls="ba-panel" tabIndex={idx === i ? 0 : -1} onClick={() => go(idx)} onKeyDown={(e) => onKey(e, idx)}>
+              {pair.label}
+            </button>
+          ))}
+        </div>
+        <div id="ba-panel" role="tabpanel" aria-labelledby={`ba-tab-${p.key}`} className="ba-panel">
           {[
-            ["before", "Before · original app", p.before],
-            ["after", "After · redesign", p.after],
+            ["before", "Before", p.before],
+            ["after", "After", p.after],
           ].map(([kind, label, note]) => (
-            <figure key={kind} className="flex flex-col gap-3">
-              <span className={`fu-meta ${kind === "after" ? "text-olive" : "text-fieldgrey"}`}>{label}</span>
-              <Phone src={`${path}${kind}-${p.key}.jpg`} alt={`${p.label}, ${kind === "before" ? "original app" : "redesign"}`} />
-              <figcaption className="text-[14px] leading-snug text-graphite tablet:text-[16px]">{note}</figcaption>
+            <figure key={kind}>
+              <h3>{label}</h3>
+              <div className="ba-phone">
+                <img key={p.key} src={withBase(`${path}${kind}-${p.key}.jpg`)} alt={`${p.label}, ${kind === "before" ? "original app" : "redesign"}`} />
+              </div>
+              <figcaption>{note}</figcaption>
             </figure>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4">
-          <span className="fu-meta text-fieldgrey">
-            {i + 1} / {pairs.length} · answers {p.issues}
-          </span>
-          <span className="flex gap-2">
-            <button type="button" onClick={() => go(i - 1)} className="fu-btn fu-btn-secondary" aria-label="Previous screen">
-              ← Previous
-            </button>
-            <button type="button" onClick={() => go(i + 1)} className="fu-btn fu-btn-primary" aria-label="Next screen">
-              Next →
-            </button>
-          </span>
-        </div>
       </div>
-    </div>
+    </>
   );
 }
 
