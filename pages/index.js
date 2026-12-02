@@ -6,6 +6,7 @@ import Seo from "../components/Seo";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BigText from "../components/BigText";
+import Verbs from "../components/Verbs";
 import PhoneMockup from "../components/PhoneMockup";
 import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
@@ -282,14 +283,7 @@ const Objects = () => {
             ))}
           </div>
         </section>
-        <section aria-label="How I work" className="br-how">
-          {portfolioData.about.practice.map((p) => (
-            <div key={p.title}>
-              <BigText as="h2" by="letter" text={p.title} />
-              <p>{p.items}</p>
-            </div>
-          ))}
-        </section>
+        <Verbs practice={portfolioData.about.practice} projects={portfolioData.projects} short={short} />
       </main>
       <Footer />
     </div>
