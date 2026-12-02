@@ -147,3 +147,70 @@
 
 .sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
 .sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }
+
+/* ——— brutalist pass: one size of small text, very large type, no boxes ——— */
+.ob-page { --pad: clamp(16px, 2.2vw, 32px); font-size: 16px; }
+.br-head { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 var(--pad); background: rgb(var(--bone)); }
+.br-head nav { display: flex; gap: clamp(14px, 2vw, 32px); }
+.br-head a, .br-head button, .br-foot div a { min-height: 44px; display: inline-flex; align-items: center; }
+.br-head a:hover, .br-head button:hover, .br-foot a:hover { color: rgb(var(--olive)); text-decoration: underline; text-underline-offset: 5px; }
+.sc-say { top: auto; bottom: 18px; left: 50%; width: auto; transform: translateX(-50%); text-align: center; font-size: 16px; line-height: 1.3; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.sc-light, .sc-turn, .sc-reset, .sc-turn button { background: none; border: 0; color: rgb(var(--sc-ink)); padding: 0; font: 16px "Inter Tight", sans-serif; }
+.sc-light { gap: 12px; } .sc-light input { width: 110px; background: linear-gradient(rgb(var(--sc-ink)), rgb(var(--sc-ink))) center / 100% 1px no-repeat; }
+.sc-turn { right: var(--pad); } .sc-turn button { font-size: 26px; width: 46px; }
+.sc-turn button:hover { background: none; color: rgb(var(--sc-blue)); }
+.sc-reset { text-decoration: underline; text-underline-offset: 5px; right: var(--pad); top: auto; bottom: 64px; }
+/* names appear only when you point at a thing (they stay in the page for keyboards and screen readers) */
+.sc-labels li { opacity: 0; pointer-events: none; }
+.sc-labels li:has(.is-on), .sc-labels li:focus-within { opacity: 1; pointer-events: auto; }
+.sc-labels small { width: 230px; }
+
+.ob-list { padding: 24px var(--pad) 120px; }
+.ob-filter { gap: 24px; font: 16px "Inter Tight", sans-serif; margin-bottom: 40px; }
+.ob-filter button, .ob-list.is-hot .ob-filter button { border: 0; padding: 0; margin: 0; background: none; }
+.ob-filter button[aria-pressed="true"], .ob-list.is-hot .ob-filter button[aria-pressed="true"] { background: none; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
+.ob-list th { font: 16px "Inter Tight", sans-serif; border: 0; } .ob-list td { border: 0; padding: 0 12px 0 0; }
+.ob-list td.c-title { font-size: clamp(34px, 6.4vw, 108px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
+.ob-list .c-title { width: auto; } .ob-list .c-year { width: 6%; font: 16px "Inter Tight", sans-serif; } .ob-list .c-team { width: 9%; } .ob-list .c-status { width: 9%; } .ob-list .c-skills { display: none; }
+.ob-list tr.is-on td { background: none; color: #fff; }
+
+.br-about { padding: 26vh var(--pad) 22vh; scroll-margin-top: 64px; }
+.br-big { margin: 0; font-size: clamp(38px, 7vw, 124px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 800; }
+.br-cols { margin: 20vh 0 0 auto; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; line-height: 1.45; }
+.br-how { padding: 0 var(--pad) 22vh; }
+.br-how div { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: baseline; gap: 24px; }
+.br-how h2 { margin: 0; font-size: clamp(44px, 11vw, 200px); line-height: 0.88; letter-spacing: -0.06em; font-weight: 800; text-transform: lowercase; }
+.br-foot { padding: 10vh var(--pad) 20px; overflow: hidden; }
+.br-huge { display: block; font-size: 27vw; line-height: 0.8; letter-spacing: -0.07em; font-weight: 800; margin-left: -0.05em; padding-bottom: 0.1em; }
+.br-foot div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.br-foot [role="group"] button { font: 16px "Inter Tight", sans-serif; padding-left: 0; }
+.ob-label em { display: block; font: 16px "Inter Tight", sans-serif; }
+.ob-name { position: absolute; left: var(--pad); top: 0; margin: 0; font-size: 20cqw; line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; white-space: nowrap; z-index: 0; }
+
+@media (max-width: 899px) {
+  .ob-stage { display: block; padding: 0 var(--pad) 60px; }
+  .ob-name { position: static; font-size: 39cqw; white-space: normal; width: min-content; line-height: 0.78; padding: 6vh 0 0; }
+  .ob-say { font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.4; margin: 24px 0 0; }
+  .ob-thing { min-height: 82svh; justify-content: center; gap: 28px; cursor: pointer; }
+  .ob-stage .ob-thing .ob-body { width: 84%; }
+  .ob-k-switch .ob-body { width: 46% !important; } .ob-k-rijks .ob-body, .ob-k-bronze .ob-body { width: 52% !important; }
+  .ob-thing .phone-body { height: 112cqw; }
+  .ob-label { align-self: stretch; text-align: left; padding: 0; background: none; font-size: 11cqw; line-height: 0.95; letter-spacing: -0.05em; font-weight: 800; }
+  .ob-thing:hover .ob-label { background: none; color: rgb(var(--olive)); }
+  .ob-stage { display: flex; flex-direction: column; } .ob-name { order: -2; } .ob-say { order: -1; }
+  .br-cols, .br-how div { grid-template-columns: 1fr; } .br-how div { margin-bottom: 40px; gap: 12px; } .br-about { padding-block: 16vh; } .br-cols { margin-top: 10vh; }
+  .ob-list .c-year, .ob-list .c-team, .ob-list .c-status { display: none; } .ob-list td.c-title { padding-bottom: 18px; }
+  .ob-filter { gap: 14px; }
+}
+
+/* calmer: the same big type one weight lighter, names always on, the facts in the list */
+.br-big, .br-how h2, .br-huge, .ob-name, .ob-list td.c-title { font-weight: 600; letter-spacing: -0.045em; }
+.sc-labels li { opacity: 1; pointer-events: auto; }
+.sc-labels a { font-weight: 500; }
+.sc-stage .sc-labels a:not(.is-on) { background: none; }
+.sc-say { font-size: 18px; }
+.br-huge, .br-huge:hover { text-decoration: none !important; }
+.ob-label em { letter-spacing: 0; margin-top: 10px; }
+.ob-list td.c-title { font-size: clamp(34px, 4.1vw, 72px); line-height: 1.04; }
+@media (min-width: 900px) { .ob-list .c-skills { display: table-cell; width: 25%; } .ob-list .c-title { width: 49%; } }
+.ob-list td { font-size: 16px; padding-bottom: 14px; }

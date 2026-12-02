@@ -3,17 +3,11 @@ import { useRouter } from "next/router";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Seo from "../components/Seo";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import About from "../components/About";
-import Journey from "../components/Journey";
-import Archive from "../components/Archive";
+import A11yControls from "../components/A11yControls";
 import PhoneMockup from "../components/PhoneMockup";
 import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
-import { withBase, byDateDesc, useMotionOn, usePrefersReducedMotion } from "../utils";
+import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
 
 // the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
 const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false });
@@ -30,66 +24,22 @@ const PHONE = "section medita breathe".split(" ").map((x) => `/images/projects/u
 const O = "/images/objects/";
 const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} className={cls} />;
 
-// the rover turns to face the pointer: 36 views in one 9 x 4 sheet
-const Rover = ({ live }) => {
-  const el = useRef(null);
-  useEffect(() => {
-    if (!live) return undefined;
-    const move = (e) => {
-      const r = el.current.getBoundingClientRect();
-      const a = Math.atan2(e.clientX - (r.left + r.width / 2), Math.max(60, e.clientY - (r.top + r.height / 2) + 260));
-      const i = (Math.round((a / (Math.PI * 2)) * 36) + 36) % 36;
-      el.current.style.backgroundPosition = `${((i % 9) / 8) * 100}% ${(Math.floor(i / 9) / 3) * 100}%`;
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [live]);
-  return <div ref={el} className="ob-rover" style={{ backgroundImage: `url(${withBase(`${O}rover.webp`)})` }} />;
-};
-
 // x, y: centre, in % of the stage; w: width in % of the stage
 const THINGS = [
-  { id: "11", x: 9.5, y: 27, w: 11, r: -4, kind: "tag" },
-  { id: "12", x: 26, y: 23, w: 16, r: 0, kind: "memes" },
-  { id: "13", x: 29, y: 60, w: 17, r: 3, kind: "record" },
-  { id: "20", x: 46, y: 40, w: 14.5, r: 0, kind: "phone" },
-  { id: "14", x: 64.5, y: 24, w: 18, r: 0, kind: "wall" },
-  { id: "18", x: 66, y: 66, w: 26, r: 0, kind: "rover" },
-  { id: "0", x: 89, y: 33, w: 8.5, r: 5, kind: "bronze" },
-  { id: "17", x: 89, y: 80, w: 15, r: -3, kind: "poster" },
-  { id: "22", x: 46, y: 89, w: 13, r: -1.5, kind: "card" },
+  { id: "18", x: 66, y: 72, w: 24, pic: "car" },
+  { id: "20", x: 44, y: 42, w: 14, phone: true },
+  { id: "0", x: 90, y: 40, w: 11, pic: "bronze" },
+  { id: "12", x: 24, y: 72, w: 17, memes: true },
+  { id: "11", x: 11, y: 36, w: 14, pic: "tag" },
+  { id: "17", x: 59, y: 32, w: 11, pic: "rijks" },
+  { id: "14", x: 76, y: 28, w: 17, pic: "screen" },
+  { id: "22", x: 27, y: 30, w: 8, pic: "switch" },
 ];
 
-const Body = ({ kind, project, live }) => {
-  if (kind === "phone") return <PhoneMockup clips={PHONE} playing={live} />;
-  if (kind === "rover") return <Rover live={live} />;
-  if (kind === "tag")
-    return (
-      <div className="ob-tag">
-        <i />
-        {img(`${O}coat.webp`)}
-      </div>
-    );
-  if (kind === "memes") return <div className="ob-memes">{["troll", "pepe", "gusta", "doge"].map((m) => <span key={m}>{img(`${O}meme-${m}.webp`)}</span>)}</div>;
-  if (kind === "record")
-    return (
-      <div className="ob-flip">
-        <div className="ob-front">{img(`${O}record.webp`)}</div>
-        <div className="ob-back">
-          <b>9,882</b>
-          <span>scans of lesbian and feminist activism, 1976-2015</span>
-        </div>
-      </div>
-    );
-  if (kind === "wall") return <div className="ob-wall">{img(live ? "/images/projects/14-loop43.webp" : project.cardWebp)}</div>;
-  if (kind === "bronze") return <div className="ob-bronze">{img(`${O}bronze.webp`)}</div>;
-  if (kind === "poster") return <div className="ob-poster">{img(`${O}poster.webp`)}</div>;
-  return (
-    <div className="ob-card">
-      <span>Collective Decision Making in Shared Spaces</span>
-      <i>In progress</i>
-    </div>
-  );
+const Body = ({ t, live }) => {
+  if (t.phone) return <PhoneMockup clips={PHONE} playing={live} />;
+  if (t.memes) return <div className="ob-memes">{["troll", "pepe", "gusta", "doge"].map((m) => <span key={m}>{img(`${O}meme-${m}.webp`)}</span>)}</div>;
+  return img(`${O}flat-${t.pic}.webp`);
 };
 
 const short = (p) => p.short || p.title.split(" live at ")[0].replace(" - @THEVOID", "");
@@ -155,8 +105,8 @@ const Surface = ({ projects, live }) => {
           <Link
             key={t.id}
             href={`/projects/${t.id}`}
-            className={`ob-thing ob-k-${t.kind}`}
-            style={{ "--x": `${x}%`, "--y": `${y}%`, "--w": `${t.w}cqw`, "--r": `${t.r}deg` }}
+            className={`ob-thing ob-k-${t.pic || "other"}`}
+            style={{ "--x": `${x}%`, "--y": `${y}%`, "--w": `${t.w}cqw`, "--r": "0deg" }}
             draggable={false}
             onPointerDown={(e) => down(e, t)}
             onPointerMove={move}
@@ -167,15 +117,17 @@ const Surface = ({ projects, live }) => {
             onFocus={() => router.prefetch(`/projects/${t.id}`)}
           >
             <span className="ob-body">
-              <Body kind={t.kind} project={p} live={live} />
+              <Body t={t} live={live} />
             </span>
-            <span className="ob-label">{short(p)}</span>
+            <span className="ob-label">
+              {short(p)}
+              {p.category === "Work in Progress" && <em>in progress</em>}
+            </span>
           </Link>
         );
       })}
-      <p className="ob-say">
-        I&rsquo;m an HCI researcher and designer. These are things I made. <span>Drag them around, or open one.</span>
-      </p>
+      <p className="ob-name" aria-hidden="true">alice picco</p>
+      <p className="ob-say">HCI researcher and designer, Amsterdam.</p>
       {moved && (
         <button type="button" className="ob-reset" onClick={() => setPos({})}>
           Put everything back
@@ -301,12 +253,6 @@ const Objects = () => {
       ob.disconnect();
     };
   }, []);
-  const all = useMemo(() => [...portfolioData.projects].sort(byDateDesc), []);
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const t = setTimeout(() => ScrollTrigger.refresh(), 400);
-    return () => clearTimeout(t);
-  }, [view, three]);
   const pick = (v) => {
     setView(v);
     window.history.replaceState(window.history.state, "", v === "list" ? "#list" : window.location.pathname);
@@ -314,17 +260,20 @@ const Objects = () => {
   return (
     <div id="top" className="ob-page min-h-screen bg-bone text-ink">
       <Seo title="Alice Picco, HCI researcher & designer" description={portfolioData.about.lead} />
-      <Header />
+      <header className="br-head">
+        <a href="#top">alice picco</a>
+        <nav aria-label="Main">
+          <button type="button" aria-pressed={view === "list"} onClick={() => pick(view === "list" ? "objects" : "list")}>
+            {view === "list" ? "objects" : "list"}
+          </button>
+          <a href="#about">about</a>
+          <Link href="/resume">cv</Link>
+          <Link href="/contact">contact</Link>
+        </nav>
+      </header>
       <main id="main-content" tabIndex={-1} className={live ? "ob-live" : ""}>
         <h1 className="sr-only">Alice Picco, HCI researcher and designer</h1>
         <section id="work" aria-label="Work" className={`ob-work scroll-mt-16 is-${view}`}>
-        <div className="ob-switch" role="group" aria-label="View the work as">
-          {["objects", "list"].map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => pick(v)}>
-              {v}
-            </button>
-          ))}
-        </div>
         {view === "list" ? <List projects={portfolioData.projects} live={live} /> : three === null ? (
           <div className="sc-stage" />
         ) : three ? (
@@ -333,11 +282,32 @@ const Objects = () => {
           <Surface projects={portfolioData.projects} live={live} />
         )}
         </section>
-        <About />
-        <Journey projects={all.filter((p) => p.category !== "Archive")} />
-        <Archive projects={all.filter((p) => p.category === "Archive")} />
+        <section id="about" aria-label="About" className="br-about">
+          <p className="br-big">{portfolioData.about.lead}</p>
+          <div className="br-cols">
+            {portfolioData.about.paragraphs.map((t) => (
+              <p key={t.slice(0, 20)}>{t}</p>
+            ))}
+          </div>
+        </section>
+        <section aria-label="How I work" className="br-how">
+          {portfolioData.about.practice.map((p) => (
+            <div key={p.title}>
+              <h2>{p.title}</h2>
+              <p>{p.items}</p>
+            </div>
+          ))}
+        </section>
       </main>
-      <Footer />
+      <footer className="br-foot">
+        <Link href="/contact" className="br-huge">
+          contact
+        </Link>
+        <div>
+          <A11yControls compact />
+          <Link href="/accessibility">accessibility</Link>
+        </div>
+      </footer>
     </div>
   );
 };

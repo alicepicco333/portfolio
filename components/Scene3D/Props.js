@@ -198,7 +198,7 @@ export const Switch = ({ live, hot, api }) => {
   });
   return (
     <>
-      <group position={[0, 3.1, 0]}>
+      <group position={[0, 2.05, 0]}>
         <mesh geometry={body} castShadow>
           <meshStandardMaterial color="#fbfbfc" roughness={0.35} />
         </mesh>
@@ -212,7 +212,7 @@ export const Switch = ({ live, hot, api }) => {
           </mesh>
         </group>
       </group>
-      <group ref={dots} position={[-0.77, 2.05, 0.005]}>
+      <group ref={dots} position={[-0.77, 1.02, 0.005]}>
         {CROWD.map((i) => (
           <mesh key={i} position={[i * 0.14, 0, 0]}>
             <circleGeometry args={[0.048, 20]} />
@@ -344,6 +344,38 @@ export const Dust = ({ api, live }) => {
     <mesh ref={m} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
       <ringGeometry args={[0.9, 1, 64]} />
       <meshBasicMaterial color="#1a1aff" transparent opacity={0} depthWrite={false} />
+    </mesh>
+  );
+};
+
+// the name, painted across the wall: ink by day, the blue by night
+export const Name = ({ api }) => {
+  const m = useRef();
+  const [x, t] = useMemo(() => canvasTex(4096, 1024), []);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const paint = () => {
+      x.clearRect(0, 0, 4096, 1024);
+      x.fillStyle = "#fff";
+      x.textAlign = "center";
+      x.font = '600 400px "Inter Tight", sans-serif';
+      x.letterSpacing = "-20px";
+      const w = x.measureText("alice picco").width;
+      x.font = `600 ${(400 * 4040) / w}px "Inter Tight", sans-serif`;
+      x.letterSpacing = `${(-20 * 4040) / w}px`;
+      x.fillText("alice picco", 2048, 790);
+      t.needsUpdate = true;
+      invalidate();
+    };
+    paint();
+    document.fonts.load('600 400px "Inter Tight"').then(paint, paint);
+  }, [x, t, invalidate]);
+  const a = useMemo(() => new THREE.Color("#0e0e10"), []);
+  useFrame(() => m.current.color.copy(a).lerp(BLUE, Math.max(0, api.current.nightNow * 1.4 - 0.4)));
+  return (
+    <mesh position={[0, 2.62, -3.5]} raycast={() => null}>
+      <planeGeometry args={[13.1, 3.275]} />
+      <meshBasicMaterial ref={m} map={t} transparent depthWrite={false} toneMapped={false} />
     </mesh>
   );
 };
