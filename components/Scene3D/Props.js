@@ -10,7 +10,9 @@ export const useTex = (src) => {
   t.anisotropy = 8;
   return t;
 };
-const DARK = "#2b292e";
+const BLUE = new THREE.Color("#1a1aff");
+const PALE = new THREE.Color("#9c9cff");
+const AMBER = new THREE.Color("#f08a00");
 const canvasTex = (w, h) => {
   const c = document.createElement("canvas");
   c.width = w;
@@ -177,100 +179,51 @@ export const HaltePhone = ({ live, hot }) => {
   );
 };
 
-// The thesis: a shared room. Point at it and the window opens, the curtains move and the dial finds a new balance.
-export const Room = ({ live, hot, api }) => {
-  const l = useRef();
-  const r = useRef();
-  const cur = useRef();
+// The thesis: the light switch of a shared room. Clicking it turns the light on or off for everyone; the dots are
+// the people in the room, and some (amber) are uncomfortable either way. Never who.
+const CROWD = Array.from({ length: 12 }, (_, i) => i);
+export const Switch = ({ live, hot, api }) => {
+  const rocker = useRef();
   const dots = useRef();
-  const k = useRef(0);
-  const wall = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo(-1.55, 0).lineTo(1.55, 0).lineTo(1.55, 2.75).lineTo(-1.55, 2.75).closePath();
-    const h = new THREE.Path();
-    h.moveTo(-1.2, 0.65).lineTo(-1.2, 2.4).lineTo(0.5, 2.4).lineTo(0.5, 0.65).closePath();
-    s.holes.push(h);
-    return new THREE.ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: false }).translate(0, 0, -0.16);
-  }, []);
-  const people = useMemo(() => Array.from({ length: 14 }, (_, i) => ({ a: -2.2 + (i / 13) * 4.4, b: Math.sin(i * 7.1) * 0.3 })), []);
-  useFrame(({ clock }, dt) => {
-    k.current = ease(k.current, hot ? 1 : 0, live ? dt : 1, 4);
-    api.current.window = k.current;
-    l.current.rotation.y = k.current * 1.15;
-    r.current.rotation.y = -k.current * 1.15;
-    const t = clock.elapsedTime;
-    cur.current.children.forEach((c, i) => {
-      c.rotation.x = live ? Math.sin(t * 2.4 + i * 0.5) * 0.12 * k.current - k.current * 0.14 : 0;
-    });
-    // everyone's comfort, as dots round the dial: scattered when shut, closer together when the room has changed
-    dots.current.children.forEach((d, i) => {
-      const a = people[i].a * (1 - 0.6 * k.current) + people[i].b * (1 - k.current);
-      d.position.set(Math.sin(a) * 0.24, Math.cos(a) * 0.24, 0.07);
+  const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(1.5, 1.5, 0.12), { depth: 0.08, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 12 }), []);
+  const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.92, 0.92, 0.06), { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 }), []);
+  useFrame((_, dt) => {
+    const off = api.current.night > 0.5;
+    const d = live ? dt : 1;
+    rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.13 * (hot ? 0.75 : 1), d, 18);
+    dots.current.children.forEach((m, i) => {
+      const unhappy = off ? i % 3 === 0 : i % 4 === 1;
+      m.material.color.lerp(unhappy ? AMBER : off ? PALE : BLUE, Math.min(1, d * 6));
     });
   });
-  const Sash = ({ x, w, innerRef, dir }) => (
-    <group ref={innerRef} position={[x, 1.525, 0.02]}>
-      <mesh position={[(dir * w) / 2, 0, 0]}>
-        <planeGeometry args={[w - 0.1, 1.62]} />
-        <meshPhysicalMaterial color="#cfe3ff" transparent opacity={0.35} roughness={0.05} side={THREE.DoubleSide} />
-      </mesh>
-      {[[0.03, 0], [w - 0.03, 0]].map(([p], i) => (
-        <mesh key={i} position={[dir * p, 0, 0]} castShadow>
-          <boxGeometry args={[0.07, 1.75, 0.07]} />
-          <meshStandardMaterial color="#1a1aff" roughness={0.5} />
-        </mesh>
-      ))}
-      {[0.84, 0, -0.84].map((y) => (
-        <mesh key={y} position={[(dir * w) / 2, y, 0]} castShadow>
-          <boxGeometry args={[w, 0.06, 0.07]} />
-          <meshStandardMaterial color="#1a1aff" roughness={0.5} />
-        </mesh>
-      ))}
-    </group>
-  );
   return (
     <>
-      <mesh geometry={wall} castShadow receiveShadow>
+      {/* a piece of the wall it belongs to */}
+      <mesh position={[0, 1.3, -0.14]} castShadow receiveShadow>
+        <boxGeometry args={[2.3, 2.6, 0.26]} />
         <meshStandardMaterial color="#ecedf0" roughness={0.95} />
       </mesh>
-      <mesh position={[-0.35, 0.62, 0.09]} castShadow>
-        <boxGeometry args={[1.95, 0.06, 0.3]} />
-        <meshStandardMaterial color="#f7f7f9" />
-      </mesh>
-      <Sash innerRef={l} x={-1.2} w={0.85} dir={1} />
-      <Sash innerRef={r} x={0.5} w={0.85} dir={-1} />
-      <mesh position={[-0.35, 2.58, 0.12]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.02, 0.02, 2.05, 10]} />
-        <meshStandardMaterial color={DARK} />
-      </mesh>
-      <group ref={cur}>
-        {[-1.3, -1.2, -1.1, 0.4, 0.5, 0.6].map((x, i) => (
-          <group key={x} position={[x, 2.57, 0.13 + (i % 2) * 0.03]}>
-            <mesh position={[0, -0.95, 0]} castShadow>
-              <boxGeometry args={[0.115, 1.9, 0.02]} />
-              <meshStandardMaterial color="#f4f4f7" transparent opacity={0.9} roughness={1} />
-            </mesh>
-          </group>
-        ))}
-      </group>
-      {/* the dial */}
-      <group position={[1.07, 1.5, 0.02]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-          <cylinderGeometry args={[0.34, 0.36, 0.1, 48]} />
-          <meshStandardMaterial color="#1c1c1f" roughness={0.35} />
+      <group position={[0, 1.5, 0]}>
+        <mesh geometry={body} castShadow>
+          <meshStandardMaterial color="#fbfbfc" roughness={0.35} />
         </mesh>
-        <mesh position={[0, 0, 0.055]}>
-          <circleGeometry args={[0.1, 32]} />
-          <meshBasicMaterial color="#7e7eff" toneMapped={false} />
-        </mesh>
-        <group ref={dots}>
-          {people.map((_, i) => (
-            <mesh key={i}>
-              <circleGeometry args={[0.026, 14]} />
-              <meshBasicMaterial color={i === 0 || i === 13 ? "#ffb02e" : "#ffffff"} toneMapped={false} />
-            </mesh>
-          ))}
+        <group ref={rocker} position={[0, 0, 0.08]}>
+          <mesh geometry={key} castShadow>
+            <meshStandardMaterial color="#ffffff" roughness={0.3} />
+          </mesh>
+          <mesh position={[0, 0.28, 0.115]}>
+            <boxGeometry args={[0.22, 0.035, 0.012]} />
+            <meshBasicMaterial color="#1a1aff" toneMapped={false} />
+          </mesh>
         </group>
+      </group>
+      <group ref={dots} position={[-0.77, 0.42, 0.005]}>
+        {CROWD.map((i) => (
+          <mesh key={i} position={[i * 0.14, 0, 0]}>
+            <circleGeometry args={[0.048, 20]} />
+            <meshBasicMaterial color="#1a1aff" toneMapped={false} />
+          </mesh>
+        ))}
       </group>
     </>
   );
@@ -358,88 +311,22 @@ export const Folder = ({ live, hot }) => {
   );
 };
 
-// A lamp: click it for night or day; at night its head follows the pointer and lights what you look at
-const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-export const Lamp = ({ live, hot, api, pos }) => {
-  const head = useRef();
-  const bulb = useRef();
-  const spot = useRef();
-  const root = useRef();
-  const pool = useRef();
-  const target = useMemo(() => new THREE.Object3D(), []);
-  const aim = useRef(new THREE.Vector3(0.5, 0.6, 0.8));
+// with the light off, a soft torch follows the pointer over the table
+const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.6);
+export const Torch = ({ api, live }) => {
+  const l = useRef();
   const hit = useMemo(() => new THREE.Vector3(), []);
-  const inv = useMemo(() => new THREE.Vector3(), []);
-  const glow = useMemo(() => {
-    const [x, t] = canvasTex(256, 256);
-    const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gr.addColorStop(0, "rgba(255,226,170,0.75)");
-    gr.addColorStop(0.45, "rgba(255,214,150,0.3)");
-    gr.addColorStop(1, "rgba(255,214,150,0)");
-    x.fillStyle = gr;
-    x.fillRect(0, 0, 256, 256);
-    return t;
-  }, []);
-  useEffect(() => {
-    spot.current.target = target;
-  }, [target]);
   useFrame(({ raycaster, camera, pointer }, dt) => {
-    const n = api.current.nightNow;
     if (live) {
       raycaster.setFromCamera(pointer, camera);
       if (raycaster.ray.intersectPlane(floor, hit)) {
-        hit.x = Math.max(-6, Math.min(6, hit.x));
-        hit.z = Math.max(-4, Math.min(4, hit.z));
-        hit.y = 0.5;
-        aim.current.lerp(hit, Math.min(1, dt * 5));
+        hit.set(Math.max(-6, Math.min(6, hit.x)), 2.3, Math.max(-3, Math.min(4, hit.z)) + 1);
+        l.current.position.lerp(hit, Math.min(1, dt * 6));
       }
     }
-    // the target and the pool live in the lamp's own space
-    inv.copy(aim.current);
-    root.current.worldToLocal(inv);
-    target.position.copy(inv);
-    target.updateMatrixWorld();
-    pool.current.position.set(inv.x, 0.012, inv.z);
-    pool.current.material.opacity = n;
-    head.current.lookAt(aim.current);
-    spot.current.intensity = n * 260;
-    bulb.current.emissiveIntensity = 0.3 + n * 3 + (hot ? 0.8 : 0);
+    l.current.intensity = api.current.nightNow * 26;
   });
-  const steel = <meshStandardMaterial color="#1a1aff" roughness={0.4} metalness={0.2} />;
-  return (
-    <group ref={root}>
-      <mesh position={[0, 0.05, 0]} castShadow>
-        <cylinderGeometry args={[0.5, 0.52, 0.1, 40]} />
-        {steel}
-      </mesh>
-      <mesh position={[0, 1.5, 0]} castShadow>
-        <cylinderGeometry args={[0.035, 0.035, 2.9, 14]} />
-        {steel}
-      </mesh>
-      <mesh position={[0.45, 3.1, 0.25]} rotation={[0.4, 0, -1.05]} castShadow>
-        <cylinderGeometry args={[0.03, 0.03, 1.15, 12]} />
-        {steel}
-      </mesh>
-      <group position={[0.92, 3.35, 0.5]}>
-        <group ref={head}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0.12]} castShadow>
-            <cylinderGeometry args={[0.12, 0.42, 0.55, 32, 1, true]} />
-            <meshStandardMaterial color="#1a1aff" roughness={0.4} side={THREE.DoubleSide} />
-          </mesh>
-          <mesh position={[0, 0, 0.2]}>
-            <sphereGeometry args={[0.15, 20, 14]} />
-            <meshStandardMaterial ref={bulb} color="#fff3d6" emissive="#ffd98a" emissiveIntensity={0.3} toneMapped={false} />
-          </mesh>
-        </group>
-        <spotLight ref={spot} color="#ffdca0" angle={0.34} penumbra={0.75} distance={24} decay={1.7} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} />
-      </group>
-      <primitive object={target} />
-      <mesh ref={pool} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
-        <planeGeometry args={[6.2, 6.2]} />
-        <meshBasicMaterial map={glow} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-      </mesh>
-    </group>
-  );
+  return <pointLight ref={l} position={[0, 2.3, 2]} color="#ffdca0" distance={8} decay={1.8} />;
 };
 
 // a ring of dust where a thing is put down

@@ -4,7 +4,7 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
-import { Dust, Folder, HaltePhone, Label, Lamp, Room, ease, faceGeo, roundRect, useTex } from "./Props";
+import { Dust, Folder, HaltePhone, Label, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -166,18 +166,18 @@ const Memes = (p) => (
   </>
 );
 
-// say: one line in Alice's voice, shown with the name when you point at the thing
+// One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
+// name when you point at the thing
 const THINGS = [
-  { id: "14", p: [3.75, -2.7], r: -0.26, foot: [0, 0], up: 3.25, B: Wall, say: "I write the visuals live, while the music plays." },
-  { id: "22", p: [-2.75, -2.5], r: 0.16, foot: [0, 0], up: 3.1, B: Room, say: "Who decides how a shared room feels? Open the window." },
-  { id: "11", p: [-4.75, -0.1], r: 0.32, foot: [0, 0.75], B: Label, say: "I designed and built this Amsterdam label's website." },
-  { id: "20", p: [-0.6, 0.15], r: 0.04, foot: [0, 0.4], B: Phone, say: "Starting therapy online, made easier to understand." },
-  { id: "17", p: [1.25, -0.6], r: -0.06, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
-  { id: "0", p: [5.2, 0.1], r: -0.25, foot: [0, 0.7], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-2.75, 0.95], r: 0.12, foot: [0, 1.05], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [3.1, 1.55], r: 0, foot: [0, 1.6], B: Car, say: "It listens, and it stops when you make a fist." },
-  { id: "13", p: [0.1, 2.5], r: -0.1, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
-  { id: "lamp", p: [-5.45, -2.4], r: 0.2, foot: [0, 0], up: 3.05, B: Lamp, say: "Click me." },
+  { id: "14", p: [2.5, -2.6], r: -0.16, s: 1.1, foot: [0, 0], up: 3.5, B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "22", p: [-2.6, -2.1], r: 0.14, s: 1, foot: [0, 0], up: 3.05, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
+  { id: "11", p: [-4.6, -1.0], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "20", p: [-0.75, -0.45], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
+  { id: "17", p: [0.95, -0.45], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
+  { id: "0", p: [4.85, -0.5], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
+  { id: "12", p: [-3.75, 2.0], r: 0.16, s: 0.82, foot: [0, 0.95], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "18", p: [2.75, 1.45], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "13", p: [-0.7, 2.15], r: -0.08, s: 1.05, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
 ];
 
 const LIMIT = 1.15; // how far the scene turns each way: past this you would see plain backs
@@ -280,7 +280,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       api.current.grab = false;
       api.current.dragging = false;
       invalidate();
-      if (!far) api.current.open(t.id);
+      if (!far) api.current.press(t.id);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -301,9 +301,11 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       onPointerOut={() => setHot((h) => (h === t.id ? null : h))}
     >
       <group ref={tilt}>
+        <group scale={t.s}>
         <Suspense fallback={null}>
           <B live={live} hot={hot} api={api} />
         </Suspense>
+        </group>
       </group>
     </group>
   );
@@ -336,9 +338,9 @@ const Rig = ({ live, api, going }) => {
       q.lean += ((live ? pointer.x * 0.1 * calm : 0) - q.lean) * k * 0.4;
       q.rise += ((live ? pointer.y * 0.5 * calm : 0) - q.rise) * k * 0.4;
       const w = q.yaw + q.lean + q.sc * 0.55;
-      const R = (12.6 + q.sc * 2) * far;
-      camera.position.set(Math.sin(w) * R, (4.9 + q.rise + q.pitch + q.sc * 6) * far, Math.cos(w) * R);
-      look.current.set(0, 1.35 - q.sc * 0.6, 0);
+      const R = (11.3 + q.sc * 2) * far;
+      camera.position.set(Math.sin(w) * R, (5.0 + q.rise + q.pitch + q.sc * 6) * far, Math.cos(w) * R);
+      look.current.set(0, 1.0 - q.sc * 0.4, 0);
       a.yawNow = w;
     }
     camera.lookAt(look.current);
@@ -365,12 +367,11 @@ const Light = ({ api, live, stage }) => {
     if (!scene.background) scene.background = new THREE.Color();
     scene.background.copy(bg);
     const day = 1 - n;
-    const w = a.window || 0;
     // the sun goes down to the left as the day ends
     sun.current.position.set(-5 - n * 5, 9 - n * 7.2, 6 - n * 3);
-    sun.current.intensity = 0.12 + day * 2.1 + w * 0.5 * day;
+    sun.current.intensity = 0.12 + day * 2.1;
     sun.current.color.setRGB(1, 1 - Math.min(1, n * 1.6) * 0.32, 1 - Math.min(1, n * 1.6) * 0.6);
-    sky.current.intensity = 0.28 + day * 1.85;
+    sky.current.intensity = 0.42 + day * 1.7;
     const dark = n > 0.62;
     if (stage.current && stage.current.dataset.dark !== String(dark)) stage.current.dataset.dark = String(dark);
   });
@@ -415,10 +416,6 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   api.current.moved = () => setMoved(true);
   api.current.open = (id) => {
     if (going) return;
-    if (id === "lamp") {
-      setNight(api.current.night > 0.5 ? 0 : 1);
-      return;
-    }
     if (!live) {
       router.push(`/projects/${id}`);
       return;
@@ -485,6 +482,8 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
   };
+  // the switch switches; everything else opens. Its name opens the thesis.
+  api.current.press = (id) => (id === "22" ? setNight(api.current.night > 0.5 ? 0 : 1) : api.current.open(id));
   const key = (e, id) => {
     const s = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, -0.3], ArrowDown: [0, 0.3] }[e.key];
     if (!s) return;
@@ -512,6 +511,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <planeGeometry args={[60, 40]} />
           <shadowMaterial opacity={0.26} />
         </mesh>
+        <Torch api={api} live={live} />
         <Dust api={api} live={live} />
         {THINGS.map((t) => (
           <Thing key={t.id} t={t} live={live} hot={hot === t.id} setHot={setHot} api={api} />
@@ -526,12 +526,6 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               api.current.labels[t.id] = el;
             }}
           >
-            {t.id === "lamp" ? (
-              <button type="button" className={hot === t.id ? "is-on" : ""} aria-pressed={night > 0.5} onClick={() => api.current.open(t.id)} onKeyDown={(e) => key(e, t.id)} onFocus={() => setHot(t.id)} onBlur={() => setHot(null)} onMouseEnter={() => setHot(t.id)} onMouseLeave={() => setHot(null)}>
-                Lamp
-                <small>{t.say}</small>
-              </button>
-            ) : (
             <a
               href={withBase(`/projects/${t.id}/`)}
               className={hot === t.id ? "is-on" : ""}
@@ -549,12 +543,11 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               {short(projects.find((p) => p.id === t.id))}
               <small>{t.say}</small>
             </a>
-            )}
           </li>
         ))}
       </ul>
       <p className="sc-say">
-        I&rsquo;m Alice, an HCI researcher and designer. This is my table. <span>Open something, move it, or turn off the sun.</span>
+        I&rsquo;m Alice, an HCI researcher and designer. This is my table. <span>Open something, move it, or turn off the light.</span>
       </p>
       <label className="sc-light">
         <span>{clock ? `${clock} in Amsterdam` : "Light"}</span>
