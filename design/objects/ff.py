@@ -5,7 +5,7 @@ exe = [None] + glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\ms-playwright\firef
 with sync_playwright() as p:
     for e in exe:
         try: b = p.firefox.launch(**({"executable_path": e} if e else {})); break
-        except Exception as x: print("no", e, str(x)[:150]); b = None
+        except Exception as x: print("no", e, type(x).__name__); b = None
     if b:
         for red in ("no-preference", "reduce"):
             g = b.new_page(viewport={"width": 1440, "height": 900}, reduced_motion=red); er = []; g.on("pageerror", lambda e: er.append(str(e)[:200]))
