@@ -4,6 +4,7 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
+import { useBake } from "./bake";
 import { Dust, HaltePhone, Label, Name, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
@@ -12,6 +13,7 @@ const O = "/images/objects/";
 // a playlist of muted clips on one video texture; with motion off it holds one frame
 const useClips = (clips, live, still) => {
   const invalidate = useThree((s) => s.invalidate);
+  const dom = useThree((s) => s.gl.domElement);
   const [tex, setTex] = useState(null);
   useEffect(() => {
     if (!live) {
@@ -25,9 +27,20 @@ const useClips = (clips, live, still) => {
     const v = document.createElement("video");
     let i = 0;
     Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: clips.length === 1, src: withBase(clips[0]) });
-    const t = new THREE.VideoTexture(v);
+    // like THREE.VideoTexture, but read only when the scene is drawn: that one wakes the page for every video frame
+    const t = new THREE.Texture(v);
+    let shown = -1;
+    t.isVideoTexture = true;
+    t.update = () => {
+      if (v.readyState >= 2 && v.currentTime !== shown) {
+        shown = v.currentTime;
+        t.needsUpdate = true;
+      }
+    };
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
+    t.anisotropy = 4;
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearFilter;
     const next = () => {
       i = (i + 1) % clips.length;
       v.src = withBase(clips[i]);
@@ -36,7 +49,11 @@ const useClips = (clips, live, still) => {
     v.addEventListener("loadeddata", () => setTex(t), { once: true });
     v.addEventListener("ended", next);
     v.play().catch(() => {});
+    // no decoding while the scene is off screen
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    io.observe(dom);
     return () => {
+      io.disconnect();
       v.pause();
       v.removeAttribute("src");
       v.load();
@@ -46,9 +63,9 @@ const useClips = (clips, live, still) => {
   return tex;
 };
 
-const PHONE = "section medita breathe".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
+const PHONE = "section medita breathe".split(" ").map((x) => `/images/objects/phone-${x}.mp4`);
 const Phone = ({ live, hot }) => {
-  const tex = useClips(PHONE, live, "/images/projects/unobravo/motion-medita-poster.jpg");
+  const tex = useClips(PHONE, live, "/images/objects/phone-medita-poster.jpg");
   const g = useRef();
   const H = 3.2;
   const W = (H * 720) / 1556;
@@ -87,13 +104,13 @@ const Bronze = ({ live, hot }) => {
         <meshStandardMaterial color="#1a1aff" roughness={0.6} />
       </mesh>
       <group ref={g} position={[0, 0.3 + h / 2, 0]} rotation={[0, -0.25, 0]}>
-        <mesh castShadow>
-          <planeGeometry args={[w, h, 110, 220]} />
+        <mesh castShadow raycast={() => null}>
+          <planeGeometry args={[w, h, 64, 128]} />
           {face}
         </mesh>
         {/* the slab behind the carved face */}
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <mesh key={i} position={[0, 0, -0.015 * i]} castShadow={i === 5}>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} position={[0, 0, -0.04 * i]}>
             <planeGeometry args={[w, h]} />
             <meshStandardMaterial map={map} alphaTest={0.5} color="#8d88b8" side={THREE.DoubleSide} />
           </mesh>
@@ -106,12 +123,14 @@ const Bronze = ({ live, hot }) => {
 // the live set, on a screen that stands on a tripod
 const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metalness={0.3} />;
 const Wall = ({ live }) => {
+  const g = useRef();
+  useBake(g);
   const tex = useClips([`${O}wall.mp4`], live, "/images/projects/14-g2.jpg");
   const W = 3.2;
   const H = 2.4;
   const Y = 2.0;
   return (
-    <group>
+    <group ref={g}>
       <mesh position={[0, Y, 0]} castShadow>
         <boxGeometry args={[W + 0.16, H + 0.16, 0.05]} />
         <Dark />
@@ -153,8 +172,8 @@ const Sticker = ({ name, pos, size, ry, live, hot, n }) => {
   return (
     <group position={pos} rotation={[0, ry, 0]}>
       <group ref={g}>
-        {[0, 1, 2, 3].map((i) => (
-          <mesh key={i} position={[0, h / 2 + 0.06, -i * 0.012]} castShadow={i === 0}>
+        {[0, 1].map((i) => (
+          <mesh key={i} position={[0, h / 2 + 0.06, -i * 0.03]} castShadow={i === 0}>
             <planeGeometry args={[w, h]} />
             <meshStandardMaterial map={map} alphaTest={0.45} color={i ? "#d8d8de" : "#fff"} side={THREE.DoubleSide} roughness={0.6} />
           </mesh>
@@ -201,7 +220,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   const lift = useRef(0);
   const tilt = useRef(null);
   const sq = useRef(0);
-  const born = useRef(t.fixed ? 1 : -0.25 - THINGS.indexOf(t) * 0.09);
+  const born = useRef(t.fixed ? 1 : -0.1 - THINGS.indexOf(t) * 0.07);
   const vel = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
@@ -230,7 +249,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     const ox = o.position.x;
     if (live && born.current < 1) {
       // each thing drops onto the surface, one after another
-      born.current = Math.min(1, born.current + Math.min(dt, 0.05) * 1.7);
+      born.current = Math.min(1, born.current + Math.min(dt, 0.08) * 2);
       const b = Math.max(0, born.current);
       const hop = b < 0.55 ? 1 - (b / 0.55) ** 2 : Math.abs(Math.sin(((b - 0.55) / 0.45) * Math.PI)) * 0.06;
       o.position.set(x, hop * 5, z);
@@ -250,7 +269,11 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     if (el) {
       const w = api.current.yawNow;
       v.set(o.position.x + t.foot[1] * Math.sin(w), t.up || 0, o.position.z + t.foot[1] * Math.cos(w)).project(camera);
-      el.style.transform = `translate(${((v.x + 1) / 2) * size.width}px, ${((1 - v.y) / 2) * size.height}px) translate(-50%, 0)`;
+      const at = `translate(${(((v.x + 1) / 2) * size.width).toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px) translate(-50%, 0)`;
+      if (el.dataset.at !== at) {
+        el.dataset.at = at;
+        el.style.transform = at;
+      }
     }
   });
 
@@ -363,6 +386,67 @@ const Rig = ({ live, api, going }) => {
   return null;
 };
 
+// How often the scene is drawn: about 60 times a second while something happens, 24 at rest (the videos), never off
+// screen. Shadows are redrawn only while something moves. If the computer cannot keep up, the picture gets coarser.
+const Pace = ({ api, live, seen, setDpr }) => {
+  const { invalidate, gl } = useThree();
+  const until = useRef(0);
+  const slow = useRef([0, 0, 0]);
+  useEffect(() => {
+    let raf = 0;
+    let timer = 0;
+    let last = 0;
+    const wake = () => {
+      until.current = Math.max(until.current, performance.now() + 1400);
+      if (timer) {
+        clearTimeout(timer);
+        timer = 0;
+        raf = requestAnimationFrame(tick);
+      }
+      if (!live) {
+        gl.shadowMap.needsUpdate = true;
+        invalidate();
+      }
+    };
+    until.current = performance.now() + 4000; // the opening
+    const ev = ["pointermove", "pointerdown", "scroll", "keydown", "input"];
+    ev.forEach((e) => window.addEventListener(e, wake, { passive: true }));
+    const tick = (now) => {
+      const busy = now < until.current || api.current.grab || api.current.orbit || Math.abs(api.current.night - api.current.nightNow) > 0.004;
+      const gap = now - last;
+      // at rest a slow timer, so the browser is not woken for every screen refresh
+      if (busy) raf = requestAnimationFrame(tick);
+      else
+        timer = setTimeout(() => {
+          timer = 0;
+          raf = requestAnimationFrame(tick);
+        }, 60);
+      if (gap < (busy ? 13 : 30)) return;
+      if (busy && last) {
+        const q = slow.current;
+        q[0] = q[0] * 0.95 + Math.min(gap, 200) * 0.05;
+        q[1] += 1;
+        if (q[1] > 60 && q[0] > 30 && q[2] < 2) {
+          q[2] += 1;
+          q[0] = 16;
+          q[1] = 0;
+          setDpr(q[2] === 1 ? 1 : 0.75);
+        }
+      }
+      last = now;
+      gl.shadowMap.needsUpdate = busy;
+      invalidate();
+    };
+    if (live && seen) raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      ev.forEach((e) => window.removeEventListener(e, wake));
+    };
+  }, [live, seen, invalidate, gl, api, setDpr]);
+  return null;
+};
+
 // day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in
 const DAY = new THREE.Color("#d5d6db");
 const DUSK = new THREE.Color("#8f91c4");
@@ -400,7 +484,7 @@ const Light = ({ api, live, stage }) => {
       <directionalLight
         ref={sun}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
         shadow-camera-left={-10}
@@ -432,6 +516,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const stage = useRef(null);
   const [seen, setSeen] = useState(true);
   const [turning, setTurning] = useState(false);
+  const [dpr, setDpr] = useState([1, 1.5]);
   api.current.moved = () => setMoved(true);
   api.current.open = (id) => {
     if (going) return;
@@ -518,12 +603,14 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         aria-hidden="true"
         shadows
         flat
-        dpr={[1, 1.75]}
-        frameloop={!seen ? "never" : live ? "always" : "demand"}
+        dpr={dpr}
+        frameloop={!seen ? "never" : "demand"}
         camera={{ fov: 31, position: [0, 4.7, 13], near: 0.1, far: 60 }}
-        gl={{ alpha: true, antialias: true }}
+        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         onCreated={({ gl, invalidate }) => {
           poke.current = invalidate;
+          gl.shadowMap.autoUpdate = false;
+          gl.shadowMap.needsUpdate = true;
           gl.domElement.addEventListener("webglcontextlost", onFail);
         }}
       >
@@ -542,6 +629,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <boxGeometry args={[70, 0.12, 0.04]} />
           <meshStandardMaterial color="#eeeef2" roughness={0.9} />
         </mesh>
+        <Pace api={api} live={live} seen={seen} setDpr={setDpr} />
         <Torch api={api} live={live} />
         <Dust api={api} live={live} />
         {THINGS.map((t) => (

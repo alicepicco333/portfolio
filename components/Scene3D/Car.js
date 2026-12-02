@@ -1,6 +1,7 @@
 import React, { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { Hit, useBake } from "./bake";
 
 // The Arduino car as built, from the voice-test video: clear base, two wheels and a caster, yellow motors, 4 x AA
 // and a 9 V, an L298N motor driver (red light), an Arduino Uno with an HC-05 (green light) and an HC-SR04 at the front.
@@ -21,7 +22,7 @@ const X = [0, 0, Math.PI / 2];
 const Z = [Math.PI / 2, 0, 0];
 
 const Wire = ({ pts, c }) => {
-  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((v) => new THREE.Vector3(...v))), 28, 0.013, 6), [pts]);
+  const geo = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((v) => new THREE.Vector3(...v))), 18, 0.013, 5), [pts]);
   return (
     <mesh geometry={geo} castShadow>
       <meshStandardMaterial color={c} roughness={0.5} />
@@ -54,6 +55,9 @@ const Car = ({ live, hot }) => {
     return new THREE.ExtrudeGeometry(q, { depth: 0.04, bevelEnabled: false, curveSegments: 20 });
   }, []);
   const spin = useRef(0);
+  useBake(left);
+  useBake(right);
+  useBake(g);
 
   // it turns on the spot towards the pointer, wheels turning against each other, as it does on a voice command
   useFrame(({ pointer, clock }, dt) => {
@@ -69,15 +73,16 @@ const Car = ({ live, hot }) => {
 
   return (
     <group ref={g} rotation={[0, -0.45, 0]} scale={0.92}>
-      <mesh geometry={plate} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.5, 0]} castShadow>
-        <meshPhysicalMaterial color="#dfe7ef" transparent opacity={0.5} roughness={0.12} side={THREE.DoubleSide} />
+      <Hit s={[2.3, 1.1, 3]} p={[0, 0.6, -0.05]} />
+      <mesh raycast={() => null} geometry={plate} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.5, 0]} castShadow>
+        <meshStandardMaterial color="#dfe7ef" transparent opacity={0.5} roughness={0.12} side={THREE.DoubleSide} />
       </mesh>
 
       {/* wheels: black tyre, yellow hub with spokes */}
       {[[-1.02, left], [1.02, right]].map(([x, ref]) => (
-        <group key={x} ref={ref} position={[x, 0.48, 0.3]}>
+        <group key={x} ref={ref} userData={{ keep: true }} position={[x, 0.48, 0.3]}>
           <mesh rotation={[0, Math.PI / 2, 0]} castShadow>
-            <torusGeometry args={[0.39, 0.1, 14, 40]} />
+            <torusGeometry args={[0.39, 0.1, 10, 28]} />
             <meshStandardMaterial color="#19191b" roughness={0.9} />
           </mesh>
           <mesh rotation={[0, Math.PI / 2, 0]} castShadow>
@@ -142,11 +147,10 @@ const Car = ({ live, hot }) => {
       ))}
       <Box s={[0.3, 0.14, 0.12]} p={[-0.1, 0.69, 0.34]} c="#2f5fd0" />
       <Rod a={0.07} h={0.18} p={[0.22, 0.7, 0.3]} c="#26262a" />
-      <mesh position={[0.02, 0.67, 0.2]}>
+      <mesh userData={{ keep: true }} position={[0.02, 0.67, 0.2]}>
         <sphereGeometry args={[0.05, 16, 12]} />
         <meshStandardMaterial ref={lamp} color="#ff2a2a" emissive="#ff1a1a" emissiveIntensity={2} toneMapped={false} />
       </mesh>
-      <pointLight position={[0.02, 0.85, 0.25]} color="#ff2020" intensity={live ? 1 : 0.8} distance={1.5} />
 
       {/* Arduino Uno */}
       <Box s={[0.72, 0.04, 0.92]} p={[0.3, 0.6, -0.8]} c="#0c7480" />
@@ -158,11 +162,10 @@ const Car = ({ live, hot }) => {
       {/* HC-05 on its small board, green light */}
       <Box s={[0.28, 0.03, 0.6]} p={[0.4, 0.98, -0.72]} c="#1d8a3a" r={[0.25, 0.1, 0]} />
       <Box s={[0.2, 0.04, 0.3]} p={[0.41, 1.02, -0.82]} c="#14602a" r={[0.25, 0.1, 0]} />
-      <mesh position={[0.36, 1.0, -0.5]}>
+      <mesh userData={{ keep: true }} position={[0.36, 1.0, -0.5]}>
         <sphereGeometry args={[0.04, 14, 10]} />
         <meshStandardMaterial color="#3dff6a" emissive="#1dff4d" emissiveIntensity={2.4} toneMapped={false} />
       </mesh>
-      <pointLight position={[0.36, 1.15, -0.45]} color="#30ff60" intensity={0.8} distance={1.3} />
       {/* white breadboard */}
       <Box s={[0.5, 0.09, 0.6]} p={[-0.42, 0.63, -0.68]} c="#f1f1ee" r={[0, 0.06, 0]} />
       <Box s={[0.4, 0.092, 0.02]} p={[-0.42, 0.632, -0.68]} c="#cfcfca" r={[0, 0.06, 0]} />

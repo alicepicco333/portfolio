@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { gsap } from "gsap";
 
 // Visitor controls for motion, contrast and the dark theme. The choice is stored on this device and applied
 // as data-motion / data-contrast / data-theme on <html> (read before paint in _document.js, which also
@@ -49,9 +48,12 @@ const A11yControls = ({ className = "", compact = false }) => {
     } catch (e) {}
     if (next === "off") {
       // finish every running animation where it would end, and stop the loops
-      gsap.globalTimeline.getChildren(true, true, true).forEach((t) => {
-        t.progress(1);
-        t.kill();
+      document.getAnimations?.().forEach((a) => {
+        try {
+          a.finish();
+        } catch (e) {
+          a.cancel();
+        }
       });
     }
     setMotion(next);

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
@@ -75,7 +75,7 @@ export const Label = ({ live, hot }) => {
   useEffect(() => {
     const l = document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond&display=swap&text=Teigetje%26Wolra%C2%AE";
     document.head.appendChild(l);
     const again = () => {
       draw(t.current);
@@ -185,16 +185,24 @@ const CROWD = Array.from({ length: 12 }, (_, i) => i);
 export const Switch = ({ live, hot, api }) => {
   const rocker = useRef();
   const dots = useRef();
+  const tints = useMemo(() => CROWD.map(() => new THREE.Color("#1a1aff")), []);
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    CROWD.forEach((i) => dots.current.setMatrixAt(i, m.makeTranslation(i * 0.14, 0, 0)));
+    dots.current.instanceMatrix.needsUpdate = true;
+  }, []);
   const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(1.5, 1.5, 0.12), { depth: 0.08, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 12 }), []);
   const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.92, 0.92, 0.06), { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 }), []);
   useFrame((_, dt) => {
     const off = api.current.night > 0.5;
     const d = live ? dt : 1;
     rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.13 * (hot ? 0.75 : 1), d, 18);
-    dots.current.children.forEach((m, i) => {
+    CROWD.forEach((i) => {
       const unhappy = off ? i % 3 === 0 : i % 4 === 1;
-      m.material.color.lerp(unhappy ? AMBER : off ? PALE : BLUE, Math.min(1, d * 6));
+      tints[i].lerp(unhappy ? AMBER : off ? PALE : BLUE, Math.min(1, d * 6));
+      dots.current.setColorAt(i, tints[i]);
     });
+    dots.current.instanceColor.needsUpdate = true;
   });
   return (
     <>
@@ -212,14 +220,10 @@ export const Switch = ({ live, hot, api }) => {
           </mesh>
         </group>
       </group>
-      <group ref={dots} position={[-0.77, 1.02, 0.005]}>
-        {CROWD.map((i) => (
-          <mesh key={i} position={[i * 0.14, 0, 0]}>
-            <circleGeometry args={[0.048, 20]} />
-            <meshBasicMaterial color="#1a1aff" toneMapped={false} />
-          </mesh>
-        ))}
-      </group>
+      <instancedMesh ref={dots} args={[null, null, CROWD.length]} position={[-0.77, 1.02, 0.005]} raycast={() => null}>
+        <circleGeometry args={[0.048, 16]} />
+        <meshBasicMaterial toneMapped={false} />
+      </instancedMesh>
     </>
   );
 };
@@ -377,7 +381,7 @@ const makeLetters = () => {
 export const Name = ({ api, live }) => {
   const [set, setSet] = useState(makeLetters);
   const g = useRef();
-  const t = useRef(live ? -0.2 : 9);
+  const t = useRef(9); // the page has already shown the name, so it does not rise again
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
     document.fonts.load('600 360px "Inter Tight"').then(() => {
@@ -400,7 +404,7 @@ export const Name = ({ api, live }) => {
   return (
     <group ref={g} position={[0, 2.3, -3.5]} scale={set.k}>
       {set.list.map((l, i) => (
-        <mesh key={i} position={[l.x, live ? -4 : 0, i * 0.002]} userData={{ x: l.x }} raycast={() => null}>
+        <mesh key={i} position={[l.x, 0, i * 0.002]} userData={{ x: l.x }} raycast={() => null}>
           <planeGeometry args={[l.w, 1.3 * EM]} />
           <meshBasicMaterial map={l.t} transparent depthWrite={false} toneMapped={false} />
         </mesh>

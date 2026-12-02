@@ -273,8 +273,10 @@
 .vb-side a { display: inline-flex; align-items: center; min-height: 32px; font-size: 20px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .vb-side a:hover { color: rgb(var(--olive)); }
 @media (max-width: 899px) { .vb { grid-template-columns: 1fr; gap: 14px; padding: 36px 0; } .br-page main .vb h2 { font-size: 22vw; } .vb-side a { min-height: 44px; } }
-.vb-in { will-change: transform; }
 .vb-in { flex: none; transform-origin: 50% 82%; }
 
 .vb-count { position: absolute; left: calc(100% + 0.12em); top: 0.06em; font-size: 0.3em; line-height: 1; letter-spacing: -0.03em; color: rgb(var(--olive)); font-variant-numeric: tabular-nums; }
 .vb-in { color: inherit; }
+
+/* until the scene has loaded, the name is already there */
+.sc-wait p { position: absolute; left: 50%; top: 11.5%; transform: translateX(-50%); margin: 0; font-size: 18.6vw; line-height: 1; letter-spacing: -0.045em; font-weight: 600; white-space: nowrap; }

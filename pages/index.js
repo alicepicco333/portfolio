@@ -13,7 +13,12 @@ import portfolioData from "../data/portfolio.json";
 import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
 
 // the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
-const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false });
+const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false, loading: () => <Wait /> });
+const Wait = () => (
+  <div className="sc-stage sc-wait">
+    <p aria-hidden="true">alice picco</p>
+  </div>
+);
 const canGL = () => {
   try {
     return !!document.createElement("canvas").getContext("webgl2");
@@ -23,7 +28,7 @@ const canGL = () => {
 };
 
 // The homepage: the projects as things on a surface (drag them, click to open), or as one sortable table.
-const PHONE = "section medita breathe".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
+const PHONE = "section medita breathe".split(" ").map((x) => `/images/objects/phone-${x}.mp4`);
 const O = "/images/objects/";
 const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} className={cls} />;
 
@@ -172,7 +177,7 @@ const List = ({ projects, live }) => {
   const on = rows.find((r) => r.id === hot)?.p;
   const still = on && (on.homeCard || on.cardWebp || on.cardImage || on.imageSrc);
   const shown = on && (on.id === "20" || still);
-  const clip = on && live && on.video?.src;
+  const clip = on && live && on.clip;
   return (
     <div className={`ob-list ${shown ? "is-hot" : ""}`}>
       {shown && (
@@ -226,7 +231,13 @@ const List = ({ projects, live }) => {
   );
 };
 
-const Objects = () => {
+export async function getStaticProps() {
+  const keep = ["id", "title", "short", "category", "date", "collaborators", "tags", "homeCard", "cardWebp", "cardImage", "imageSrc"];
+  const projects = portfolioData.projects.map((p) => ({ ...Object.fromEntries(keep.filter((k) => p[k] !== undefined).map((k) => [k, p[k]])), clip: p.video?.src || null }));
+  return { props: { projects, about: portfolioData.about } };
+}
+
+const Objects = ({ projects, about }) => {
   const [view, setView] = useState("objects");
   const motionSetting = useMotionOn();
   const reduced = usePrefersReducedMotion();
@@ -244,7 +255,10 @@ const Objects = () => {
     const wide = window.matchMedia("(min-width: 900px)");
     const gl = canGL();
     const read = () => setThree(gl && wide.matches);
-    read();
+    // the page first, then the scene
+    const later = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 500 }) : (f) => setTimeout(f, 300);
+    if (gl && wide.matches) later(read);
+    else read();
     wide.addEventListener("change", read);
     const el = document.documentElement;
     const theme = () => setDark(el.dataset.theme === "dark");
@@ -262,28 +276,28 @@ const Objects = () => {
   };
   return (
     <div id="top" className={`ob-page is-${view} min-h-screen bg-bone text-ink `}>
-      <Seo title="Alice Picco, HCI researcher & designer" description={portfolioData.about.lead} />
+      <Seo title="Alice Picco, HCI researcher & designer" description={about.lead} />
       <Header view={view} pick={pick} />
       <main id="main-content" tabIndex={-1} className={live ? "ob-live" : ""}>
         <h1 className="sr-only">Alice Picco, HCI researcher and designer</h1>
         <section id="work" aria-label="Work" className={`ob-work scroll-mt-16 is-${view}`}>
-        {view === "list" ? <List projects={portfolioData.projects} live={live} /> : three === null ? (
-          <div className="sc-stage" />
+        {view === "list" ? <List projects={projects} live={live} /> : three === null ? (
+          <Wait />
         ) : three ? (
-          <Scene3D projects={portfolioData.projects} live={live} short={short} dark={dark} onFail={() => setThree(false)} />
+          <Scene3D projects={projects} live={live} short={short} dark={dark} onFail={() => setThree(false)} />
         ) : (
-          <Surface projects={portfolioData.projects} live={live} />
+          <Surface projects={projects} live={live} />
         )}
         </section>
         <section id="about" aria-label="About" className="br-about">
-          <BigText className="br-big" text={portfolioData.about.lead} />
+          <BigText className="br-big" text={about.lead} />
           <div className="br-cols">
-            {portfolioData.about.paragraphs.map((t) => (
+            {about.paragraphs.map((t) => (
               <p key={t.slice(0, 20)}>{t}</p>
             ))}
           </div>
         </section>
-        <Verbs practice={portfolioData.about.practice} projects={portfolioData.projects} short={short} />
+        <Verbs practice={about.practice} projects={projects} short={short} />
       </main>
       <Footer />
     </div>

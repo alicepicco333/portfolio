@@ -88,9 +88,19 @@ const Verb = ({ word, text, projects, live, short }) => {
       over += (here - over) * (1 - Math.exp(-dt * 3));
       clock = (now - t0) / 1000;
       ins.forEach((n, i) => act(n, i, (now - t0) / 1000));
-      if (seen && !document.hidden) raf = requestAnimationFrame(frame);
+      // slow drifting needs few frames; following the pointer, or a run in progress, needs all of them
+      const running = (word === "ordering" || word === "counting") && clock < LONG;
+      const done = (word === "ordering" || word === "counting") && clock >= LONG && px === null;
+      if (seen && !document.hidden && !done) {
+        if (running || over > 0.02) raf = requestAnimationFrame(frame);
+        else raf = -setTimeout(() => (raf = requestAnimationFrame(frame)), 40 - (performance.now() % 40));
+      }
     };
     const run = () => {
+      if (raf < 0) {
+        clearTimeout(-raf);
+        raf = 0;
+      }
       if (!raf && seen) raf = requestAnimationFrame(frame);
     };
     const io = new IntersectionObserver(
@@ -112,6 +122,7 @@ const Verb = ({ word, text, projects, live, short }) => {
     const enter = () => {
       // play again, but never in the middle of a run
       if ((word === "ordering" || word === "counting") && clock > LONG) t0 = -1;
+      run();
     };
     const leave = () => {
       px = null;
@@ -123,7 +134,8 @@ const Verb = ({ word, text, projects, live, short }) => {
     window.addEventListener("resize", measure);
     document.addEventListener("visibilitychange", run);
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf < 0) clearTimeout(-raf);
+      else cancelAnimationFrame(raf);
       io.disconnect();
       L.removeEventListener("pointerenter", enter);
       L.removeEventListener("pointermove", move);

@@ -7,19 +7,26 @@ const PhoneMockup = ({ clips, playing = true }) => {
   const [at, setAt] = useState(0);
   const els = useRef([]);
   const count = clips.length;
+  const box = useRef(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     els.current.forEach((v, i) => {
       if (!v) return;
-      if (i === at && playing) {
+      if (i === at && playing && seen) {
         v.currentTime = 0;
         v.play().catch(() => {});
       } else v.pause();
     });
-  }, [at, playing]);
+  }, [at, playing, seen]);
 
   return (
-    <div className="phone-body" aria-hidden="true">
+    <div ref={box} className="phone-body" aria-hidden="true">
       <div className="phone-screen">
         {clips.map((c, i) => (
           <video
@@ -30,7 +37,7 @@ const PhoneMockup = ({ clips, playing = true }) => {
             data-pos={i === at ? "now" : i === (at + count - 1) % count ? "before" : "next"}
             src={withBase(c)}
             poster={withBase(c.replace(".mp4", "-poster.jpg"))}
-            preload={i === at || i === (at + 1) % count ? "auto" : "none"}
+            preload={seen && i === at ? "auto" : "none"}
             muted
             playsInline
             tabIndex={-1}
