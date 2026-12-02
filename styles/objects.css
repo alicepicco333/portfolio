@@ -102,3 +102,18 @@
   .ob-list .c-year { width: 16%; } .ob-list .c-title { width: 56%; }
   .ob-filter { display: flex; } .ob-filter button { padding: 0 9px; font-size: 13px; }
 }
+
+/* the 3D scene (components/Scene3D) */
+.sc-stage { position: relative; height: calc(100svh - 64px); min-height: 560px; overflow: hidden; }
+.sc-stage canvas { touch-action: none; }
+.sc-stage.is-hot canvas { cursor: grab; }
+.sc-stage.is-hot canvas:active { cursor: grabbing; }
+.sc-labels { list-style: none; margin: 0; padding: 0; transition: opacity 250ms; }
+.sc-labels li { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.sc-labels a { display: block; padding: 3px 7px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; background: rgb(var(--bone) / 0.88); }
+.sc-labels a.is-on, .sc-labels a:hover { background: rgb(var(--olive-fill)); color: #fff; }
+.sc-labels a:focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 2px; }
+.sc-stage.is-going .sc-labels, .sc-stage.is-going .sc-say { opacity: 0; }
+.sc-say { position: absolute; left: max(16px, 2.2vw); top: 18px; width: min(640px, 60%); margin: 0; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; pointer-events: none; }
+.sc-say span { color: rgb(var(--olive)); }
+.sc-reset { position: absolute; right: max(16px, 2.2vw); top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(var(--ink)); font: 14px "JetBrains Mono", monospace; background: rgb(var(--paper)); }

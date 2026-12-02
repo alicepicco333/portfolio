@@ -1,12 +1,23 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import Seo from "../components/Seo";
 import Header from "../components/Header";
 import PhoneMockup from "../components/PhoneMockup";
 import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
 import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
+
+// the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
+const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false });
+const canGL = () => {
+  try {
+    return !!document.createElement("canvas").getContext("webgl2");
+  } catch (e) {
+    return false;
+  }
+};
 
 // Draft homepage: the projects as things on a surface (drag them, click to open), or as one sortable table.
 const PHONE = "splash section booked medita breathe call".split(" ").map((x) => `/images/projects/unobravo/motion-${x}.mp4`);
@@ -265,6 +276,25 @@ const Objects = () => {
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
+  // null until the browser is known, so nothing flashes
+  const [three, setThree] = useState(null);
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 900px)");
+    const gl = canGL();
+    const read = () => setThree(gl && wide.matches);
+    read();
+    wide.addEventListener("change", read);
+    const el = document.documentElement;
+    const theme = () => setDark(el.dataset.theme === "dark");
+    theme();
+    const ob = new MutationObserver(theme);
+    ob.observe(el, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => {
+      wide.removeEventListener("change", read);
+      ob.disconnect();
+    };
+  }, []);
   const pick = (v) => {
     setView(v);
     window.history.replaceState(window.history.state, "", v === "list" ? "#list" : window.location.pathname);
@@ -282,7 +312,13 @@ const Objects = () => {
             </button>
           ))}
         </div>
-        {view === "list" ? <List projects={portfolioData.projects} live={live} /> : <Surface projects={portfolioData.projects} live={live} />}
+        {view === "list" ? <List projects={portfolioData.projects} live={live} /> : three === null ? (
+          <div className="sc-stage" />
+        ) : three ? (
+          <Scene3D projects={portfolioData.projects} live={live} short={short} dark={dark} onFail={() => setThree(false)} />
+        ) : (
+          <Surface projects={portfolioData.projects} live={live} />
+        )}
       </main>
     </div>
   );
