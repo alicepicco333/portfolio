@@ -6,12 +6,11 @@ import portfolioData from "../../data/portfolio.json";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import CaseStudy from "../../components/CaseStudy";
-import MethodStrip, { stepsOf } from "../../components/Method";
-import ProjectGraph from "../../components/ProjectGraph";
+import BigText from "../../components/BigText";
 import { TryIt, Clip } from "../../components/Prototype";
 import Deck from "../../components/Deck";
 import PlateSections from "../../components/PlateSections";
-import { byDateDesc, categoryMeta, withBase, projectStyle } from "../../utils";
+import { byDateDesc, withBase, projectStyle } from "../../utils";
 
 // Template filler ("Introductory paragraph for…") is hidden until real copy is written.
 const PLACEHOLDER = /^(Introductory paragraph|Middle explanatory section|Closing summary)/;
@@ -59,223 +58,133 @@ export async function getStaticProps({ params }) {
         middleText: realText(project.middleText),
         conclusionText: realText(project.conclusionText),
       },
-      number: String(index + 1).padStart(2, "0"),
       next: { id: next.id, title: next.title },
     },
   };
 }
 
-export default function ProjectPage({ project, number, next }) {
-  const { short } = categoryMeta(project.category);
-  const steps = stepsOf(project.id);
+// the one row every part of a project page is built from: its name on the left, the text on the right
+const Row = ({ title, children }) => (
+  <section className="pj-sec">
+    <h2 className="pj-h2">{title}</h2>
+    <div className="pj-body">{children}</div>
+  </section>
+);
+
+export default function ProjectPage({ project, next }) {
+  const p = project;
+  const meta = [
+    ["When", p.dateLabel],
+    ["Role", p.summary?.role],
+    ["With", Array.isArray(p.collaborators) && p.collaborators.length ? p.collaborators.join(", ") : null],
+    ["For", p.context],
+    ["Tools", p.summary?.stack],
+  ].filter(([, v]) => v);
+  const notes = !p.caseStudy && [p.middleText, p.conclusionText].filter(Boolean);
+  const plainGrid = !p.caseStudy && !["deck", "sections"].includes(p.gallery) && p.gridImages.length > 0;
 
   return (
-    <div className={`min-h-screen bg-bone text-ink ${project.accent ? "project-theme" : ""}`} style={projectStyle(project.accent, project.accentHC)}>
-      <Seo
-        title={`${project.title} | Alice Picco`}
-        description={project.description}
-        path={`/projects/${project.id}/`}
-        image={project.cardImage || project.imageSrc || undefined}
-        type="article"
-      />
-
+    <div className={`pj min-h-screen bg-bone text-ink ${p.accent ? "project-theme" : ""}`} style={projectStyle(p.accent, p.accentHC)}>
+      <Seo title={`${p.title} | Alice Picco`} description={p.description} path={`/projects/${p.id}/`} image={p.cardImage || p.imageSrc || undefined} type="article" />
       <Header />
-
       <main id="main-content" tabIndex={-1}>
-        <section className="grid gap-x-4 gap-y-8 px-4 pb-8 pt-6 tablet:px-10 laptop:grid-cols-4 laptop:pb-10 laptop:pt-10">
-          <div className="flex flex-col gap-1">
-            <Link href="/#list" className="fu-meta -my-2 inline-flex min-h-[40px] w-max items-center text-fieldgrey hover:text-ink">
-              ← All work
-            </Link>
-            <span className="fu-title text-xl">{short}</span>
+        <div className="pj-top">
+          <BigText as="h1" text={p.title} />
+          <p className="pj-lead">{p.introText}</p>
+          <div className="pj-go">
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noreferrer">
+                Visit the site ↗
+              </a>
+            )}
+            {p.category === "Work in Progress" && <span>In progress</span>}
           </div>
-          <div className="flex flex-col gap-8 laptop:col-span-3">
-            <h1 className="fu-display max-w-[980px] text-[44px] tablet:text-phi3">
-              {project.title.split(" ").slice(0, -1).join(" ")}{" "}
-              <span className="whitespace-nowrap">
-              {project.title.split(" ").slice(-1)[0]}
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="title-link ml-3 inline-block align-baseline text-olive transition-transform hover:-translate-y-1 hover:translate-x-1"
-                  aria-label={`Open ${project.title} (opens in a new tab)`}
-                >
-                  ↗
-                </a>
-              )}
-              </span>
-            </h1>
-            <p className="max-w-[720px] text-xl leading-snug tablet:text-phi1 tablet:leading-[1.15]">{project.introText}</p>
-            {steps.length > 0 && <MethodStrip used={steps} />}
-          </div>
-        </section>
+        </div>
 
-        {/* the work itself, before any numbers: a prototype to try takes the highlight's place */}
-        {project.tryIt && <TryIt data={project.tryIt} title={project.title} first />}
-        {!project.tryIt && project.highlightImage && (
-          <figure className="mx-auto w-fit max-w-full px-4 tablet:px-10">
-            {/* the whole image at its own shape, never cropped; the caption sits under it */}
-            <img src={withBase(project.highlightImage)} alt={project.highlightCaption || project.title} className="mx-auto block h-auto max-h-[78vh] w-auto max-w-full border border-ink" fetchpriority="high" />
-            {project.highlightCaption && <figcaption className="mt-3 max-w-[720px] text-[16px] leading-snug text-graphite">{project.highlightCaption}</figcaption>}
+        {p.tryIt && <TryIt data={p.tryIt} title={p.title} first />}
+        {!p.tryIt && p.highlightImage && (
+          <figure className="pj-wide">
+            <img src={withBase(p.highlightImage)} alt={p.highlightCaption || p.title} fetchpriority="high" />
+            {p.highlightCaption && <figcaption>{p.highlightCaption}</figcaption>}
           </figure>
         )}
 
-        <section className="grid gap-x-4 gap-y-8 px-4 pb-16 pt-12 tablet:px-10 laptop:grid-cols-4 laptop:pb-[110px] laptop:pt-16">
-          <div className="hidden laptop:block">
-            <div className="sticky top-24">
-              <ProjectGraph projectId={project.id} />
-            </div>
-          </div>
-          <div className="flex flex-col gap-8 laptop:col-span-3">
-            {project.facts?.length > 0 && (
-              <dl className="grid max-w-[980px] grid-cols-2 gap-x-6 gap-y-5 py-2 laptop:grid-cols-4" aria-label="Key facts">
-                {project.facts.map(([value, label]) => (
-                  <div key={label} className="flex flex-col-reverse justify-end gap-1">
-                    <dt className="text-[16px] leading-snug text-graphite">{label}</dt>
-                    <dd className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-olive tabular-nums tablet:text-[36px]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {project.shows && (
-              <p className="max-w-[68ch] text-[19px] leading-snug">
-                {project.shows}
-              </p>
-            )}
-            {project.summary && (
-              <dl className="grid max-w-[900px] gap-x-6 gap-y-5 pt-2 tablet:grid-cols-2 laptopl:grid-cols-3">
-                {[
-                  ["Brief", project.summary.brief],
-                  ["Role", project.summary.role],
-                  ["Method", project.summary.method],
-                  ["Outcome", project.summary.outcome],
-                  ["Stack", project.summary.stack],
-                ]
-                  .filter(([, value]) => value)
-                  .map(([label, value]) => (
-                  <div key={label} className="flex flex-col gap-1">
-                    <dt className="font-mono text-[14px] uppercase tracking-[0.1em] text-olive">{label}</dt>
-                    <dd className="text-[18px] leading-snug">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {project.decisions?.length > 0 && (
-              <section aria-labelledby="decisions-title" className="max-w-[900px] pt-6">
-                <h2 id="decisions-title" className="font-mono text-[14px] uppercase tracking-[0.1em] text-olive">
-                  Key decisions
-                </h2>
-                <ol className="mt-3 flex flex-col">
-                  {project.decisions.map((d, i) => (
-                    <li key={d.choice} className="grid gap-x-5 gap-y-2 py-5 first:pt-2 tablet:grid-cols-[40px_1fr]">
-                      <span className="font-mono text-[14px] text-olive" aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        <p className="text-[19px] font-semibold leading-snug">{d.choice}</p>
-                        <dl className="grid gap-x-4 gap-y-1.5 text-[16px] leading-snug tablet:grid-cols-[80px_1fr]">
-                          <dt className="font-mono text-[14px] uppercase text-graphite tablet:pt-0.5">Why</dt>
-                          <dd>{d.why}</dd>
-                          {d.result && (
-                            <>
-                              <dt className="font-mono text-[14px] uppercase text-graphite tablet:pt-0.5">Result</dt>
-                              <dd>{d.result}</dd>
-                            </>
-                          )}
-                        </dl>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-            <dl className="grid max-w-[720px] gap-x-4 gap-y-2 pt-4 text-[16px] tablet:grid-cols-[140px_1fr]">
-              <dt className="text-fieldgrey">Date</dt>
-              <dd>{project.dateLabel}</dd>
-              {project.context && (
-                <>
-                  <dt className="text-fieldgrey">Context</dt>
-                  <dd>{project.context}</dd>
-                </>
-              )}
-              {Array.isArray(project.collaborators) && (
-                <>
-                  <dt className="text-fieldgrey">With</dt>
-                  <dd>{project.collaborators.length ? project.collaborators.join(", ") : "Solo project"}</dd>
-                </>
-              )}
-              <dt className="text-fieldgrey">Category</dt>
-              <dd>{project.category}</dd>
-            </dl>
-            {project.reworkNote && (
-              <p className="max-w-[720px] border-l-2 border-olive pl-4 text-[16px] leading-snug text-graphite">{project.reworkNote}</p>
-            )}
-          </div>
-        </section>
-
-        {project.embed && (
-          <figure className="px-4 pt-10 tablet:px-10">
-            <div className="relative w-full max-w-[1200px] border border-ink bg-ink" style={{ aspectRatio: project.embedAspect || "16 / 9" }}>
-              <iframe
-                src={project.embed}
-                title={`${project.title}: ${project.embedTitle || "performance recording"}`}
-                className="absolute inset-0 h-full w-full"
-                loading="lazy"
-                allow="fullscreen; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-            <figcaption className="mt-3 text-[16px] leading-snug text-graphite">{project.embedCaption || "The full recording."}</figcaption>
-          </figure>
-        )}
-
-        {project.video && <Clip data={project.video} title={project.title} />}
-
-        {project.caseStudy && <CaseStudy data={project.caseStudy} showStats={!project.facts?.length} />}
-
-        {!project.caseStudy && (project.middleText || project.conclusionText) && (
-          <section className="grid gap-x-4 gap-y-6 px-4 py-16 tablet:px-10 laptop:grid-cols-4 laptop:py-[110px]">
-            <h2 className="fu-title text-phi1">Notes</h2>
-            <div className="flex max-w-[720px] flex-col gap-6 text-[19px] leading-relaxed laptop:col-span-3">
-              {project.middleText && <p>{project.middleText}</p>}
-              {project.conclusionText && <p>{project.conclusionText}</p>}
-            </div>
-          </section>
-        )}
-
-        {!project.caseStudy && project.gallery === "deck" && project.gridImages.length > 0 && <Deck images={project.gridImages} title={project.title} />}
-        {!project.caseStudy && project.gallery === "sections" && project.gridImages.length > 0 && <PlateSections images={project.gridImages} title={project.title} />}
-
-        {!project.caseStudy && !["deck", "sections"].includes(project.gallery) && project.gridImages.length > 0 && (
-          <section className="grid gap-x-4 gap-y-10 px-4 py-10 tablet:grid-cols-2 tablet:px-10">
-            {project.gridImages.map(({ src, caption, wide }, index) => (
-              <figure key={src} className={`flex flex-col gap-3 ${wide ? "tablet:col-span-2" : ""}`}>
-                {/* the caption describes the image, so the alt stays empty; a click opens it full size */}
-                <a href={withBase(src)} target="_blank" rel="noreferrer" aria-label={`Image ${index + 1} full size (opens in a new tab)`} className="block">
-                  <img src={withBase(src)} alt={caption ? "" : `${project.title}, image ${index + 1}`} className="w-full border border-concrete" loading="lazy" />
-                </a>
-                {caption && (
-                  <figcaption className="flex gap-3 text-[16px] leading-snug text-graphite">
-                    <span className="fu-meta shrink-0 text-fieldgrey">{String(index + 1).padStart(2, "0")}</span>
-                    <span>{caption}</span>
-                  </figcaption>
-                )}
-              </figure>
+        {p.facts?.length > 0 && (
+          <dl className="pj-facts" aria-label="Key facts">
+            {p.facts.map(([value, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
             ))}
-          </section>
+          </dl>
         )}
 
-        <Link
-          href={`/projects/${next.id}`}
-          className="group mt-16 grid gap-x-4 gap-y-2 px-4 pb-16 pt-4 tablet:px-10 laptop:grid-cols-4"
-        >
-          <span className="fu-meta text-fieldgrey">Next work →</span>
-          <span className="fu-display text-[36px] group-hover:underline tablet:text-phi2 laptop:col-span-3">{next.title}</span>
+        {p.summary?.brief && <Row title="The problem"><p>{p.summary.brief}</p></Row>}
+        {p.summary?.method && <Row title="What I did"><p>{p.summary.method}</p></Row>}
+        {p.summary?.outcome && <Row title="The result"><p>{p.summary.outcome}</p></Row>}
+        {p.decisions?.length > 0 && (
+          <Row title="Key decisions">
+            <ol className="pj-list">
+              {p.decisions.map((d) => (
+                <li key={d.choice}>
+                  <h3>{d.choice}</h3>
+                  <p>
+                    {d.why} {d.result}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Row>
+        )}
+
+        {p.embed && (
+          <figure className="pj-wide">
+            <div style={{ position: "relative", aspectRatio: p.embedAspect || "16 / 9" }}>
+              <iframe src={p.embed} title={`${p.title}: ${p.embedTitle || "performance recording"}`} className="absolute inset-0 h-full w-full" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
+            </div>
+            <figcaption>{p.embedCaption || "The full recording."}</figcaption>
+          </figure>
+        )}
+        {p.video && <Clip data={p.video} title={p.title} />}
+        {p.caseStudy && <CaseStudy data={p.caseStudy} showStats={false} />}
+
+        {notes && notes.length > 0 && (
+          <Row title="More about it">
+            {notes.map((t) => (
+              <p key={t.slice(0, 30)}>{t}</p>
+            ))}
+          </Row>
+        )}
+        {!p.caseStudy && p.gallery === "deck" && p.gridImages.length > 0 && <Deck images={p.gridImages} title={p.title} />}
+        {!p.caseStudy && p.gallery === "sections" && p.gridImages.length > 0 && <PlateSections images={p.gridImages} title={p.title} />}
+        {plainGrid &&
+          p.gridImages.map(({ src, caption }, k) => (
+            <figure key={src} className="pj-wide">
+              <a href={withBase(src)} target="_blank" rel="noreferrer" aria-label={`Image ${k + 1} full size (opens in a new tab)`}>
+                <img src={withBase(src)} alt={caption ? "" : `${p.title}, image ${k + 1}`} loading="lazy" />
+              </a>
+              {caption && <figcaption>{caption}</figcaption>}
+            </figure>
+          ))}
+
+        <Row title="Details">
+          <dl className="pj-meta">
+            {meta.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {p.reworkNote && <p>{p.reworkNote}</p>}
+        </Row>
+
+        <Link href={`/projects/${next.id}`} className="pj-next">
+          <span>Next project</span>
+          <BigText as="span" text={next.title} />
         </Link>
       </main>
-
       <Footer />
     </div>
   );

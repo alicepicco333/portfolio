@@ -1,46 +1,16 @@
 import { Fragment, useEffect, useState } from "react";
 import { usePrefersReducedMotion, withBase } from "../../utils";
 import { BeforeAfterPairs, Cast, DesignSystem, Interviews, UrgencyExplorer } from "./research";
-import MethodStrip, { verbOf } from "../Method";
 
 // Long-form case study, rendered when a project in portfolio.json has a `caseStudy` block.
 // Every block is optional so the data can grow or shrink without touching this file.
 
-// On wide screens the left column follows the reader: this section's title, then every section,
-// with the current one marked. Each section carries its own copy, so no scroll tracking is needed.
-function Section({ id, index, title, verb, toc = [], children }) {
+// the same row as the rest of the project page: name on the left, text on the right, pictures full width
+function Section({ id, title, children }) {
   return (
-    <section id={id} className="scroll-mt-[132px] grid gap-x-4 gap-y-6 px-4 py-14 tablet:px-10 laptop:grid-cols-4 laptop:py-[88px]">
-      <div className="flex flex-col gap-1 laptop:sticky laptop:top-[140px] laptop:self-start">
-        {verb && <MethodStrip current={verb} arrows={false} className="mb-3 hidden text-[12px] laptop:flex" />}
-        <span className="fu-meta text-fieldgrey">{index}</span>
-        <h2 className="fu-title text-phi1">{title}</h2>
-        {toc.length > 4 && (
-          // every section repeats the list so it stays beside the reader; only the first copy is a landmark and in the tab order
-          <nav aria-label="Case study sections" aria-hidden={id === toc[0].id ? undefined : true} className="mt-6 hidden laptop:block">
-            <ol className="flex flex-col border-l border-concrete">
-              {toc.map((t) => {
-                const here = t.id === id;
-                return (
-                  <li key={t.id}>
-                    <a
-                      href={`#${t.id}`}
-                      tabIndex={id === toc[0].id ? undefined : -1}
-                      aria-current={here ? "location" : undefined}
-                      className={`-ml-px flex gap-2 border-l-2 py-1 pl-3 text-[14px] leading-snug ${here ? "border-olive font-semibold text-ink" : "border-transparent text-graphite hover:text-ink"}`}
-                    >
-                      <span className="font-mono text-[12px] tabular-nums text-fieldgrey">{t.index}</span>
-                      <span className="flex-1">{t.title}</span>
-                      {t.verb && <span className={`font-mono text-[12px] ${here ? "text-olive" : "text-fieldgrey"}`}>{verbOf(t.verb)}</span>}
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        )}
-      </div>
-      <div className="flex min-w-0 flex-col gap-8 laptop:col-span-3">{children}</div>
+    <section id={id} className="pj-sec">
+      <h2 className="pj-h2">{title}</h2>
+      <div className="pj-body">{children}</div>
     </section>
   );
 }
@@ -158,9 +128,9 @@ function FlexibleSection({ id, index, toc, section }) {
     <Section id={id} index={index} title={title} verb={verb} toc={toc}>
       {lead && <Lead>{lead}</Lead>}
       {kind === "cards" && (
-        <div className={`grid gap-4 tablet:grid-cols-2 ${columns === 3 ? "laptop:grid-cols-3" : ""}`}>
+        <div className="pj-cards">
           {items.map((c) => (
-            <div key={c.title} className="flex flex-col gap-2 bg-paper p-5">
+            <div key={c.title} className="pj-card">
               {c.meta && <span className="fu-meta text-fieldgrey">{c.meta}</span>}
               <h3 className="fu-title text-xl">{c.title}</h3>
               <p className="text-[16px] leading-relaxed text-graphite">{c.text}</p>
@@ -169,9 +139,9 @@ function FlexibleSection({ id, index, toc, section }) {
         </div>
       )}
       {kind === "figures" && (
-        <div className="grid gap-x-4 gap-y-8 tablet:grid-cols-2">
+        <div className="pj-shots">
           {items.map((f) => (
-            <Figure key={f.src} {...f} className={f.wide ? "tablet:col-span-2" : ""} />
+            <Figure key={f.src} {...f} className={""} />
           ))}
         </div>
       )}
@@ -217,7 +187,7 @@ const VIEW_LABELS = { all: "Everything", design: "Design", research: "Research" 
 
 function ViewSwitcher({ view, setView, views }) {
   return (
-    <div className="sticky top-[65px] z-20 border-b border-ink/15 bg-bone/95 px-4 py-3 backdrop-blur tablet:px-10">
+    <div className="pj-switch">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="fu-meta text-fieldgrey" id="cs-view-label">
           Show
@@ -241,12 +211,11 @@ function ViewSwitcher({ view, setView, views }) {
   );
 }
 
-function PartHeader({ part, title, text }) {
+function PartHeader({ title, text }) {
   return (
-    <div className="fu-band bg-ink px-4 py-10 text-bone dark:border-y dark:border-bone/20 tablet:px-10">
-      <span className="fu-meta text-bone/70">{part}</span>
-      <h2 className="fu-display mt-1 text-[40px] leading-none tablet:text-phi2">{title}</h2>
-      {text && <p className="mt-3 max-w-[640px] text-[18px] leading-relaxed text-bone/80">{text}</p>}
+    <div className="pj-part">
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
     </div>
   );
 }
@@ -254,7 +223,6 @@ function PartHeader({ part, title, text }) {
 export default function CaseStudy({ data, showStats = true }) {
   const {
     stats = [],
-    overview = [],
     context,
     methods = [],
     interviews,
@@ -297,23 +265,13 @@ export default function CaseStudy({ data, showStats = true }) {
 
   // Each block: [group, show?, title, render]. group is "design", "research" or "always".
   const blocks = {
-    context: ["always", overview.length > 0 || context, "Context", () => (
+    context: ["always", context, "Context", () => (
       <>
         {context?.text && <Lead>{context.text}</Lead>}
-        {overview.length > 0 && (
-          <dl className="grid max-w-[720px] gap-x-4 gap-y-2 pt-2 text-[16px] tablet:grid-cols-[160px_1fr]">
-            {overview.map((row) => (
-              <div key={row.label} className="contents">
-                <dt className="text-fieldgrey">{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
         {context?.goals && (
           <div className="grid gap-4 tablet:grid-cols-2">
             {context.goals.map((g) => (
-              <div key={g.title} className="bg-paper p-5">
+              <div key={g.title} className="pj-card">
                 <h3 className="fu-title mb-2 text-xl">{g.title}</h3>
                 <p className="text-[16px] leading-relaxed text-graphite">{g.text}</p>
               </div>
@@ -393,7 +351,7 @@ export default function CaseStudy({ data, showStats = true }) {
     recommendations: ["research", recommendations.length > 0, "Design principles", () => (
       <div className="grid gap-4 tablet:grid-cols-2">
         {recommendations.map((r) => (
-          <div key={r.id} className="flex flex-col gap-2 bg-paper p-5">
+          <div key={r.id} className="pj-card">
             <span className="fu-meta text-fieldgrey">
               {r.id} · addresses {r.addresses}
             </span>

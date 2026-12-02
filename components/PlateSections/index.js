@@ -20,12 +20,11 @@ const PlateSections = ({ images, title }) => {
         return (
           <section key={id} id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-24 flex-col gap-6">
             <h2 id={`${id}-title`} className="flex items-baseline gap-4">
-              <span className="fu-meta text-fieldgrey">{String(k + 1).padStart(2, "0")}</span>
-              <span className="fu-title text-phi1">{s.title}</span>
+              <span className="pj-h2">{s.title}</span>
             </h2>
             <div className="flex flex-col gap-12">
               {s.items.map((im, j) => (
-                <figure key={im.src} className="flex max-w-[1400px] flex-col gap-3">
+                <figure key={im.src} className="flex  flex-col gap-3">
                   <a
                     href={withBase(im.src)}
                     target="_blank"

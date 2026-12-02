@@ -9,16 +9,16 @@ export const TryIt = ({ data, title, first = false }) => {
 
   return (
     <section aria-labelledby="try-title" className={`flex flex-col gap-6 px-4 tablet:px-10 ${first ? "pb-12 pt-2 laptop:pb-16" : "py-16 laptop:py-[88px]"}`}>
-      <div className="grid gap-x-4 gap-y-4 laptop:grid-cols-4">
-        <h2 id="try-title" className="fu-title text-phi1">
+      <div className="pj-sec is-head">
+        <h2 id="try-title" className="pj-h2">
           {data.title || "Try it"}
         </h2>
-        {data.intro && <p className="max-w-[720px] text-[19px] leading-relaxed laptop:col-span-3">{data.intro}</p>}
+        {data.intro && <p className="max-w-[720px] text-[19px] leading-relaxed ">{data.intro}</p>}
       </div>
       <div className="flex flex-col gap-4">
         {/* the prototype needs room: full width, most of the window's height; on phones a tall frame,
             as its controls stack under the view */}
-        <div className="relative h-[780px] w-full max-w-[1440px] overflow-hidden border border-ink bg-ink tablet:h-[clamp(720px,88vh,960px)]">
+        <div className="relative h-[780px] w-full  overflow-hidden border border-ink bg-ink tablet:h-[clamp(720px,88vh,960px)]">
           {on ? (
             <iframe src={src} title={`${title}: the prototype`} className="absolute inset-0 h-full w-full" allow="camera; microphone; fullscreen; autoplay" allowFullScreen />
           ) : (
@@ -106,17 +106,17 @@ export const Clip = ({ data, title }) => {
 
   return (
     <section aria-labelledby="clip-title" className="flex flex-col gap-6 px-4 pb-16 tablet:px-10 laptop:pb-[88px]">
-      <div className="grid gap-x-4 gap-y-4 laptop:grid-cols-4">
-        <h2 id="clip-title" className="fu-title text-phi1">
+      <div className="pj-sec is-head">
+        <h2 id="clip-title" className="pj-h2">
           {data.title || "Recording"}
         </h2>
-        {data.caption && <p className="max-w-[720px] text-[19px] leading-relaxed laptop:col-span-3">{data.caption}</p>}
+        {data.caption && <p className="max-w-[720px] text-[19px] leading-relaxed ">{data.caption}</p>}
       </div>
       {/* two equal halves from tablet up, the recording and its transcript drawn to the line between them,
           so the lit line sits next to the car: the portrait recording keeps its shape at the panel's full
           height (or the half's width, if that is narrower), and the transcript's type grows with the
           window, so no half is left mostly empty */}
-      <div className="grid w-full max-w-[1440px] overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] tablet:grid-cols-2 tablet:grid-rows-[minmax(0,1fr)]">
+      <div className="grid w-full  overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] tablet:grid-cols-2 tablet:grid-rows-[minmax(0,1fr)]">
         <div className="flex min-w-0 items-center justify-center tablet:h-full tablet:justify-end">
         <div className="relative w-full tablet:h-full tablet:w-auto tablet:max-w-full" style={data.width && data.height ? { aspectRatio: `${data.width} / ${data.height}` } : undefined}>
         <video
