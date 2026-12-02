@@ -103,29 +103,74 @@ const Bronze = ({ live, hot }) => {
   );
 };
 
-const Wall = ({ live }) => {
+// the live set: a projector on the table throws the visuals on a screen that stands on a tripod
+const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metalness={0.3} />;
+const Wall = ({ live, hot }) => {
   const tex = useClips([`${O}wall.mp4`], live, "/images/projects/14-g2.jpg");
-  // a curved projection screen, like the room the set was played in
-  const geo = useMemo(() => {
-    const c = new THREE.CylinderGeometry(4.4, 4.4, 2.7, 48, 1, true, Math.PI - 0.42, 0.84);
-    return c;
+  const beam = useRef();
+  const W = 3.2;
+  const H = 2.4;
+  const Y = 2.0;
+  const PZ = 2.0;
+  const PX = -0.45;
+  // light from the lens to the four corners of the picture
+  const cone = useMemo(() => {
+    const L = [PX, 0.42, PZ - 0.3];
+    const c = [[-W / 2, Y - H / 2, 0.06], [W / 2, Y - H / 2, 0.06], [W / 2, Y + H / 2, 0.06], [-W / 2, Y + H / 2, 0.06]];
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(c.flatMap((p, i) => [...L, ...p, ...c[(i + 1) % 4]]), 3));
+    return g;
   }, []);
-  if (tex) {
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.repeat.x = -1;
-  }
+  useFrame((_, dt) => {
+    beam.current.opacity = ease(beam.current.opacity, hot ? 0.16 : 0.07, live ? dt : 1);
+  });
   return (
     <group>
-      <mesh geometry={geo} position={[0, 1.5, 4.1]} castShadow>
-        <meshBasicMaterial key={tex ? tex.uuid : 0} map={tex} color={tex ? "#fff" : "#101512"} side={THREE.DoubleSide} toneMapped={false} />
+      <mesh position={[0, Y, 0]} castShadow>
+        <boxGeometry args={[W + 0.16, H + 0.16, 0.05]} />
+        <Dark />
       </mesh>
-      {[-1.55, 1.55].map((x) => (
-        <mesh key={x} position={[x, 0.1, 0]} castShadow>
-          <boxGeometry args={[0.12, 0.2, 0.5]} />
-          <meshStandardMaterial color="#2b292e" />
-        </mesh>
+      <mesh position={[0, Y, 0.03]}>
+        <planeGeometry args={[W, H]} />
+        <meshBasicMaterial key={tex ? tex.uuid : 0} map={tex} color={tex ? "#fff" : "#101512"} toneMapped={false} />
+      </mesh>
+      <mesh position={[0, Y - H / 2 - 0.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.09, 0.09, W + 0.3, 20]} />
+        <Dark />
+      </mesh>
+      <mesh position={[0, 0.5, -0.08]} castShadow>
+        <cylinderGeometry args={[0.04, 0.04, 0.8, 12]} />
+        <Dark />
+      </mesh>
+      {[0, 1, 2].map((i) => (
+        <group key={i} position={[0, 0, -0.08]} rotation={[0, Math.PI / 2 + (i * Math.PI * 2) / 3, 0]}>
+          <mesh position={[0.36, 0.25, 0]} rotation={[0, 0, 0.98]} castShadow>
+            <cylinderGeometry args={[0.028, 0.028, 0.9, 10]} />
+            <Dark />
+          </mesh>
+        </group>
       ))}
-      {live && <pointLight position={[0, 1.3, 1]} intensity={5} distance={5} color="#5dff9a" />}
+      <group position={[PX, 0, PZ]}>
+        <mesh position={[0, 0.3, 0]} castShadow>
+          <boxGeometry args={[0.95, 0.4, 0.75]} />
+          <meshStandardMaterial color="#f4f4f7" roughness={0.5} />
+        </mesh>
+        <mesh position={[0, 0.06, 0]}>
+          <boxGeometry args={[0.8, 0.12, 0.6]} />
+          <Dark />
+        </mesh>
+        <mesh position={[0, 0.42, -0.4]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.15, 0.15, 0.12, 28]} />
+          <Dark />
+        </mesh>
+        <mesh position={[0.3, 0.505, 0.2]}>
+          <boxGeometry args={[0.14, 0.015, 0.14]} />
+          <meshBasicMaterial color="#1a1aff" toneMapped={false} />
+        </mesh>
+      </group>
+      <mesh geometry={cone} raycast={() => null}>
+        <meshBasicMaterial ref={beam} color="#dfe6ff" transparent opacity={0.07} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
+      </mesh>
     </group>
   );
 };
@@ -169,14 +214,14 @@ const Memes = (p) => (
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
 // name when you point at the thing
 const THINGS = [
-  { id: "14", p: [2.5, -2.6], r: -0.16, s: 1.1, foot: [0, 0], up: 3.5, B: Wall, say: "I write the visuals live, while the music plays." },
-  { id: "22", p: [-2.6, -2.1], r: 0.14, s: 1, foot: [0, 0], up: 3.05, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
-  { id: "11", p: [-4.6, -1.0], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
+  { id: "14", p: [2.75, -2.7], r: -0.16, s: 1, foot: [0, 0], up: 3.5, B: Wall, say: "I write the visuals live, while the music plays." },
+  { id: "22", p: [-2.55, -0.6], r: 0.14, s: 0.5, foot: [0, 0.3], B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
+  { id: "11", p: [-4.5, -1.2], r: 0.3, s: 0.7, foot: [0, 0.55], B: Label, say: "I designed and built this Amsterdam label's website." },
   { id: "20", p: [-0.75, -0.45], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
-  { id: "17", p: [0.95, -0.45], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
+  { id: "17", p: [0.85, -0.45], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
   { id: "0", p: [4.85, -0.5], r: -0.25, s: 0.92, foot: [0, 0.65], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-3.75, 2.0], r: 0.16, s: 0.82, foot: [0, 0.95], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [2.75, 1.45], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "12", p: [-3.7, 2.2], r: 0.16, s: 0.82, foot: [0, 0.95], B: Memes, say: "5,000 memes, and how each one changes." },
+  { id: "18", p: [3.35, 1.75], r: 0, s: 0.9, foot: [0, 1.35], B: Car, say: "It listens, and it stops when you make a fist." },
   { id: "13", p: [-0.7, 2.15], r: -0.08, s: 1.05, foot: [0, 1.15], B: Folder, say: "Decades of lesbian and feminist activism, described page by page." },
 ];
 
@@ -351,7 +396,7 @@ const Rig = ({ live, api, going }) => {
 
 // day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in
 const DAY = new THREE.Color("#d5d6db");
-const DUSK = new THREE.Color("#c9a58f");
+const DUSK = new THREE.Color("#8f91c4");
 const NIGHT = new THREE.Color("#0e0e10");
 const Light = ({ api, live, stage }) => {
   const sun = useRef();
@@ -370,7 +415,7 @@ const Light = ({ api, live, stage }) => {
     // the sun goes down to the left as the day ends
     sun.current.position.set(-5 - n * 5, 9 - n * 7.2, 6 - n * 3);
     sun.current.intensity = 0.12 + day * 2.1;
-    sun.current.color.setRGB(1, 1 - Math.min(1, n * 1.6) * 0.32, 1 - Math.min(1, n * 1.6) * 0.6);
+    sun.current.color.setRGB(1 - Math.min(1, n * 1.6) * 0.45, 1 - Math.min(1, n * 1.6) * 0.42, 1);
     sky.current.intensity = 0.42 + day * 1.7;
     const dark = n > 0.62;
     if (stage.current && stage.current.dataset.dark !== String(dark)) stage.current.dataset.dark = String(dark);

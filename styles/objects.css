@@ -137,7 +137,7 @@
 .sc-stage .sc-labels a:not(.is-on), .sc-stage .sc-labels button:not(.is-on) { background: rgb(var(--sc-bg) / 0.72); color: rgb(var(--sc-ink)); }
 .sc-stage .sc-say span { color: rgb(var(--sc-blue)); }
 .sc-light { position: absolute; z-index: 20; left: max(16px, 2.2vw); bottom: 18px; display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 14px; background: rgb(var(--paper)); color: rgb(var(--ink)); border: 1px solid rgb(var(--ink)); font: 14px "JetBrains Mono", monospace; }
-.sc-light input { width: 150px; height: 24px; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #fff, #ffc27a 50%, #15151d) center / 100% 8px no-repeat; cursor: ew-resize; }
+.sc-light input { width: 150px; height: 24px; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #d5d6db, #1a1aff 50%, #0e0e10) center / 100% 8px no-repeat; cursor: ew-resize; }
 .sc-light input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #1a1aff; border: 2px solid #fff; transition: transform 150ms; }
 .sc-light input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #1a1aff; border: 2px solid #fff; }
 .sc-light input:hover::-webkit-slider-thumb { transform: scale(1.2); }

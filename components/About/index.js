@@ -1,5 +1,4 @@
 import React from "react";
-import HydraPanel from "../HydraPanel";
 import portfolioData from "../../data/portfolio.json";
 
 // the blue About band, shared by the homepage and the objects homepage
@@ -10,7 +9,6 @@ const About = () => {
       <div className="grid gap-x-8 gap-y-10 laptop:grid-cols-4">
         <div className="flex flex-col gap-8">
           <h2 id="about-title" className="fu-reveal fu-section-title">About</h2>
-          <HydraPanel className="hidden max-w-[320px] laptop:flex" />
         </div>
         <div className="flex flex-col gap-10 laptop:col-span-3">
           <p className="fu-reveal max-w-[980px] text-[28px] font-medium leading-[1.2] tracking-[-0.01em] tablet:text-phi2">{about.lead}</p>

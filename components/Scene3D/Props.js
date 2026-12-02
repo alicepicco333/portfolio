@@ -326,7 +326,7 @@ export const Torch = ({ api, live }) => {
     }
     l.current.intensity = api.current.nightNow * 26;
   });
-  return <pointLight ref={l} position={[0, 2.3, 2]} color="#ffdca0" distance={8} decay={1.8} />;
+  return <pointLight ref={l} position={[0, 2.3, 2]} color="#e6e8ff" distance={8} decay={1.8} />;
 };
 
 // a ring of dust where a thing is put down
