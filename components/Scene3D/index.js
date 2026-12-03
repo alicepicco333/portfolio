@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
 import { Hit, useBake } from "./bake";
+import { useHydra } from "./hydra";
 import { Dust, HaltePhone, Knit, Name, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
@@ -122,10 +123,10 @@ const Bronze = ({ live, hot }) => {
 
 // the live set, on a screen that stands on a tripod
 const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metalness={0.3} />;
-const Wall = ({ live }) => {
+const Wall = ({ live, hot }) => {
   const g = useRef();
   useBake(g);
-  const tex = useClips([`${O}wall.mp4`, `${O}wall2.mp4`], live, "/images/projects/14-g2.jpg");
+  const tex = useHydra(live, hot);
   const W = 3.2;
   const H = 2.4;
   const Y = 2.0;
@@ -137,8 +138,14 @@ const Wall = ({ live }) => {
       </mesh>
       <mesh position={[0, Y, 0.03]}>
         <planeGeometry args={[W, H]} />
-        <meshBasicMaterial key={tex ? tex.uuid : 0} map={tex} color={tex ? "#fff" : "#101512"} toneMapped={false} />
+        <meshBasicMaterial key={tex ? 1 : 0} map={tex ? tex.pic : null} color={tex ? "#fff" : "#0e0e10"} toneMapped={false} />
       </mesh>
+      {tex && (
+        <mesh position={[0, Y, 0.036]} raycast={() => null}>
+          <planeGeometry args={[W, H]} />
+          <meshBasicMaterial map={tex.code} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
       <mesh position={[0, Y - H / 2 - 0.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.09, 0.09, W + 0.3, 20]} />
         <Dark />
@@ -455,17 +462,17 @@ const Pace = ({ api, live, seen, setDpr }) => {
         timer = setTimeout(() => {
           timer = 0;
           raf = requestAnimationFrame(tick);
-        }, 60);
+        }, 26);
       if (gap < (busy ? 13 : 30)) return;
       if (busy && last) {
         const q = slow.current;
         q[0] = q[0] * 0.95 + Math.min(gap, 200) * 0.05;
         q[1] += 1;
-        if (q[1] > 60 && q[0] > 30 && q[2] < 2) {
+        if (q[1] > 60 && q[0] > 30 && q[2] < 1) {
           q[2] += 1;
           q[0] = 16;
           q[1] = 0;
-          setDpr(q[2] === 1 ? 1 : 0.75);
+          setDpr(1);
         }
       }
       last = now;
