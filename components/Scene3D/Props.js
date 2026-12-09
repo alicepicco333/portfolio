@@ -38,7 +38,7 @@ export const faceGeo = (shape, w, h) => {
 };
 
 // Teigetje & Woelrat: a folded knit with the woven label that closes their site sewn on it
-const YARN = ["#a53a22", "#14686f", "#1d1c1e", "#c9742c"];
+const YARN = ["#1a1aff", "#0e0e10", "#4b4fd6", "#8c8cff"];
 export const Knit = ({ live, hot }) => {
   const lab = useRef();
   const invalidate = useThree((s) => s.invalidate);
@@ -50,7 +50,7 @@ export const Knit = ({ live, hot }) => {
     for (let r = 0; r * sh < 1024; r++) {
       const y = r * sh;
       const band = [0, 0, 0, 1, 1, 2, 3, 2, 1, 1, 0, 0][Math.floor((r / 47) * 12) % 12];
-      x.fillStyle = "#17120f";
+      x.fillStyle = "#07071a";
       x.fillRect(0, y, 512, sh);
       for (let c = 0; c * sw < 512; c++) {
         x.fillStyle = YARN[band];
@@ -140,7 +140,7 @@ export const Knit = ({ live, hot }) => {
         <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} side={THREE.DoubleSide} />
       </mesh>
       <mesh geometry={ends} castShadow raycast={() => null}>
-        <meshStandardMaterial color="#6f2a1b" roughness={1} />
+        <meshStandardMaterial color="#1313b8" roughness={1} />
       </mesh>
       <group ref={lab} position={[0, 0.98, 1.0]}>
         <mesh position={[0, -0.41, 0.012]} castShadow>
@@ -217,32 +217,61 @@ export const HaltePhone = ({ live, hot }) => {
 };
 
 // Collective Decision Making in Shared Spaces: the light switch of the room
+const PLATE_W = 1.25;
+const PLATE_H = 1.75;
 export const Switch = ({ live, hot, api }) => {
   const rocker = useRef();
-  const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(1.5, 1.5, 0.12), { depth: 0.08, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 12 }), []);
-  const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.92, 0.92, 0.06), { depth: 0.09, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3, curveSegments: 10 }), []);
+  const led = useRef();
+  const plate = useMemo(() => new THREE.ExtrudeGeometry(roundRect(PLATE_W, PLATE_H, 0.1), { depth: 0.06, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 12 }), []);
+  const slot = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.7, 1.06, 0.08), { depth: 0.02, bevelEnabled: false, curveSegments: 10 }), []);
+  const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.6, 0.96, 0.07), { depth: 0.04, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 4, curveSegments: 10 }), []);
+  // the printed front: a fine brushed grain, and on / off in the site's mono type
+  const print = useMemo(() => {
+    const [x, t] = canvasTex(500, 700);
+    x.clearRect(0, 0, 500, 700);
+    for (let y = 0; y < 700; y += 2) {
+      x.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "40,42,52"},${0.03 + Math.random() * 0.05})`;
+      x.fillRect(0, y, 500, 1);
+    }
+    x.fillStyle = "#0e0e10";
+    x.font = '500 34px "JetBrains Mono", ui-monospace, monospace';
+    x.textAlign = "center";
+    x.fillText("on", 250, 82);
+    x.fillText("off", 250, 642);
+    t.needsUpdate = true;
+    return t;
+  }, []);
+  const dark = useMemo(() => new THREE.Color("#0d0d8a"), []);
+  const glow = useMemo(() => new THREE.Color("#c9ccff"), []);
   useFrame((_, dt) => {
     const off = api.current.night > 0.5;
     const d = live ? dt : 1;
-    rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.13 * (hot ? 0.75 : 1), d, 18);
+    rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.075 * (hot ? 0.6 : 1), d, 18);
+    // a small night light under the rocker, so the switch can be found in the dark
+    led.current.color.lerpColors(dark, glow, Math.min(1, Math.max(0, (api.current.nightNow - 0.4) * 2.5)));
   });
   return (
-    <>
-      <group position={[0, 2.05, 0]}>
-        <mesh geometry={body} castShadow>
-          <meshStandardMaterial color="#fbfbfc" roughness={0.35} />
+    <group position={[0, 2.05, 0]}>
+      <mesh geometry={plate} castShadow receiveShadow>
+        <meshStandardMaterial color="#cdd0d8" roughness={0.38} metalness={0.25} />
+      </mesh>
+      <mesh position={[0, 0, 0.0865]} raycast={() => null}>
+        <planeGeometry args={[PLATE_W, PLATE_H]} />
+        <meshStandardMaterial map={print} transparent roughness={0.38} metalness={0.25} depthWrite={false} />
+      </mesh>
+      <mesh geometry={slot} position={[0, 0.03, 0.08]}>
+        <meshStandardMaterial color="#0e0e10" roughness={0.8} />
+      </mesh>
+      <group ref={rocker} position={[0, 0.03, 0.125]}>
+        <mesh geometry={key} castShadow>
+          <meshStandardMaterial color="#1a1aff" roughness={0.42} />
         </mesh>
-        <group ref={rocker} position={[0, 0, 0.08]}>
-          <mesh geometry={key} castShadow>
-            <meshStandardMaterial color="#ffffff" roughness={0.3} />
-          </mesh>
-          <mesh position={[0, 0.28, 0.115]}>
-            <boxGeometry args={[0.22, 0.035, 0.012]} />
-            <meshBasicMaterial color="#1a1aff" toneMapped={false} />
-          </mesh>
-        </group>
+        <mesh position={[0, -0.36, 0.088]}>
+          <circleGeometry args={[0.03, 20]} />
+          <meshBasicMaterial ref={led} color="#3a3a44" toneMapped={false} />
+        </mesh>
       </group>
-    </>
+    </group>
   );
 };
 
