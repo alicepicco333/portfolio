@@ -121,3 +121,16 @@
 .lc-grid > .is-tall { grid-row: span 2; position: relative; aspect-ratio: auto; }
 .lc-grid > .is-tall > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 760px) { .lc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+
+/* a hosted recording behind our own still and play button (components/Embed) */
+.em { position: relative; width: 100%; background: #0e0e10; }
+.em iframe, .em-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.em-play { display: block; padding: 0; cursor: pointer; background: #0e0e10; }
+.em-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.em-btn { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; display: grid; place-items: center; border-radius: 50%; background: #1a1aff; color: #fff; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.em-btn svg { margin-left: 4px; }
+.em-play:hover .em-btn { transform: scale(1.08); }
+.em-play:focus-visible { outline: 3px solid #1a1aff; outline-offset: 4px; }
+@media (max-width: 760px) { .em-btn { width: 76px; height: 76px; margin: -38px 0 0 -38px; } }
+html[data-motion="off"] .em-btn { transition: none; }
+@media (prefers-reduced-motion: reduce) { .em-btn { transition: none; } }

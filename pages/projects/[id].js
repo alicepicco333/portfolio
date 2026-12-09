@@ -7,6 +7,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import CaseStudy from "../../components/CaseStudy";
 import BigText from "../../components/BigText";
+import Embed from "../../components/Embed";
 import { TryIt, Clip } from "../../components/Prototype";
 import Deck from "../../components/Deck";
 import PlateSections from "../../components/PlateSections";
@@ -140,9 +141,7 @@ export default function ProjectPage({ project, next }) {
 
         {p.embed && (
           <figure className="pj-wide">
-            <div style={{ position: "relative", aspectRatio: p.embedAspect || "16 / 9" }}>
-              <iframe src={p.embed} title={`${p.title}: ${p.embedTitle || "performance recording"}`} className="absolute inset-0 h-full w-full" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
-            </div>
+            <Embed src={p.embed} title={`${p.title}: ${p.embedTitle || "performance recording"}`} aspect={p.embedAspect || "16 / 9"} poster={p.embedPoster} />
             <figcaption>{p.embedCaption || "The full recording."}</figcaption>
           </figure>
         )}

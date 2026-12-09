@@ -4,6 +4,7 @@ import Seo from "../components/Seo";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import BigText from "../components/BigText";
+import Embed from "../components/Embed";
 import portfolioData from "../data/portfolio.json";
 import { useMotionOn, usePrefersReducedMotion, withBase } from "../utils";
 
@@ -95,6 +96,7 @@ export async function getStaticProps() {
       text: p.description,
       embed: p.embed || null,
       aspect: p.embedAspect || "16 / 9",
+      poster: p.embedPoster || null,
       image: p.highlightImage || p.imageSrc,
       with: p.collaborators || [],
       page: true,
@@ -139,16 +141,12 @@ const LiveCoding = ({ items }) => (
           {(p.embed || p.image) && (
             <figure className="pj-wide">
               {p.embed ? (
-                <div style={{ position: "relative", aspectRatio: p.aspect }}>
-                  <iframe
-                    src={p.embed}
-                    title={`${p.title}: the recording`}
-                    className="absolute inset-0 h-full w-full"
-                    loading="lazy"
-                    allow="fullscreen; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
+                <Embed
+                  src={p.embed}
+                  title={`${p.title}: the recording`}
+                  aspect={p.aspect}
+                  poster={p.poster}
+                />
               ) : (
                 <img
                   src={withBase(p.image)}
