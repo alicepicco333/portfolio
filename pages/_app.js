@@ -1,18 +1,19 @@
 import "../styles/globals.css";
-import { ThemeProvider } from "next-themes";
+import "../styles/objects.css";
+import "../styles/pages.css";
+import { useMotionOn, usePrefersReducedMotion } from "../utils";
 
 const App = ({ Component, pageProps }) => {
+  const motionSetting = useMotionOn();
+  const reduced = usePrefersReducedMotion();
   return (
-    <Component {...pageProps} />
+    <div className={`br-page ${motionSetting && !reduced ? "ob-moves" : ""}`}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <Component {...pageProps} />
+    </div>
   );
-}
-
-
-
-// import Maintenance from "./Maintenance";
-
-// function App() {
-//   return <Maintenance />;
-// }
+};
 
 export default App;
