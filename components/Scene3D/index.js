@@ -6,7 +6,8 @@ import { withBase } from "../../utils";
 import Car from "./Car";
 import { Hit, useBake } from "./bake";
 import { useHydra } from "./hydra";
-import { Dust, HaltePhone, Knit, Name, Switch, Torch, ease, faceGeo, roundRect, useTex } from "./Props";
+import { DAY as DAY_HEX, DUSK as DUSK_HEX, NIGHT as NIGHT_HEX, amsterdam, isDark, roomAt } from "./time";
+import { Dust, HaltePhone, Knit, Name, Switch, Torch, VOTES, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -123,10 +124,10 @@ const Bronze = ({ live, hot }) => {
 
 // the live set, on a screen that stands on a tripod
 const Dark = () => <meshStandardMaterial color="#2b292e" roughness={0.45} metalness={0.3} />;
-const Wall = ({ live, hot }) => {
+const Wall = ({ live, hot, api }) => {
   const g = useRef();
   useBake(g);
-  const tex = useHydra(live, hot);
+  const tex = useHydra(live, hot, api);
   const W = 3.2;
   const H = 2.4;
   const Y = 2.0;
@@ -251,6 +252,45 @@ const EVERY = [
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
 const only = new URLSearchParams(window.location.search).get("only");
 const THINGS = only ? EVERY.filter((t) => t.id === only) : EVERY;
+// counts the things that have loaded what they need
+const There = ({ api }) => {
+  useEffect(() => {
+    api.current.there += 1;
+  }, [api]);
+  return null;
+};
+
+// Before the first picture: wait for the things, let the graphics card prepare all their programs side by side, and hand
+// it the textures one at a time. Done in the first frame instead, this froze the page for about a second in Firefox.
+const Warm = ({ api, onReady }) => {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    let gone = false;
+    const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      const t0 = performance.now();
+      while (!gone && api.current.there < THINGS.length && performance.now() - t0 < 4000) await nap(25);
+      if (gone) return;
+      // (three's own compileAsync fails when a material is replaced while it waits)
+      const mats = [...gl.compile(scene, camera)];
+      const busy = () => mats.some((m) => gl.properties.get(m).currentProgram?.isReady() === false);
+      while (!gone && busy() && performance.now() - t0 < 7000) await nap(10);
+      const maps = new Set();
+      scene.traverse((o) => [].concat(o.material || []).forEach((m) => ["map", "bumpMap", "displacementMap"].forEach((k) => m[k]?.image && !m[k].isVideoTexture && maps.add(m[k]))));
+      for (const t of maps) {
+        if (gone) return;
+        gl.initTexture(t);
+        await nap(0);
+      }
+      onReady();
+    })().catch(() => !gone && onReady());
+    return () => {
+      gone = true;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+};
+
 const LIMIT = 1.15; // how far the scene turns each way: past this you would see plain backs
 const clampYaw = (v) => Math.max(-LIMIT, Math.min(LIMIT, v));
 const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
@@ -386,6 +426,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
         <group scale={t.s}>
         <Suspense fallback={null}>
           <B live={live} hot={hot} api={api} />
+          <There api={api} />
         </Suspense>
         </group>
       </group>
@@ -493,9 +534,9 @@ const Pace = ({ api, live, seen, setDpr }) => {
 };
 
 // day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in
-const DAY = new THREE.Color("#d5d6db");
-const DUSK = new THREE.Color("#8f91c4");
-const NIGHT = new THREE.Color("#0e0e10");
+const DAY = new THREE.Color(DAY_HEX);
+const DUSK = new THREE.Color(DUSK_HEX);
+const NIGHT = new THREE.Color(NIGHT_HEX);
 const Light = ({ api, live, stage }) => {
   const sun = useRef();
   const sky = useRef();
@@ -516,7 +557,7 @@ const Light = ({ api, live, stage }) => {
     sun.current.intensity = 0.12 + day * 2.1;
     sun.current.color.setRGB(1 - Math.min(1, n * 1.6) * 0.45, 1 - Math.min(1, n * 1.6) * 0.42, 1);
     sky.current.intensity = 0.42 + day * 1.7;
-    const dark = n > 0.62;
+    const dark = isDark(n);
     if (stage.current && stage.current.dataset.dark !== String(dark)) {
       stage.current.dataset.dark = String(dark);
       const page = stage.current.closest(".ob-page");
@@ -542,20 +583,17 @@ const Light = ({ api, live, stage }) => {
   );
 };
 
-// how late it is in Amsterdam: 0 by day, 1 at night
-const amsterdam = () => {
-  const [h, m] = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).split(":").map(Number);
-  const t = h + m / 60;
-  const night = t < 6 || t >= 21 ? 1 : t < 8 ? (8 - t) / 2 : t > 17 ? (t - 17) / 4 : 0;
-  return { text: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`, night };
-};
-
 const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const router = useRouter();
   const [hot, setHot] = useState(null);
   const [going, setGoing] = useState(null);
   const [moved, setMoved] = useState(false);
-  const api = useRef({ labels: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0 });
+  const api = useRef({ labels: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
+  if (!api.current.opened) api.current.opened = new Promise((r) => (api.current.open3D = r));
+  // false until everything is prepared; the name stands there meanwhile, in the colours of the hour
+  const [ready, setReady] = useState(false);
+  const [shown, setShown] = useState(false);
+  const [room] = useState(() => roomAt(dark ? 1 : amsterdam().night));
   const [night, setNightState] = useState(0);
   const [clock, setClock] = useState(null);
   const stage = useRef(null);
@@ -585,6 +623,9 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     setClock(now.text);
     const n = dark ? 1 : now.night;
     api.current.nightNow = n;
+    stage.current.dataset.dark = String(isDark(n));
+    const page = stage.current.closest(".ob-page");
+    if (page) page.dataset.dark = String(isDark(n));
     setNight(n);
     const t = setInterval(() => setClock(amsterdam().text), 20000);
     return () => clearInterval(t);
@@ -634,8 +675,21 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
   };
-  // the switch switches; everything else opens. Its name opens the project.
-  api.current.press = (id) => (id === "22" ? setNight(api.current.night > 0.5 ? 0 : 1) : api.current.open(id));
+  // the switches switch, one after another, and the light goes with them in steps; everything else opens. Their name opens
+  // the project.
+  const unvote = () => {
+    api.current.votes.forEach(clearTimeout);
+    api.current.votes = [];
+  };
+  useEffect(() => unvote, []);
+  const vote = () => {
+    unvote();
+    const from = api.current.night;
+    const to = from > 0.5 ? 0 : 1;
+    if (!live) setNight(to);
+    else api.current.votes = VOTES.map((_, i) => setTimeout(() => setNight(from + ((to - from) * (i + 1)) / VOTES.length), i * 170));
+  };
+  api.current.press = (id) => (id === "22" ? vote() : api.current.open(id));
   const key = (e, id) => {
     const s = { ArrowLeft: [-0.3, 0], ArrowRight: [0.3, 0], ArrowUp: [0, -0.3], ArrowDown: [0, 0.3] }[e.key];
     if (!s) return;
@@ -650,11 +704,13 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         shadows
         flat
         dpr={dpr}
-        frameloop={!seen ? "never" : "demand"}
+        frameloop={!seen || !ready ? "never" : "demand"}
         camera={{ fov: 31, position: [0, 4.7, 13], near: 0.1, far: 60 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         onCreated={({ gl, invalidate }) => {
           poke.current = invalidate;
+          // asking for errors makes the page wait for every program
+          gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
           gl.shadowMap.autoUpdate = false;
           gl.shadowMap.needsUpdate = true;
           gl.domElement.addEventListener("webglcontextlost", onFail);
@@ -675,7 +731,16 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <boxGeometry args={[70, 0.12, 0.04]} />
           <meshStandardMaterial color="#eeeef2" roughness={0.9} />
         </mesh>
-        <Pace api={api} live={live} seen={seen} setDpr={setDpr} />
+        <Pace api={api} live={live} seen={seen && ready} setDpr={setDpr} />
+        <Warm
+          api={api}
+          onReady={() => {
+            setReady(true);
+            // the name goes only when the scene has really been drawn behind it
+            requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => setShown(true))));
+            api.current.open3D();
+          }}
+        />
         <Torch api={api} live={live} />
         <Dust api={api} live={live} />
         {THINGS.map((t) => (
@@ -683,6 +748,11 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         ))}
         <Rig live={live} api={api} going={going} />
       </Canvas>
+      {!shown && (
+        <div className="sc-hold sc-wait" style={room} aria-hidden="true">
+          <p>alice picco</p>
+        </div>
+      )}
       <ul className="sc-labels">
         {THINGS.map((t) => (
           <li
@@ -717,7 +787,10 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
       </p>
       <label className="sc-light">
         <span>{clock ? `${clock} Amsterdam` : "Light"}</span>
-        <input type="range" min="0" max="1" step="0.01" value={night} aria-label="Light, from day to night" onChange={(e) => setNight(+e.target.value)} />
+        <input type="range" min="0" max="1" step="0.01" value={night} aria-label="Light, from day to night" onChange={(e) => {
+          unvote();
+          setNight(+e.target.value);
+        }} />
       </label>
       <div className="sc-turn" role="group" aria-label="Turn the scene">
         <button type="button" aria-label="Turn left" onClick={() => turn(-Math.PI / 6)}>

@@ -75,7 +75,7 @@ const Car = ({ live, hot }) => {
     <group ref={g} rotation={[0, -0.45, 0]} scale={0.92}>
       <Hit s={[2.3, 1.1, 3]} p={[0, 0.6, -0.05]} />
       <mesh raycast={() => null} geometry={plate} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.5, 0]} castShadow>
-        <meshStandardMaterial color="#dfe7ef" transparent opacity={0.5} roughness={0.12} side={THREE.DoubleSide} />
+        <meshStandardMaterial color="#dfe7ef" transparent opacity={0.5} roughness={0.12} />
       </mesh>
 
       {/* wheels: black tyre, yellow hub with spokes */}

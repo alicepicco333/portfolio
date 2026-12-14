@@ -10,17 +10,26 @@ import Verbs from "../components/Verbs";
 import PhoneMockup from "../components/PhoneMockup";
 import portfolioData from "../data/portfolio.json";
 import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
+import { amsterdam, roomAt } from "../components/Scene3D/time";
 
 // the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
-const Scene3D = dynamic(() => import("../components/Scene3D"), { ssr: false, loading: () => <Wait /> });
-const Wait = () => (
-  <div className="sc-stage sc-wait">
-    <p aria-hidden="true">alice picco</p>
-  </div>
-);
+const load3D = () => import("../components/Scene3D");
+const Scene3D = dynamic(load3D, { ssr: false, loading: () => <Wait /> });
+const Wait = () => {
+  // the room as it is at this hour in Amsterdam, so the scene does not arrive with a flash from light to dark
+  const [room, setRoom] = useState(null);
+  useEffect(() => setRoom(roomAt(document.documentElement.dataset.theme === "dark" ? 1 : amsterdam().night)), []);
+  return (
+    <div className="sc-stage sc-wait" style={room || undefined}>
+      <p aria-hidden="true">alice picco</p>
+    </div>
+  );
+};
 const canGL = () => {
   try {
-    return !!document.createElement("canvas").getContext("webgl2");
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext(); // only a test: give it back
+    return !!gl;
   } catch (e) {
     return false;
   }
@@ -40,7 +49,7 @@ const THINGS = [
   { id: "11", x: 11, y: 36, w: 14, pic: "tag" },
   { id: "17", x: 59, y: 32, w: 11, pic: "rijks" },
   { id: "14", x: 76, y: 28, w: 17, pic: "screen", name: "Live coding", to: "/live-coding" },
-  { id: "22", x: 27, y: 30, w: 8, pic: "switch" },
+  { id: "22", x: 27, y: 30, w: 12, pic: "switch" },
 ];
 
 const Body = ({ t, live }) => {
@@ -154,7 +163,7 @@ const COLS = [
 
 // the picture behind the list: the graphic part of the project, full screen and without words (design/list-pictures).
 // Unobravo has its phone instead, on the breathing screen: one big shape and hardly a word.
-const behind = (id) => withBase(`/images/list/${id}.webp`);
+const behind = (id) => ({ srcSet: `${withBase(`/images/list/${id}-1600.webp`)} 1600w, ${withBase(`/images/list/${id}.webp`)} 2400w`, sizes: "100vw", src: withBase(`/images/list/${id}-1600.webp`) });
 
 const List = ({ projects, live }) => {
   const [sort, setSort] = useState(["year", -1]);
@@ -176,15 +185,24 @@ const List = ({ projects, live }) => {
         .sort((a, b) => sort[1] * (sort[0] === "year" ? a.p.date.localeCompare(b.p.date) : a[sort[0]].localeCompare(b[sort[0]]))),
     [projects, sort, only]
   );
-  const at = rows.findIndex((r) => r.id === hot);
-  const on = rows[at]?.p;
-  // the rows above and below are fetched ahead, so moving down the list does not flash black
+  const on = rows.find((r) => r.id === hot)?.p;
+  // the pictures are fetched one after another as soon as the list is open, so pointing at a row shows its picture at once
   useEffect(() => {
-    if (at < 0) return;
-    [rows[at - 1], rows[at + 1]].forEach((r) => {
-      if (r && r.id !== "20") new Image().src = behind(r.id);
-    });
-  }, [at, rows]);
+    if (!window.matchMedia("(hover: hover)").matches) return undefined;
+    let gone = false;
+    (async () => {
+      for (const p of projects) {
+        if (gone) return;
+        if (p.id === "20") continue;
+        const im = new Image();
+        Object.assign(im, { sizes: "100vw", srcset: behind(p.id).srcSet, src: behind(p.id).src });
+        await im.decode().catch(() => {});
+      }
+    })();
+    return () => {
+      gone = true;
+    };
+  }, [projects]);
   return (
     <div className={`ob-list ${on ? "is-hot" : ""}`}>
       {on && (
@@ -192,7 +210,7 @@ const List = ({ projects, live }) => {
           {on.id === "20" ? (
             <div className="ob-clip"><PhoneMockup clips={PHONE.slice(-1)} playing={live} /></div>
           ) : (
-            <img key={on.id} src={behind(on.id)} alt="" draggable={false} />
+            <img key={on.id} {...behind(on.id)} alt="" draggable={false} />
           )}
         </div>
       )}
@@ -258,12 +276,11 @@ const Objects = ({ projects, about }) => {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     const wide = window.matchMedia("(min-width: 900px)");
+    // the scene's code starts downloading at once, while the rest settles
+    if (wide.matches && window.location.hash !== "#list") load3D();
     const gl = canGL();
     const read = () => setThree(gl && wide.matches);
-    // the page first, then the scene
-    const later = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 500 }) : (f) => setTimeout(f, 300);
-    if (gl && wide.matches) later(read);
-    else read();
+    read();
     wide.addEventListener("change", read);
     const el = document.documentElement;
     const theme = () => setDark(el.dataset.theme === "dark");

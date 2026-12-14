@@ -279,5 +279,6 @@
 .vb-count { position: absolute; left: calc(100% + 0.12em); top: 0.06em; font-size: 0.3em; line-height: 1; letter-spacing: -0.03em; color: rgb(var(--olive)); font-variant-numeric: tabular-nums; }
 .vb-in { color: inherit; }
 
-/* until the scene has loaded, the name is already there */
+/* until the scene has loaded, the name is already there; it stays over the scene until that is ready to be shown */
+.sc-hold { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .sc-wait p { position: absolute; left: 50%; top: 11.5%; transform: translateX(-50%); margin: 0; font-size: 18.6vw; line-height: 1; letter-spacing: -0.045em; font-weight: 600; white-space: nowrap; }

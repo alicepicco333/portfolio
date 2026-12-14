@@ -29,8 +29,12 @@ const PATCHES = [
 .out()`,
 ];
 const EACH = 14; // seconds per patch
-const W = 960;
+const W = 960; // the code on top, drawn once per patch
 const H = 720;
+// the moving picture: about what the screen takes up on the page. It is copied from one graphics context to the other for
+// every frame, which is the dearest thing in the scene (in Firefox above all), so it is small and runs at 30 at most
+const PW = 480;
+const PH = 360;
 
 const write = (x, code) => {
   x.clearRect(0, 0, W, H);
@@ -46,17 +50,17 @@ const write = (x, code) => {
 };
 
 // gives the moving picture and the code on top of it, as two textures
-export const useHydra = (live, hot) => {
+export const useHydra = (live, hot, api) => {
   const invalidate = useThree((s) => s.invalidate);
   const [tex, setTex] = useState(null);
   const h = useRef(null);
   useEffect(() => {
     let gone = false;
-    const canvas = Object.assign(document.createElement("canvas"), { width: W, height: H });
+    const canvas = Object.assign(document.createElement("canvas"), { width: PW, height: PH });
     const start = async () => {
       const { default: Hydra } = await import("hydra-synth");
       if (gone) return;
-      const hy = new Hydra({ canvas, width: W, height: H, precision: "highp", detectAudio: false, makeGlobal: false, autoLoop: false, enableStreamCapture: false });
+      const hy = new Hydra({ canvas, width: PW, height: PH, precision: "highp", detectAudio: false, makeGlobal: false, autoLoop: false, enableStreamCapture: false });
       const s = hy.synth;
       const a = { fft: [0, 0, 0, 0, 0, 0, 0, 0] };
       const names = ["osc", "noise", "voronoi", "solid", "o0"];
@@ -69,6 +73,8 @@ export const useHydra = (live, hot) => {
         return t;
       };
       const pic = make(canvas);
+      pic.generateMipmaps = false;
+      pic.minFilter = THREE.LinearFilter;
       const code = make(overlay);
       const play = (n) => {
         // eslint-disable-next-line no-new-func
@@ -89,7 +95,10 @@ export const useHydra = (live, hot) => {
       invalidate();
     };
     // after the opening, so it does not hold the page up
-    const timer = setTimeout(() => start().catch(() => {}), 300);
+    let timer = 0;
+    api.current.opened.then(() => {
+      if (!gone) timer = setTimeout(() => start().catch(() => {}), 900);
+    });
     return () => {
       gone = true;
       clearTimeout(timer);
@@ -100,11 +109,15 @@ export const useHydra = (live, hot) => {
       c.code.dispose();
       c.hy.regl.destroy();
     };
-  }, [invalidate]);
+  }, [invalidate, api]);
+  const rest = useRef(0);
   useFrame((_, dt) => {
     const c = h.current;
     if (!c || !live) return;
-    const d = Math.min(dt, 0.1);
+    rest.current += dt;
+    if (rest.current < 0.032) return;
+    const d = Math.min(rest.current, 0.1);
+    rest.current = 0;
     c.energy += ((hot ? 1 : 0) - c.energy) * Math.min(1, d * 2);
     c.t += d;
     if (c.t > EACH) {

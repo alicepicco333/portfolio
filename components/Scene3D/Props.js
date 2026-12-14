@@ -216,59 +216,141 @@ export const HaltePhone = ({ live, hot }) => {
   );
 };
 
-// Collective Decision Making in Shared Spaces: the light switch of the room
-const PLATE_W = 1.25;
-const PLATE_H = 1.75;
+// Collective Decision Making in Shared Spaces: one lamp and five switches, no two alike. Each is somebody's say: the lamp
+// gives as much light as there are switches on. They follow the light, so the slider under the scene moves them too.
+export const VOTES = ["lever", "dial", "button", "slide", "rocker"];
+const PLATE_W = 2.2;
+const PLATE_H = 1.62;
+const round = (r, h, n = 36) => new THREE.CylinderGeometry(r, r, h, n).rotateX(Math.PI / 2);
+const block = (w, h, r, depth, bevel = 0.02) => new THREE.ExtrudeGeometry(roundRect(w, h, r), { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 12 });
+const Metal = () => <meshStandardMaterial color="#d9dbe3" roughness={0.28} metalness={0.35} />;
+const Ink = () => <meshStandardMaterial color="#0e0e10" roughness={0.6} />;
 export const Switch = ({ live, hot, api }) => {
-  const rocker = useRef();
+  const el = useRef({});
   const led = useRef();
-  const plate = useMemo(() => new THREE.ExtrudeGeometry(roundRect(PLATE_W, PLATE_H, 0.1), { depth: 0.06, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 12 }), []);
-  const slot = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.7, 1.06, 0.08), { depth: 0.02, bevelEnabled: false, curveSegments: 10 }), []);
-  const key = useMemo(() => new THREE.ExtrudeGeometry(roundRect(0.6, 0.96, 0.07), { depth: 0.04, bevelEnabled: true, bevelSize: 0.022, bevelThickness: 0.022, bevelSegments: 4, curveSegments: 10 }), []);
-  // the printed front: a fine brushed grain, and on / off in the site's mono type
-  const print = useMemo(() => {
-    const [x, t] = canvasTex(500, 700);
-    x.clearRect(0, 0, 500, 700);
-    for (let y = 0; y < 700; y += 2) {
-      x.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "40,42,52"},${0.03 + Math.random() * 0.05})`;
-      x.fillRect(0, y, 500, 1);
+  const on = useRef([1, 1, 1, 1, 1]); // how far each switch is on, 0 to 1
+  const geo = useMemo(
+    () => ({
+      plate: block(PLATE_W, PLATE_H, 0.1, 0.06, 0.025),
+      rockerHole: block(0.74, 1.2, 0.08, 0.02, 0),
+      rocker: block(0.64, 1.1, 0.07, 0.05, 0.022),
+      collar: round(0.15, 0.06),
+      ball: new THREE.SphereGeometry(0.075, 20, 14),
+      stick: new THREE.CylinderGeometry(0.062, 0.036, 0.36, 18).translate(0, 0.18, 0).rotateX(Math.PI / 2),
+      dial: round(0.235, 0.17, 44),
+      mark: new THREE.BoxGeometry(0.045, 0.2, 0.02).translate(0, 0.11, 0.092),
+      well: round(0.235, 0.02),
+      button: round(0.17, 0.14),
+      track: block(0.1, 0.56, 0.05, 0.02, 0),
+      cap: block(0.3, 0.15, 0.04, 0.09, 0.016),
+      screw: round(0.034, 0.02, 16),
+    }),
+    []
+  );
+  // a fine brushed grain on the plate
+  const grain = useMemo(() => {
+    const [x, t] = canvasTex(440, 324);
+    x.fillStyle = "#fff";
+    x.fillRect(0, 0, 440, 324);
+    for (let y = 0; y < 324; y++) {
+      x.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "40,42,52"},${0.03 + Math.random() * 0.06})`;
+      x.fillRect(0, y, 440, 1);
     }
-    x.fillStyle = "#0e0e10";
-    x.font = '500 34px "JetBrains Mono", ui-monospace, monospace';
-    x.textAlign = "center";
-    x.fillText("on", 250, 82);
-    x.fillText("off", 250, 642);
+    // the plate's own coordinates run in its units, from its middle
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(1 / PLATE_W, 1 / PLATE_H);
     t.needsUpdate = true;
     return t;
   }, []);
   const dark = useMemo(() => new THREE.Color("#0d0d8a"), []);
   const glow = useMemo(() => new THREE.Color("#c9ccff"), []);
-  useFrame((_, dt) => {
-    const off = api.current.night > 0.5;
+  useFrame((state, dt) => {
     const d = live ? dt : 1;
-    rocker.current.rotation.x = ease(rocker.current.rotation.x, (off ? -1 : 1) * 0.075 * (hot ? 0.6 : 1), d, 18);
-    // a small night light under the rocker, so the switch can be found in the dark
+    const e = el.current;
+    const time = state.clock.elapsedTime;
+    VOTES.forEach((_, i) => {
+      on.current[i] = ease(on.current[i], api.current.night > (i + 0.5) / VOTES.length ? 0 : 1, d, 15);
+    });
+    // pointed at, they hesitate, each in its own time
+    const [lever, dial, button, slide, rocker] = on.current.map((v, i) => {
+      const doubt = hot && live ? (0.5 + 0.5 * Math.sin(time * (2.1 + i * 0.5) + i * 1.9)) * 0.22 : 0;
+      return (v * 2 - 1) * (1 - doubt);
+    });
+    e.lever.rotation.x = -lever * 0.5;
+    e.dial.rotation.z = 0.7 - dial * 1.7;
+    e.button.position.z = 0.135 - button * 0.035;
+    e.slide.position.y = slide * 0.2;
+    e.rocker.rotation.x = rocker * 0.085;
+    // a small night light on the rocker, so the switches can be found in the dark
     led.current.color.lerpColors(dark, glow, Math.min(1, Math.max(0, (api.current.nightNow - 0.4) * 2.5)));
   });
+  const part = (name) => (o) => {
+    el.current[name] = o;
+  };
   return (
-    <group position={[0, 2.05, 0]}>
-      <mesh geometry={plate} castShadow receiveShadow>
-        <meshStandardMaterial color="#cdd0d8" roughness={0.38} metalness={0.25} />
+    <group position={[0, 2.0, 0]}>
+      <mesh geometry={geo.plate} castShadow receiveShadow>
+        <meshStandardMaterial map={grain} color="#cdd0d8" roughness={0.38} metalness={0.25} />
       </mesh>
-      <mesh position={[0, 0, 0.0865]} raycast={() => null}>
-        <planeGeometry args={[PLATE_W, PLATE_H]} />
-        <meshStandardMaterial map={print} transparent roughness={0.38} metalness={0.25} depthWrite={false} />
-      </mesh>
-      <mesh geometry={slot} position={[0, 0.03, 0.08]}>
-        <meshStandardMaterial color="#0e0e10" roughness={0.8} />
-      </mesh>
-      <group ref={rocker} position={[0, 0.03, 0.125]}>
-        <mesh geometry={key} castShadow>
-          <meshStandardMaterial color="#1a1aff" roughness={0.42} />
+      {[[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, y]) => (
+        <mesh key={`${x}${y}`} geometry={geo.screw} position={[x * 1.0, y * 0.71, 0.09]}>
+          <Ink />
         </mesh>
-        <mesh position={[0, -0.36, 0.088]}>
-          <circleGeometry args={[0.03, 20]} />
-          <meshBasicMaterial ref={led} color="#3a3a44" toneMapped={false} />
+      ))}
+      {/* the rocker */}
+      <group position={[-0.58, 0, 0.08]}>
+        <mesh geometry={geo.rockerHole}>
+          <Ink />
+        </mesh>
+        <group ref={part("rocker")} position={[0, 0, 0.045]}>
+          <mesh geometry={geo.rocker} castShadow>
+            <meshStandardMaterial color="#1a1aff" roughness={0.42} />
+          </mesh>
+          <mesh position={[0, -0.42, 0.098]}>
+            <circleGeometry args={[0.03, 20]} />
+            <meshBasicMaterial ref={led} color="#3a3a44" toneMapped={false} />
+          </mesh>
+        </group>
+      </group>
+      {/* the lever */}
+      <group position={[0.12, 0.34, 0.1]}>
+        <mesh geometry={geo.collar} castShadow>
+          <Ink />
+        </mesh>
+        <group ref={part("lever")} position={[0, 0, 0.02]}>
+          <mesh geometry={geo.stick} castShadow>
+            <Metal />
+          </mesh>
+          <mesh geometry={geo.ball} position={[0, 0, 0.37]} castShadow>
+            <Metal />
+          </mesh>
+        </group>
+      </group>
+      {/* the dial */}
+      <group ref={part("dial")} position={[0.72, 0.34, 0.16]}>
+        <mesh geometry={geo.dial} castShadow>
+          <Ink />
+        </mesh>
+        <mesh geometry={geo.mark}>
+          <meshStandardMaterial color="#f4f4f7" roughness={0.5} />
+        </mesh>
+      </group>
+      {/* the push button */}
+      <group position={[0.12, -0.36, 0]}>
+        <mesh geometry={geo.well} position={[0, 0, 0.09]}>
+          <Ink />
+        </mesh>
+        <mesh ref={part("button")} geometry={geo.button} castShadow>
+          <meshStandardMaterial color="#8c8cff" roughness={0.4} />
+        </mesh>
+      </group>
+      {/* the slide */}
+      <group position={[0.72, -0.36, 0.08]}>
+        <mesh geometry={geo.track}>
+          <Ink />
+        </mesh>
+        <mesh ref={part("slide")} geometry={geo.cap} position={[0, 0, 0.02]} castShadow>
+          <meshStandardMaterial color="#f4f4f7" roughness={0.35} />
         </mesh>
       </group>
     </group>

@@ -8,6 +8,7 @@ const OUT = process.argv[2];
 const only = process.argv.slice(3);
 fs.mkdirSync(OUT, { recursive: true });
 const GH = "https://alicepicco333." + "github.io/";
+const HOME = process.env.HOME_URL || GH + "portfolio/"; // HOME_URL=http://127.0.0.1:3001/ for objects not deployed yet
 const wait = (p, ms) => p.waitForTimeout(ms);
 const part = async (p, sel, name, pad = 0) => {
   const el = p.locator(sel).first();
@@ -101,7 +102,7 @@ const JOBS = {
 // Things that exist only as objects on the homepage: each drawn alone, large (?only=<id>)
 // The camera stands far back, so the scene is drawn zoomed in: k times larger, with the thing's centre (cx, cy, where it
 // stands in a 2400 x 1500 window) moved to 'at'. Real pixels, not an enlarged picture.
-const zoomed = (id, k, [cx, cy], at) => ({ url: GH + "portfolio/?only=" + id, dpr: 1, size: [2400, 1500], settle: 10000, init: ([k, cx, cy, ax, ay]) => {
+const zoomed = (id, k, [cx, cy], at) => ({ url: HOME + "?only=" + id, dpr: 1, size: [2400, 1500], settle: 10000, init: ([k, cx, cy, ax, ay]) => {
   const G = WebGL2RenderingContext.prototype;
   const { viewport, bindFramebuffer, scissor } = G;
   let onScreen = true;
@@ -118,7 +119,7 @@ const zoomed = (id, k, [cx, cy], at) => ({ url: GH + "portfolio/?only=" + id, dp
   await wait(p, 3000);
   await p.screenshot({ path: `${OUT}/${id}.png` });
 } });
-JOBS[22] = zoomed("22", 4.6, [623, 605], [0.845, 0.47]);
+JOBS[22] = zoomed("22", 4.2, [623, 612], [0.76, 0.47]);
 
 (async () => {
   const browser = await chromium.launch({ executablePath: "C:/Users/awlic/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe", args: ["--ignore-gpu-blocklist"] });

@@ -118,4 +118,6 @@ for k, f in JOBS.items():
     im = f()
     p = os.path.join(OUT, k + ".webp")
     im.save(p, "WEBP", quality=76, method=6)
-    print(k, im.size, os.path.getsize(p) // 1024, "KB")
+    small = os.path.join(OUT, k + "-1600.webp")
+    im.resize((1600, 1000), Image.LANCZOS).save(small, "WEBP", quality=74, method=6)
+    print(k, im.size, os.path.getsize(p) // 1024, "KB, small", os.path.getsize(small) // 1024, "KB")
