@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { withBase } from "../../utils";
 
 export const ease = (from, to, dt, k = 7) => from + (to - from) * Math.min(1, dt * k);
@@ -37,7 +38,7 @@ export const faceGeo = (shape, w, h) => {
   return geo;
 };
 
-// Teigetje & Woelrat: a folded knit with the woven label that closes their site sewn on it
+// Teigetje & Woelrat: a thick scarf folded on itself, with the woven label that closes their site sewn on it
 const YARN = ["#1a1aff", "#0e0e10", "#4b4fd6", "#8c8cff"];
 export const Knit = ({ live, hot }) => {
   const lab = useRef();
@@ -49,7 +50,7 @@ export const Knit = ({ live, hot }) => {
     const sh = 22;
     for (let r = 0; r * sh < 1024; r++) {
       const y = r * sh;
-      const band = [0, 0, 0, 1, 1, 2, 3, 2, 1, 1, 0, 0][Math.floor((r / 47) * 12) % 12];
+      const band = [0, 0, 0, 0, 2, 3, 3, 2, 0, 0, 1, 1][Math.floor((r / 47) * 12) % 12];
       x.fillStyle = "#07071a";
       x.fillRect(0, y, 512, sh);
       for (let c = 0; c * sw < 512; c++) {
@@ -70,6 +71,7 @@ export const Knit = ({ live, hot }) => {
       }
     }
     t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
     return t;
   }, []);
   const [lx, label] = useMemo(() => canvasTex(720, 410), []);
@@ -104,45 +106,120 @@ export const Knit = ({ live, hot }) => {
     paint();
     return () => l.remove();
   }, [lx, label, invalidate]);
-  const W = 2.7;
-  const cloth = useMemo(() => {
-    // the knit seen from the side: up the back, over the top in two soft folds, down the front
-    const side = new THREE.CatmullRomCurve3([[-0.95, 0.02], [-1.0, 0.55], [-0.86, 1.05], [-0.4, 1.2], [0.15, 1.16], [0.62, 1.12], [0.92, 0.9], [0.96, 0.5], [1.0, 0.16], [1.18, 0.03], [1.5, 0.025]].map(([z, y]) => new THREE.Vector3(0, y, z)));
-    const g = new THREE.PlaneGeometry(1, 1, 40, 72);
-    const p = g.attributes.position;
-    const uv = g.attributes.uv;
-    const v = new THREE.Vector3();
-    for (let i = 0; i < p.count; i++) {
-      const u = uv.getX(i);
-      const k = 1 - uv.getY(i);
-      side.getPointAt(k, v);
-      const e = Math.abs(u - 0.5) * 2;
-      const soft = Math.max(0, e - 0.86) / 0.14;
-      const wave = Math.sin(u * 9 + k * 5) * 0.022 + Math.sin(u * 4.2 - k * 7) * 0.03;
-      p.setXYZ(i, (u - 0.5) * W, Math.max(0.015, v.y * (1 - soft * soft * 0.12) + (v.y > 0.1 ? wave : 0)), v.z + (v.y > 0.1 ? wave * 1.2 : wave * 2));
-      uv.setXY(i, u * 2.2, uv.getY(i) * 1.0);
+  // one long strip of thick knit, folded back and forth on itself: five layers, so two fat folds face you, and the first end
+  // comes out underneath with its fringe on the table
+  const [cloth, fringe, sewn] = useMemo(() => {
+    const W = 2.4;
+    const T = 0.25; // how thick the knit is
+    const STEP = 0.262; // from one layer to the next
+    const R = STEP / 2;
+    const y = (n) => T / 2 + 0.01 + n * STEP;
+    // the strip seen from the side: z to the right (towards you), y up. The lower fold comes a little further forward
+    const q = new THREE.Path();
+    const LOW = 0.95;
+    const HIGH = 0.79;
+    const turn = (z, n, front) => q.lineTo(z, y(n)).absarc(z, y(n) + R, R, -Math.PI / 2, Math.PI / 2, !front);
+    q.moveTo(1.14, y(0));
+    turn(-0.86, 0, false);
+    turn(LOW, 1, true);
+    turn(-0.93, 2, false);
+    turn(HIGH, 3, true);
+    q.lineTo(-0.82, y(4));
+    const L = q.getLength();
+    const N = 260;
+    const pts = q.getSpacedPoints(N);
+    // the strip cut across: a long shape with round edges
+    const ring = [];
+    const h = T / 2;
+    const A = 30;
+    const C = 7;
+    for (let i = 0; i <= C; i++) ring.push([-1, -Math.cos((i / C) * (Math.PI / 2)) * 1, Math.sin((i / C) * (Math.PI / 2))]);
+    for (let i = 1; i < A; i++) ring.push([-1 + (2 * i) / A, 0, 1]);
+    for (let i = 0; i <= C * 2; i++) ring.push([1, Math.sin((i / (C * 2)) * Math.PI), Math.cos((i / (C * 2)) * Math.PI)]);
+    for (let i = 1; i < A; i++) ring.push([1 - (2 * i) / A, 0, -1]);
+    for (let i = 0; i <= C; i++) ring.push([-1, -Math.sin((i / C) * (Math.PI / 2)), -Math.cos((i / C) * (Math.PI / 2))]);
+    const M = ring.length;
+    const pos = new Float32Array((N + 1) * M * 3);
+    const uv = new Float32Array((N + 1) * M * 2);
+    const idx = [];
+    // no two layers lie quite alike: each is a little off to one side
+    const aside = (k) => Math.sin(k * 15.5 + 1.2) * 0.075 + Math.sin(k * 41) * 0.014;
+    for (let i = 0; i <= N; i++) {
+      const k = i / N;
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[Math.min(N, i + 1)];
+      const l = Math.hypot(p1.x - p0.x, p1.y - p0.y) || 1;
+      const nz = -(p1.y - p0.y) / l;
+      const ny = (p1.x - p0.x) / l;
+      const end = Math.min(1, Math.min(k, 1 - k) / 0.01);
+      const t = Math.sqrt(1 - (1 - end) ** 2) * (1 + Math.sin(k * 31) * 0.04);
+      const half = W / 2 - h + Math.sin(k * 17) * 0.02;
+      for (let j = 0; j < M; j++) {
+        const [a, round, side] = ring[j];
+        const x = a * half + round * h + aside(k);
+        // the wool gives: soft waves, fuller in the middle than at the edges
+        const give = (Math.sin(x * 3.1 + k * 40) * 0.009 + Math.sin(x * 7.3 - k * 27) * 0.006) * (pts[i].y > 0.16 ? 1 : 0.4);
+        const full = 1 + 0.1 * (1 - a * a);
+        const off = side * h * t * full + give;
+        const o = (i * M + j) * 3;
+        pos[o] = x;
+        pos[o + 1] = Math.max(0.004, pts[i].y + ny * off);
+        pos[o + 2] = pts[i].x + nz * off;
+        uv[(i * M + j) * 2] = (x / W) * 2.2;
+        uv[(i * M + j) * 2 + 1] = 0.2 - (k * L) / 3.1;
+        if (i < N && j < M - 1) {
+          const c = i * M + j;
+          idx.push(c, c + 1, c + M, c + 1, c + M + 1, c + M);
+        }
+      }
     }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setIndex(idx);
     g.computeVertexNormals();
-    return g;
-  }, []);
-  const ends = useMemo(() => {
-    const q = new THREE.Shape();
-    q.moveTo(-0.8, 0.02).lineTo(-0.82, 0.55).quadraticCurveTo(-0.74, 0.98, -0.3, 1.0).lineTo(0.4, 0.95).quadraticCurveTo(0.74, 0.85, 0.76, 0.45).lineTo(0.78, 0.02).closePath();
-    return new THREE.ExtrudeGeometry(q, { depth: W - 0.2, bevelEnabled: false }).rotateY(-Math.PI / 2).translate((W - 0.2) / 2, 0, 0);
+    // the fringe: tufts of yarn knotted into the end, lying on the table
+    const first = pts[0];
+    const list = [];
+    const F = 24;
+    const rnd = (i) => Math.abs(Math.sin(i * 78.233 + 1.7) * 43758.5453) % 1;
+    const YARNS = ["#1a1aff", "#1a1aff", "#8c8cff", "#0e0e10"].map((c) => new THREE.Color(c));
+    for (let i = 0; i < F; i++) {
+      const x = -W / 2 + 0.07 + (i / (F - 1)) * (W - 0.14) + aside(0);
+      const c = YARNS[Math.floor(rnd(i) * 4)];
+      const put = (m) => {
+        const n = m.attributes.position.count;
+        const col = new Float32Array(n * 3);
+        for (let v = 0; v < n; v++) col.set([c.r, c.g, c.b], v * 3);
+        m.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        list.push(m.toNonIndexed());
+      };
+      put(new THREE.SphereGeometry(0.046, 8, 6).scale(1, 1, 1.2).translate(x, first.y - 0.01, first.x + 0.02));
+      for (let j = 0; j < 3; j++) {
+        const a = rnd(i * 3 + j + 40) - 0.5;
+        const len = 0.36 + rnd(i * 3 + j) * 0.07;
+        const dx = (j - 1) * 0.03 + a * 0.05;
+        const way = [[0, -0.01, 0.02], [dx * 0.5, -0.035, 0.1], [dx * 1.1, -0.1, 0.2], [dx * 1.7 + a * 0.04, -0.118, len + 0.02]].map(([u, v, w]) => new THREE.Vector3(x + u, first.y + v, first.x + w));
+        put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(way), 7, 0.018, 5));
+      }
+    }
+    const f = mergeGeometries(list);
+    const r = R + h + 0.012;
+    return [g, f, { y: y(3) + R + r * 0.8, z: HIGH + r * 0.62 }];
   }, []);
   useFrame((_, dt) => {
-    // pointed at, the label lifts off the knit along its sewn edge
-    lab.current.rotation.x = ease(lab.current.rotation.x, hot && live ? -0.5 : -0.06, dt, 6);
+    // pointed at, the label lifts off the folds along its sewn edge
+    lab.current.rotation.x = ease(lab.current.rotation.x, hot && live ? -0.85 : -0.4, dt, 6);
   });
   return (
     <>
       <mesh geometry={cloth} castShadow receiveShadow>
-        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} side={THREE.DoubleSide} />
+        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} />
       </mesh>
-      <mesh geometry={ends} castShadow raycast={() => null}>
-        <meshStandardMaterial color="#1313b8" roughness={1} />
+      <mesh geometry={fringe} castShadow raycast={() => null}>
+        <meshStandardMaterial vertexColors roughness={1} />
       </mesh>
-      <group ref={lab} position={[0, 0.98, 1.0]}>
+      <group ref={lab} position={[-0.04, sewn.y, sewn.z]} scale={0.74}>
         <mesh position={[0, -0.41, 0.012]} castShadow>
           <boxGeometry args={[1.5, 0.855, 0.02]} />
           <meshStandardMaterial color="#0b0b0c" roughness={0.9} />
