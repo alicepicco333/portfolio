@@ -269,12 +269,12 @@ const Warm = ({ api, onReady }) => {
     const nap = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
       const t0 = performance.now();
-      while (!gone && api.current.there < THINGS.length && performance.now() - t0 < 4000) await nap(25);
+      while (!gone && api.current.there < THINGS.length && performance.now() - t0 < 900) await nap(25); // what is later than that drops in on its own
       if (gone) return;
       // (three's own compileAsync fails when a material is replaced while it waits)
       const mats = [...gl.compile(scene, camera)];
       const busy = () => mats.some((m) => gl.properties.get(m).currentProgram?.isReady() === false);
-      while (!gone && busy() && performance.now() - t0 < 7000) await nap(10);
+      while (!gone && busy() && performance.now() - t0 < 2500) await nap(10);
       const maps = new Set();
       scene.traverse((o) => [].concat(o.material || []).forEach((m) => ["map", "bumpMap", "displacementMap"].forEach((k) => m[k]?.image && !m[k].isVideoTexture && maps.add(m[k]))));
       for (const t of maps) {
