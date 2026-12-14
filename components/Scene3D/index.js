@@ -235,17 +235,17 @@ const Memes = ({ live, hot }) => {
   );
 };
 
-// One scale for the whole table (a phone is 2.3 high): s brings each thing to it. say: one line, shown with the
-// name when you point at the thing
+// One scale for the whole table (a phone is 2.3 high): s brings each thing to it. The line shown with the name is
+// the project's own (portfolio.json, "line"); live coding opens a page of its own, so it carries its line here
 const EVERY = [
-  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", say: "I write the visuals live, while people watch." },
-  { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch, say: "Who decides about the light in a shared room? Press the switch." },
-  { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit, say: "I designed and built this Amsterdam label's website." },
-  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone, say: "Starting therapy online, made easier to understand." },
-  { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone, say: "A museum hunt for teenagers who come as a group." },
-  { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze, say: "Thirty looted objects, and how each one left home." },
-  { id: "12", p: [-2.05, 2.1], r: 0.16, s: 0.48, foot: [0, 0.5], B: Memes, say: "5,000 memes, and how each one changes." },
-  { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car, say: "It listens, and it stops when you make a fist." },
+  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
+  { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
+  { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
+  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone },
+  { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone },
+  { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
+  { id: "12", p: [-2.05, 2.1], r: 0.16, s: 0.48, foot: [0, 0.5], B: Memes },
+  { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -311,7 +311,10 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     if (el) {
       const w = api.current.yawNow;
       v.set(o.position.x + t.foot[1] * Math.sin(w), t.up || 0, o.position.z + t.foot[1] * Math.cos(w)).project(camera);
-      const at = `translate(${(((v.x + 1) / 2) * size.width).toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px) translate(-50%, 0)`;
+      // an open label is 280 wide: kept whole on the screen, also under the things at the edges
+      const half = hot ? 150 : 0;
+      const lx = Math.max(half, Math.min(size.width - half, ((v.x + 1) / 2) * size.width));
+      const at = `translate(${lx.toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px) translate(-50%, 0)`;
       if (el.dataset.at !== at) {
         el.dataset.at = at;
         el.style.transform = at;
@@ -704,7 +707,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
             >
               {t.name || short(projects.find((p) => p.id === t.id))}
               {projects.find((p) => p.id === t.id).category === "Work in Progress" && <em>in progress</em>}
-              <small>{t.say}</small>
+              <small>{t.line || projects.find((p) => p.id === t.id).line}</small>
             </a>
           </li>
         ))}

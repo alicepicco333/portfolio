@@ -31,6 +31,7 @@
       "id": "0",
       "title": "The Stolen Archive",
       "description": "A virtual museum of 30 looted colonial objects, read by tour, length and reading level, where every object shows how it left, who claims it and who holds it.",
+      "line": "Virtual museum of looted objects that names who holds and who claims each one",
       "introText": "The Stolen Archive is a virtual museum of thirty objects taken during colonial wars, conquests and excavations, from the Benin Bronzes to the Parthenon Marbles. Visitors choose a tour, a text length and a reading level, then follow numbered walking routes through rooms on two floors, and every object shows how it left, who claims it and who holds it, with sources.",
       "gridImages": [
         {
@@ -129,6 +130,7 @@
       "id": "1",
       "title": "Digitalian Folktales",
       "description": "A searchable digital edition that sets Calvino’s Italian folktales beside the Friulian and Sicilian versions he drew on, and follows the same tales north and south.",
+      "line": "TEI edition of tales from Friuli and Sicily, in dialect, Italian and English",
       "introText": "Digitalian Folktales is a digital edition of tales from Italo Calvino’s Fiabe italiane, read alongside the dialect versions Calvino drew on: his Jesus-and-Peter cycles from Friuli and from Sicily.",
       "gridImages": [
         {
@@ -213,6 +215,7 @@
       "id": "2",
       "title": "Cognitive Bias Ontology",
       "description": "Sixteen OWL ontologies of cognitive biases, and an explorer that walks through each user story as a graph and tests every competency question with SPARQL.",
+      "line": "OWL models of errors in reasoning, each tested with questions it must answer",
       "introText": "An ontology for a cluster of cognitive biases, part of a collective ontology of human biases built by the whole class of Knowledge Representation and Extraction (prof. Aldo Gangemi, University of Bologna, 2022/23).",
       "gridImages": [
         {
@@ -308,6 +311,7 @@
       "id": "3",
       "title": "wipEU",
       "description": "An open-data visualization of women in EU decision-making: every seat as a real person, how the roles line up across countries, and how the share of women falls at the top of each body.",
+      "line": "Charts of women in EU decision-making, one dot per person, from EIGE open data",
       "introText": "wipEU is an open data project on how the representation of women in positions of power and decision-making correlates across the European Union, and how it has changed over time.",
       "gridImages": [
         {
@@ -411,6 +415,7 @@
       "id": "5",
       "title": "Glitching Materiality - @THEVOID",
       "description": "Algorithmic performance: a real-time, live-coded visual system for the Institute of Network Cultures.",
+      "line": "Live-coded visuals for Expanded Publishing Fest 2, Institute of Network Cultures",
       "introText": "A live coding performance with Karolis Lasys at Expanded Publishing Fest 2: Space-in / Space-out, organized by the Institute of Network Cultures in Amsterdam in 2024.",
       "gridImages": [],
       "middleText": "The visuals were live-coded in Hydra Video Synth. The recording, about 18 minutes long, is published by the Institute of Network Cultures.",
@@ -471,6 +476,7 @@
       "id": "10",
       "title": "Collaboratory Creative Coding Jam",
       "description": "A hands-on workshop on real-time visual programming for newcomers, closing with a collective live jam.",
+      "line": "Hackers & Designers workshop on making visuals in Hydra, for newcomers",
       "introText": "A Hydra Video Synth workshop I proposed and led in the HDSC2024 open program of Hackers & Designers, at Het Wilde Weg in Amsterdam on 20 July 2024.",
       "gridImages": [
         {
@@ -530,6 +536,7 @@
       "id": "11",
       "title": "Teigetje & Woelrat",
       "description": "A bilingual collection website for an Amsterdam fashion and design label, from Figma design to a React build.",
+      "line": "Dutch and English website for an Amsterdam fashion label, built in React",
       "introText": "A collection website for Teigetje & Woelrat, an Amsterdam label working across fashion, design and interior art. I designed it in Figma and built it as a React site.",
       "gridImages": [
         {
@@ -617,6 +624,7 @@
       "id": "12",
       "title": "The Meme Ontology",
       "description": "An OWL 2 knowledge graph of 5,000 internet memes, grounded in bibliographic and iconological theory, with interactive visualizations, a SPARQL explorer and the full thesis online.",
+      "line": "Knowledge graph of Know Your Meme entries, with charts and a query page",
       "introText": "MEMO is an ontology of internet memes, from my master's research Towards an Ontology of Memes (supervisor Fabio Vitali), which I began as a research intern at the Institute of Network Cultures in Amsterdam, for its Viral Image Cultures project.",
       "gridImages": [
         {
@@ -1005,6 +1013,7 @@
       "id": "13",
       "title": "Archivio Associazione Luki Massa",
       "description": "METS metadata for the digitized archive of Luki Massa: 9,882 scans of lesbian and feminist activism, 1976-2015, described to Italian national guidelines and checked file by file; the archive's online interface is still to be built.",
+      "line": "Metadata (METS) for scans of lesbian and feminist activism, 1976 to 2015",
       "introText": "Metadata for the digitized archive of Luki Massa, which documents lesbian and feminist activism from 1976 to 2015 and was inventoried by Emanuela Fiorletta in 2023. I turned the team's cataloguing spreadsheets and the scans into METS records for long-term preservation.",
       "gridImages": [
         {
@@ -1092,6 +1101,7 @@
       "id": "14",
       "title": "5PIC3 live at Fulfillment Music Center",
       "description": "An audio-reactive visual system performed live: real-time feedback between sound, code and projection.",
+      "line": "Live Hydra visuals for a set by the musician SPITS, with the code on screen",
       "introText": "An audio-reactive visual set performed live as 5PIC3 with the musician SPITS at Fulfillment Music Center, written in Hydra Video Synth in real time.",
       "gridImages": [
         {
@@ -1170,6 +1180,7 @@
       "id": "15",
       "title": "Culture4All",
       "description": "A data story on unequal access to culture in Italy, from ISTAT and Ministry of Culture open data: follow your region through every chart, from libraries and distance to reading over ten years.",
+      "line": "Data story on libraries and reading in Italy's regions, from ISTAT open data",
       "introText": "Culture4All maps access to culture across Italy: where libraries, archives and museums are, how far people live from a library, how libraries are used, and how reading habits differ and change from region to region.",
       "gridImages": [
         {
@@ -1273,6 +1284,7 @@
       "id": "17",
       "title": "Rijksmuseum Group Hunt",
       "description": "A collaborative scavenger hunt for teenagers visiting the Rijksmuseum in groups: a web app opened from a QR code, with quiz elements and a group AI chat.",
+      "line": "Web app where teenagers find artworks from hints to uncover a mystery painting",
       "introText": "A collaborative scavenger hunt through the Rijksmuseum for visitors aged 12 to 18 who come in a group, with quiz elements and a group AI chat. It is the Data Systems Project of the MSc Information Studies at the University of Amsterdam (2026/27), for the Rijksmuseum with Q42 and Curamando, and still in progress.",
       "gridImages": [
         {
@@ -1336,6 +1348,7 @@
       "id": "22",
       "title": "Collective Decision Making in Shared Spaces",
       "description": "A shared room where people signal discreetly how it affects them, and a display shows the group's rule and who is still uncomfortable, never who asked.",
+      "line": "MSc thesis on who gets a say in a room's settings, such as the light",
       "introText": "Offices, libraries, study rooms and waiting rooms already decide whose comfort counts, but the decision stays hidden, and their technology is designed around a default occupant. This project asks how a shared adaptive space can make its decisions visible and open to challenge, so that people who usually stay silent have a say without being singled out.",
       "gridImages": [],
       "middleText": "Asking for a change exposes a need in front of others, so those furthest from the default, such as women, trans and non-binary people, and neurodivergent and disabled people, often stay silent; even indoor-climate standards rest on the metabolic rate of an average adult man. In the concept, people signal discreetly how the space affects them, the room combines the signals with a rule the group can change, such as majority or most affected first, and a shared display shows the spread of needs, the rule and who is still uncomfortable, never who asked. The project follows research through design in four phases: interviews and observations, two co-design workshops, an iterative prototype, and a within-group study in one shared university room, with groups doing real work.",
@@ -1379,6 +1392,7 @@
       "tileMotion": "/videos/18-voice-test-loop.mp4",
       "title": "Glove, Visor, Rover",
       "description": "A speculative probe rover for gloved salvage workers on Proxima b: a glove squeeze, one hand and the voice steer it, and fixed rules overrule a local language model.",
+      "line": "Robot steered by hand gestures and voice, as an Arduino car and a 3D scene",
       "introText": "Junior is a small robot that goes into danger so a person does not have to. You steer it with a glove, one open hand and your voice. We designed it for a science-fiction story: a salvage worker on the planet Proxima b, with full hands and hazards they cannot see. Then we built it, as an Arduino car and as a 3D rover you can try here.",
       "gridImages": [
         {
@@ -1575,6 +1589,7 @@
       "tileMotion": "/images/projects/unobravo/motion-splash.mp4",
       "title": "Unobravo Redesign",
       "description": "A research-led redesign of Unobravo's website and app that makes starting online therapy easier to understand, compare and trust.",
+      "line": "HCI course concept for an online therapy app, based on interviews and user tests",
       "introText": "Unobravo connects people with therapists over video call. Its website tried to be a marketing page, a guide and an onboarding flow at once, and the app offered no explanation of the service at all. I redesigned both, from interviews to a tested Figma prototype. A concept redesign made for an HCI course; not affiliated with Unobravo.",
       "gridImages": [
         "/images/projects/20-a.jpg",
@@ -3197,6 +3212,7 @@
       "id": "21",
       "title": "Words of Gender",
       "description": "A digital archive of women authors that follows how writers across five centuries wrote about the same gendered concepts.",
+      "line": "Online archive of women writers, tagged by themes such as beauty and marriage",
       "introText": "Words of Gender is the prototype of an archive of women authors. Taking its lead from Vera Gheno's Parole d'altro genere (Rizzoli, 2023), it asks how different authors, in different historical and cultural contexts, have written about the same concepts tied to gender: beauty, grace, strength, independence, marriage, maternity.",
       "middleText": "Excerpts from nine women authors spanning five centuries (1558 to 1958), in Italian, French and English, are encoded in TEI XML and linked to VIAF, Wikidata and WorldCat. The 2023 encoding tagged 172 passages with 27 concepts; in 2026 I reviewed every untagged occurrence of a concept word in context, tagged the 128 that are instances of the concept, kept them apart from the encoders' own tags, and recorded why the other 59 are not.",
       "conclusionText": "The 2026 version turns the prototype into a reading edition: a reading view where up to four concepts are highlighted at once, never by color alone, with working English translations of all 127 French and Italian passages and the TEI of any passage on request; an author-by-concept matrix that opens every passage on a concept side by side; the concepts on a proportional time axis; a search across the texts and translations; and a timeline of first editions with each author's life and portrait from Wikidata.",

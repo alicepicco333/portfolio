@@ -38,6 +38,7 @@ const PhoneMockup = ({ clips, playing = true }) => {
             src={withBase(c)}
             poster={withBase(c.replace(".mp4", "-poster.jpg"))}
             preload={seen && i === at ? "auto" : "none"}
+            loop={count === 1}
             muted
             playsInline
             tabIndex={-1}

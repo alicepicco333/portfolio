@@ -8,7 +8,6 @@ import Footer from "../components/Footer";
 import BigText from "../components/BigText";
 import Verbs from "../components/Verbs";
 import PhoneMockup from "../components/PhoneMockup";
-import { labelOf, skillsOfProject } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
 import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
 
@@ -148,10 +147,14 @@ const STATUS = (p) => (p.category === "Work in Progress" ? "In progress" : p.cat
 const COLS = [
   ["year", "Year"],
   ["title", "Title"],
-  ["skills", "What I did"],
+  ["line", "What it is"],
   ["team", "Team"],
   ["status", "Status"],
 ];
+
+// the picture behind the list: the graphic part of the project, full screen and without words (design/list-pictures).
+// Unobravo has its phone instead, on the breathing screen: one big shape and hardly a word.
+const behind = (id) => withBase(`/images/list/${id}.webp`);
 
 const List = ({ projects, live }) => {
   const [sort, setSort] = useState(["year", -1]);
@@ -165,7 +168,7 @@ const List = ({ projects, live }) => {
           id: p.id,
           year: p.date.slice(0, 4),
           title: short(p),
-          skills: skillsOfProject(p.id).map((s) => labelOf(s.id)).slice(0, 3).join(", ") || (p.tags || []).slice(0, 3).join(", "),
+          line: p.line,
           team: p.collaborators?.length ? `Team of ${p.collaborators.length + 1}` : "Solo",
           status: STATUS(p),
         }))
@@ -173,20 +176,23 @@ const List = ({ projects, live }) => {
         .sort((a, b) => sort[1] * (sort[0] === "year" ? a.p.date.localeCompare(b.p.date) : a[sort[0]].localeCompare(b[sort[0]]))),
     [projects, sort, only]
   );
-  const on = rows.find((r) => r.id === hot)?.p;
-  const still = on && (on.homeCard || on.cardWebp || on.cardImage || on.imageSrc);
-  const shown = on && (on.id === "20" || still);
-  const clip = on && live && on.clip;
+  const at = rows.findIndex((r) => r.id === hot);
+  const on = rows[at]?.p;
+  // the rows above and below are fetched ahead, so moving down the list does not flash black
+  useEffect(() => {
+    if (at < 0) return;
+    [rows[at - 1], rows[at + 1]].forEach((r) => {
+      if (r && r.id !== "20") new Image().src = behind(r.id);
+    });
+  }, [at, rows]);
   return (
-    <div className={`ob-list ${shown ? "is-hot" : ""}`}>
-      {shown && (
+    <div className={`ob-list ${on ? "is-hot" : ""}`}>
+      {on && (
         <div className="ob-backdrop" aria-hidden="true">
           {on.id === "20" ? (
-            <div className="ob-clip"><PhoneMockup clips={PHONE} playing={live} /></div>
-          ) : clip ? (
-            <div className="ob-clip"><video key={clip} src={withBase(clip)} autoPlay muted loop playsInline /></div>
+            <div className="ob-clip"><PhoneMockup clips={PHONE.slice(-1)} playing={live} /></div>
           ) : (
-            img(on.id === "14" && live ? "/images/projects/14-loop43.webp" : still)
+            <img key={on.id} src={behind(on.id)} alt="" draggable={false} />
           )}
         </div>
       )}
@@ -219,7 +225,7 @@ const List = ({ projects, live }) => {
                   {r.title}
                 </Link>
               </td>
-              <td className="c-skills">{r.skills}</td>
+              <td className="c-line">{r.line}</td>
               <td className="c-team">{r.team}</td>
               <td className="c-status">{r.status}</td>
             </tr>
@@ -231,8 +237,8 @@ const List = ({ projects, live }) => {
 };
 
 export async function getStaticProps() {
-  const keep = ["id", "title", "short", "category", "date", "collaborators", "tags", "homeCard", "cardWebp", "cardImage", "imageSrc"];
-  const projects = portfolioData.projects.map((p) => ({ ...Object.fromEntries(keep.filter((k) => p[k] !== undefined).map((k) => [k, p[k]])), clip: p.video?.src || null }));
+  const keep = ["id", "title", "short", "category", "date", "collaborators", "line"];
+  const projects = portfolioData.projects.map((p) => Object.fromEntries(keep.filter((k) => p[k] !== undefined).map((k) => [k, p[k]])));
   return { props: { projects, about: portfolioData.about } };
 }
 
