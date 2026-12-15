@@ -1,34 +1,36 @@
 /* Restyle, December 2026 (references: Modem, teenage engineering, Nothing). Loaded last, so everything the restyle
-   changes is in this one file. Big sans titles at one weight, a serif for reading, JetBrains Mono for metadata. */
+   changes is in this one file. One family, Inter Tight, set apart by weight: 500 for titles, 300 for the statement
+   and the leads, 400 for the body; JetBrains Mono for metadata. (A serif for the leads was tried and dropped.) */
 :root {
-  --serif: "Newsreader", "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* ---- type ---- */
 
-/* the statement under the name: the serif voice */
+/* the statement under the name: large and light */
 .br-page main .br-big {
-  font-family: var(--serif);
-  font-weight: 340;
-  font-size: clamp(32px, 4vw, 64px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(30px, 4.4vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   max-width: 21em;
+  text-wrap: balance;
 }
 
 /* page titles: big, one weight, no heavier than 500 */
 .br-page main h1 { font-size: clamp(44px, 7.4vw, 116px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.93; }
 .br-page main h2.fu-title, .br-page main h2.fu-section-title { font-weight: 500; letter-spacing: -0.035em; }
 
-/* the line under a title is read, not scanned: serif, at a reading size */
+/* the line under a title is read, not scanned: light, a step above the body */
 .br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead {
-  font-family: var(--serif);
-  font-weight: 380;
-  font-size: clamp(22px, 1.8vw, 28px);
-  line-height: 1.3;
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.32;
   letter-spacing: -0.005em;
-  max-width: 36em;
+  max-width: 34em;
+  text-wrap: pretty;
 }
 
 /* the five verbs: rows with a rule on top, smaller and lighter */
@@ -87,7 +89,11 @@
 .pj main .pj-go { margin-top: 24px; }
 .pj main .pj-go a { font: 500 20px "Inter Tight", sans-serif; }
 @media (max-width: 899px) { .pj-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } }
-@media (max-width: 899px) { .br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead { font-size: 21px; line-height: 1.35; } }
+@media (max-width: 899px) {
+  .br-page main .br-big { text-wrap: pretty; letter-spacing: -0.03em; }
+  /* 300 is too thin for long paragraphs at phone size */
+  .br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead { font-size: 21px; line-height: 1.38; font-weight: 350; }
+}
 
 /* ---- phone: the project names between the objects at the title weight, not the name's ---- */
 @media (max-width: 899px) { .ob-label { font-weight: 500; letter-spacing: -0.035em; font-size: 10cqw; } }
