@@ -11,6 +11,7 @@ import Embed from "../../components/Embed";
 import { TryIt, Clip } from "../../components/Prototype";
 import Deck from "../../components/Deck";
 import PlateSections from "../../components/PlateSections";
+import WiringBreakdown from "../../components/WiringBreakdown";
 import { byDateDesc, withBase, projectStyle } from "../../utils";
 
 // Template filler ("Introductory paragraph for…") is hidden until real copy is written.
@@ -151,6 +152,7 @@ export default function ProjectPage({ project, next }) {
             </ol>
           </Row>
         )}
+        {p.wiring && <WiringBreakdown data={p.wiring} />}
 
         {p.embed && (
           <figure className="pj-wide">
