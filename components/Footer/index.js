@@ -5,18 +5,22 @@ import A11yControls from "../A11yControls";
 import BigText from "../BigText";
 import data from "../../data/portfolio.json";
 
-// The end of every page: one giant word, then ways to write, the display settings and the menu again
+// The end of every page: the address, very large, then the other ways to reach Alice, the display settings and the
+// menu again
 const Footer = () => {
   const { pathname } = useRouter();
   return (
     <footer id="contact" className="br-foot">
-      {pathname !== "/contact" && (
-        <Link href="/contact" className="br-huge">
-          <BigText as="span" by="letter" text="contact" />
+      {pathname === "/contact" ? null : (
+        <Link href="/contact" className="br-label">
+          contact
         </Link>
       )}
+      <a href={`mailto:${data.email}`} className="br-mail">
+        <BigText as="span" by="letter" text={data.email} />
+      </a>
       <div className="br-row">
-        <a href={`mailto:${data.email}`}>{data.email}</a>
+        <span />
         <nav aria-label="Elsewhere">
           {data.socials.map((s) => (
             <a key={s.id} href={s.link} target="_blank" rel="noreferrer">

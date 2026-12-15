@@ -178,7 +178,7 @@ const List = ({ projects, live }) => {
           year: p.date.slice(0, 4),
           title: short(p),
           line: p.line,
-          team: p.collaborators?.length ? `Team of ${p.collaborators.length + 1}` : "Solo",
+          team: p.teamLabel || (p.collaborators?.length ? `Team of ${p.collaborators.length + 1}` : "Solo"),
           status: STATUS(p),
         }))
         .filter((r) => only === "All" || r.status === only)
@@ -217,7 +217,7 @@ const List = ({ projects, live }) => {
       <div className="ob-filter" role="group" aria-label="Show">
         {["All", "Finished", "In progress", "Earlier"].map((f) => (
           <button key={f} type="button" aria-pressed={only === f} onClick={() => setOnly(f)}>
-            {f}
+            {f} <span className="ob-count">{projects.filter((p) => f === "All" || STATUS(p) === f).length}</span>
           </button>
         ))}
       </div>
@@ -255,7 +255,7 @@ const List = ({ projects, live }) => {
 };
 
 export async function getStaticProps() {
-  const keep = ["id", "title", "short", "category", "date", "collaborators", "line"];
+  const keep = ["id", "title", "short", "category", "date", "collaborators", "line", "teamLabel"];
   const projects = portfolioData.projects.map((p) => Object.fromEntries(keep.filter((k) => p[k] !== undefined).map((k) => [k, p[k]])));
   return { props: { projects, about: portfolioData.about } };
 }

@@ -6,7 +6,7 @@ import { withBase } from "../../utils";
 import Car from "./Car";
 import { Hit, useBake } from "./bake";
 import { useHydra } from "./hydra";
-import { DAY as DAY_HEX, DUSK as DUSK_HEX, NIGHT as NIGHT_HEX, amsterdam, isDark, roomAt } from "./time";
+import { DUSK as DUSK_HEX, amsterdam, isDark, roomAt, wallRGB } from "./time";
 import { Dust, HaltePhone, Knit, Name, Switch, Torch, VOTES, ease, faceGeo, roundRect, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
@@ -533,36 +533,42 @@ const Pace = ({ api, live, seen, setDpr }) => {
   return null;
 };
 
-// day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in
-const DAY = new THREE.Color(DAY_HEX);
+// The whole page is the room: the canvas is transparent and the page behind it takes the wall colour of the hour,
+// so the hero and every section below match at any light. Text turns light where that reads better.
+const paint = (el, n) => {
+  if (!el) return;
+  const rgb = wallRGB(n).join(" ");
+  const page = el.closest(".ob-page");
+  if (el.dataset.wall === rgb) return;
+  el.dataset.wall = rgb;
+  el.style.setProperty("--sc-bg", rgb);
+  if (page) page.style.setProperty("--bone", rgb);
+  const dark = String(isDark(n));
+  el.dataset.dark = dark;
+  if (page) page.dataset.dark = dark;
+};
+
+// day to night: the sky, the sun and the lamp move together; opening the thesis window lets more sun in.
+// The dusk is in the light: the sky light turns lilac towards the evening.
 const DUSK = new THREE.Color(DUSK_HEX);
-const NIGHT = new THREE.Color(NIGHT_HEX);
+const WHITE = new THREE.Color("#ffffff");
 const Light = ({ api, live, stage }) => {
   const sun = useRef();
   const sky = useRef();
-  const bg = useMemo(() => new THREE.Color(), []);
   const { scene } = useThree();
   useFrame((_, dt) => {
     const a = api.current;
     a.nightNow = ease(a.nightNow, a.night, live ? dt : 1, 4);
     const n = a.nightNow;
-    if (n < 0.5) bg.copy(DAY).lerp(DUSK, n * 2);
-    else bg.copy(DUSK).lerp(NIGHT, n * 2 - 1);
-    if (only) scene.background = null;
-    else if (!scene.background) scene.background = new THREE.Color();
-    scene.background?.copy(bg);
+    if (scene.background) scene.background = null;
+    sky.current.color.copy(WHITE).lerp(DUSK, Math.sin(Math.PI * Math.min(1, n)) * 0.8);
     const day = 1 - n;
     // the sun goes down to the left as the day ends
     sun.current.position.set(-5 - n * 5, 9 - n * 7.2, 6 - n * 3);
     sun.current.intensity = 0.12 + day * 2.1;
     sun.current.color.setRGB(1 - Math.min(1, n * 1.6) * 0.45, 1 - Math.min(1, n * 1.6) * 0.42, 1);
     sky.current.intensity = 0.42 + day * 1.7;
-    const dark = isDark(n);
-    if (stage.current && stage.current.dataset.dark !== String(dark)) {
-      stage.current.dataset.dark = String(dark);
-      const page = stage.current.closest(".ob-page");
-      if (page) page.dataset.dark = String(dark);
-    }
+    paint(stage.current, n);
   });
   return (
     <>
@@ -623,9 +629,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     setClock(now.text);
     const n = dark ? 1 : now.night;
     api.current.nightNow = n;
-    stage.current.dataset.dark = String(isDark(n));
-    const page = stage.current.closest(".ob-page");
-    if (page) page.dataset.dark = String(isDark(n));
+    paint(stage.current, n);
     setNight(n);
     const t = setInterval(() => setClock(amsterdam().text), 20000);
     return () => clearInterval(t);
@@ -726,10 +730,6 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         <mesh visible={!only} position={[0, 6, -3.52]} receiveShadow raycast={() => null}>
           <planeGeometry args={[70, 12]} />
           <shadowMaterial opacity={0.22} />
-        </mesh>
-        <mesh visible={!only} position={[0, 0.06, -3.48]} receiveShadow castShadow>
-          <boxGeometry args={[70, 0.12, 0.04]} />
-          <meshStandardMaterial color="#eeeef2" roughness={0.9} />
         </mesh>
         <Pace api={api} live={live} seen={seen && ready} setDpr={setDpr} />
         <Warm

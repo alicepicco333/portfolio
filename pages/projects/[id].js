@@ -75,11 +75,17 @@ const Row = ({ title, children }) => (
 export default function ProjectPage({ project, next }) {
   const p = project;
   const meta = [
-    ["When", p.dateLabel],
     ["Role", p.summary?.role],
     ["With", Array.isArray(p.collaborators) && p.collaborators.length ? p.collaborators.join(", ") : null],
     ["For", p.context],
     ["Tools", p.summary?.stack],
+  ].filter(([, v]) => v);
+  // the spec row under the lead: the facts a visitor looks for first, from the same data as the list
+  const spec = [
+    ["When", p.dateLabel],
+    ["Team", p.teamLabel || (p.collaborators?.length ? `Team of ${p.collaborators.length + 1}` : "Solo")],
+    ["Status", p.category === "Work in Progress" ? "In progress" : p.category === "Archive" ? "Earlier" : "Finished"],
+    ["Type", ["Design", "Research", "Live Coding"].includes(p.category) ? p.category : null],
   ].filter(([, v]) => v);
   const notes = !p.caseStudy && [p.middleText, p.conclusionText].filter(Boolean);
   const plainGrid = !p.caseStudy && !["deck", "sections"].includes(p.gallery) && p.gridImages.length > 0;
@@ -92,14 +98,21 @@ export default function ProjectPage({ project, next }) {
         <div className="pj-top">
           <BigText as="h1" text={p.title} />
           <p className="pj-lead">{p.introText}</p>
-          <div className="pj-go">
-            {p.url && (
+          <dl className="pj-spec">
+            {spec.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {p.url && (
+            <div className="pj-go">
               <a href={p.url} target="_blank" rel="noreferrer">
                 {/odysee\.com|vimeo\.com|youtube\.com|youtu\.be/.test(p.url) ? "Recording" : "Visit the site"} ↗
               </a>
-            )}
-            {p.category === "Work in Progress" && <span>In progress</span>}
-          </div>
+            </div>
+          )}
         </div>
 
         {p.tryIt && <TryIt data={p.tryIt} title={p.title} first />}

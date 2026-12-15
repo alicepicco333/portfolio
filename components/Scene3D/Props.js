@@ -3,6 +3,7 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { withBase } from "../../utils";
+import { nameMix } from "./time";
 
 export const ease = (from, to, dt, k = 7) => from + (to - from) * Math.min(1, dt * k);
 export const useTex = (src) => {
@@ -604,7 +605,7 @@ export const Name = ({ api, live }) => {
       const near = live ? Math.max(0, 1 - Math.abs(dx) / 0.28) * Math.max(0, Math.min(1, pointer.y * 1.6)) : 0;
       m.position.y = ease(m.position.y, (live ? rise : 0) + near * 0.16, live ? dt : 1, 10);
       m.rotation.z = ease(m.rotation.z, -Math.sign(dx) * near * 0.13, live ? dt : 1, 8);
-      m.material.color.copy(INK).lerp(NIGHTBLUE, Math.max(0, api.current.nightNow * 1.6 - 0.6));
+      m.material.color.copy(INK).lerp(NIGHTBLUE, nameMix(api.current.nightNow));
     });
   });
   return (

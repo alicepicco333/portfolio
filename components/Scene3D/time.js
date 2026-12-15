@@ -15,8 +15,22 @@ const mix = (a, b, t) => `rgb(${hex(a).map((v, i) => out(v + (hex(b)[i] - v) * t
 export const DAY = "#d5d6db";
 export const DUSK = "#8f91c4";
 export const NIGHT = "#0e0e10";
+// The wall goes from day grey to night through neutral greys (the dusk shows in the light on the objects, not on the
+// wall). It passes the middle greys quickly: there neither near-black nor light text reaches 4.5:1.
+const curve = (n) => {
+  const s = (x) => 1 / (1 + Math.exp(-12 * (x - 0.55)));
+  return Math.min(1, Math.max(0, (s(n) - s(0)) / (s(1) - s(0))));
+};
+const wallLin = (n) => hex(DAY).map((v, i) => v + (hex(NIGHT)[i] - v) * curve(n));
+export const wallRGB = (n) => wallLin(n).map(out);
+// light text once the wall is darker than the point where both inks are equally readable
+export const isDark = (n) => {
+  const [r, g, b] = wallLin(n);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.17;
+};
+// the name turns from ink to night blue as the wall darkens
+export const nameMix = (n) => Math.min(1, Math.max(0, (curve(n) - 0.62) / 0.22));
 export const roomAt = (n) => ({
-  background: n < 0.5 ? mix(DAY, DUSK, n * 2) : mix(DUSK, NIGHT, n * 2 - 1),
-  color: mix("#0e0e10", "#8c8cff", Math.max(0, n * 1.6 - 0.6)),
+  background: `rgb(${wallRGB(n).join(" ")})`,
+  color: mix("#0e0e10", "#8c8cff", nameMix(n)),
 });
-export const isDark = (n) => n > 0.62;
