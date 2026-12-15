@@ -140,8 +140,22 @@ export const Knit = ({ live, hot }) => {
     for (let i = 1; i < A; i++) ring.push([1 - (2 * i) / A, 0, -1]);
     for (let i = 0; i <= C; i++) ring.push([-1, -Math.sin((i / C) * (Math.PI / 2)), -Math.cos((i / C) * (Math.PI / 2))]);
     const M = ring.length;
+    // the stitches run on round the edges: u follows the outline of the cut, and the outline holds a whole number
+    // of repeats, so the stitches meet where it closes
+    const per = [0];
+    const at = ([a, round, side]) => [a * (W / 2 - h) + round * h, side * h];
+    for (let j = 1; j < M; j++) {
+      const [x0, y0] = at(ring[j - 1]);
+      const [x1, y1] = at(ring[j]);
+      per.push(per[j - 1] + Math.hypot(x1 - x0, y1 - y0));
+    }
+    const P = per[M - 1] + Math.hypot(at(ring[M - 1])[0] - at(ring[0])[0], at(ring[M - 1])[1] - at(ring[0])[1]);
+    const reps = Math.round((P / W) * 2.2);
     const pos = new Float32Array((N + 1) * M * 3);
     const uv = new Float32Array((N + 1) * M * 2);
+    // where two layers touch, the wool is in shadow: each edge is light along its middle and darker towards the
+    // layers above and below it, so the folds read as separate thick rolls from the side
+    const col = new Float32Array((N + 1) * M * 3);
     const idx = [];
     // no two layers lie quite alike: each is a little off to one side
     const aside = (k) => Math.sin(k * 15.5 + 1.2) * 0.075 + Math.sin(k * 41) * 0.014;
@@ -166,7 +180,11 @@ export const Knit = ({ live, hot }) => {
         pos[o] = x;
         pos[o + 1] = Math.max(0.004, pts[i].y + ny * off);
         pos[o + 2] = pts[i].x + nz * off;
-        uv[(i * M + j) * 2] = (x / W) * 2.2;
+        uv[(i * M + j) * 2] = (per[j] / P) * reps;
+        const crease = round !== 0 ? 1 - 0.5 * Math.abs(side) ** 2.2 : 0.9;
+        col[o] = crease;
+        col[o + 1] = crease;
+        col[o + 2] = crease;
         uv[(i * M + j) * 2 + 1] = 0.2 - (k * L) / 3.1;
         if (i < N && j < M - 1) {
           const c = i * M + j;
@@ -177,6 +195,7 @@ export const Knit = ({ live, hot }) => {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
     // the fringe: tufts of yarn knotted into the end, lying on the table
@@ -215,7 +234,7 @@ export const Knit = ({ live, hot }) => {
   return (
     <>
       <mesh geometry={cloth} castShadow receiveShadow>
-        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} />
+        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} vertexColors />
       </mesh>
       <mesh geometry={fringe} castShadow raycast={() => null}>
         <meshStandardMaterial vertexColors roughness={1} />
