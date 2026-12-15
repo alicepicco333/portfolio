@@ -15,7 +15,7 @@ const Contact = () => (
         <p className="font-mono text-[14px] leading-relaxed text-graphite">Available for freelance work, Amsterdam and remote</p>
       </div>
       <div className="flex max-w-[760px] flex-col gap-10 laptop:col-span-3">
-        <p className="text-[24px] font-medium leading-snug tracking-[-0.01em] tablet:text-[28px]">
+        <p className="lead text-[24px] font-medium leading-snug tracking-[-0.01em] tablet:text-[28px]">
           Tell me about the project, the people it is for and what you need. I usually reply within a few days.
         </p>
         <ContactForm email={data.email} />

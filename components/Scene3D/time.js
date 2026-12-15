@@ -16,21 +16,26 @@ export const DAY = "#d5d6db";
 export const DUSK = "#8f91c4";
 export const NIGHT = "#0e0e10";
 // The wall goes from day grey to night through neutral greys (the dusk shows in the light on the objects, not on the
-// wall). It passes the middle greys quickly: there neither near-black nor light text reaches 4.5:1.
+// wall). It passes the middle greys quickly, and it skips the band of greys where neither near-black nor light text
+// reaches 4.5:1 with a margin (wall luminance 0.142 to 0.2): there it steps over at the moment the text turns light.
+const lum = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const L0 = lum(hex(DAY));
+const L1 = lum(hex(NIGHT));
+const C1 = (L0 - 0.2) / (L0 - L1);
+const C2 = (L0 - 0.142) / (L0 - L1);
 const curve = (n) => {
   const s = (x) => 1 / (1 + Math.exp(-12 * (x - 0.55)));
-  return Math.min(1, Math.max(0, (s(n) - s(0)) / (s(1) - s(0))));
+  const c = Math.min(1, Math.max(0, (s(n) - s(0)) / (s(1) - s(0))));
+  if (c > C1 && c < C2) return c < (C1 + C2) / 2 ? C1 : C2;
+  return c;
 };
 const wallLin = (n) => hex(DAY).map((v, i) => v + (hex(NIGHT)[i] - v) * curve(n));
 export const wallRGB = (n) => wallLin(n).map(out);
-// light text once the wall is darker than the point where both inks are equally readable
-export const isDark = (n) => {
-  const [r, g, b] = wallLin(n);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.17;
+// light text once the wall has stepped over
+export const isDark = (n) => curve(n) >= C2;
+// the name: ink on the light walls, light grey once the text turns light, night blue only when the wall is near black
+export const nameAt = (n) => (isDark(n) ? { from: "#ecedf0", t: Math.min(1, Math.max(0, (curve(n) - 0.92) / 0.06)) } : { from: "#0e0e10", t: 0 });
+export const roomAt = (n) => {
+  const { from, t } = nameAt(n);
+  return { background: `rgb(${wallRGB(n).join(" ")})`, color: mix(from, "#8c8cff", t) };
 };
-// the name turns from ink to night blue as the wall darkens
-export const nameMix = (n) => Math.min(1, Math.max(0, (curve(n) - 0.62) / 0.22));
-export const roomAt = (n) => ({
-  background: `rgb(${wallRGB(n).join(" ")})`,
-  color: mix("#0e0e10", "#8c8cff", nameMix(n)),
-});

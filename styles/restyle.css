@@ -21,13 +21,14 @@
 .br-page main h1 { font-size: clamp(44px, 7.4vw, 116px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.93; }
 .br-page main h2.fu-title, .br-page main h2.fu-section-title { font-weight: 500; letter-spacing: -0.035em; }
 
-/* the line under a title is read, not scanned: serif */
-.br-page main h1 + p, .br-page main h1 ~ p, .pj main .pj-lead, .pj main h1 + .pj-lead {
+/* the line under a title is read, not scanned: serif, at a reading size */
+.br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead {
   font-family: var(--serif);
-  font-weight: 340;
-  font-size: clamp(24px, 2.4vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 380;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  max-width: 36em;
 }
 
 /* the five verbs: rows with a rule on top, smaller and lighter */
@@ -52,10 +53,10 @@
 .ob-count { opacity: 0.6; }
 .ob-list table { border-top: 1px solid currentColor; }
 .ob-list th { padding: 0; border-bottom: 1px solid currentColor; }
-.ob-list th button { min-height: 40px; font: 16px var(--mono); }
+.ob-list th button { min-height: 44px; font: 16px var(--mono); }
 .ob-list td { font: 16px/1.3 var(--mono); padding: 12px 16px 12px 0; vertical-align: baseline; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
 .ob-list td.c-title { font: 500 clamp(22px, 2vw, 32px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.025em; padding-right: 24px; }
-.ob-list td.c-line { font: 340 clamp(18px, 1.3vw, 21px)/1.3 var(--serif); }
+.ob-list td.c-line { font: 400 18px/1.3 "Inter Tight", sans-serif; }
 @media (min-width: 900px) {
   .ob-list .c-year { width: 8%; } .ob-list .c-title { width: 38%; } .ob-list .c-line { width: 32%; display: table-cell; }
   .ob-list .c-team { width: 11%; } .ob-list .c-status { width: 11%; }
@@ -70,9 +71,13 @@
 .br-foot { border-top: 1px solid rgb(var(--ink) / 0.85); margin-top: 12vh; padding-top: 28px; }
 .br-label { display: inline-flex; align-items: center; min-height: 44px; font: 16px var(--mono); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .br-mail { display: block; width: fit-content; max-width: 100%; margin: 4vh 0 8vh -0.04em; font-size: min(10.2vw, 190px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.95; overflow-wrap: anywhere; }
-.br-mail:hover { color: rgb(var(--olive)); }
+.br-mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .br-mail:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
-@media (max-width: 899px) { .br-mail { font-size: 8.4vw; } .br-foot .br-row { justify-content: flex-start; } .br-foot .br-row > span:empty { display: none; } }
+@media (max-width: 899px) {
+  .br-mail { font-size: calc((100vw - 32px) / 9.3); padding-block: 8px; }
+  .br-foot .br-row { justify-content: flex-start; } .br-foot .br-row > span:empty { display: none; }
+  .br-foot [role="group"] { justify-content: flex-start; flex-wrap: wrap; gap: 8px 24px; }
+}
 
 /* ---- project pages: a spec row under the lead ---- */
 .pj-spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: clamp(28px, 3vw, 48px) 0 0; padding: 0; border-top: 1px solid rgb(var(--ink) / 0.85); max-width: 1100px; }
@@ -82,8 +87,26 @@
 .pj main .pj-go { margin-top: 24px; }
 .pj main .pj-go a { font: 500 20px "Inter Tight", sans-serif; }
 @media (max-width: 899px) { .pj-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } }
-@media (max-width: 899px) { .br-page main h1 + p, .br-page main h1 ~ p, .pj main .pj-lead, .pj main h1 + .pj-lead { font-size: 21px; line-height: 1.3; } }
+@media (max-width: 899px) { .br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead { font-size: 21px; line-height: 1.35; } }
 
 /* ---- phone: the project names between the objects at the title weight, not the name's ---- */
 @media (max-width: 899px) { .ob-label { font-weight: 500; letter-spacing: -0.035em; font-size: 10cqw; } }
 .ob-card span { font-weight: 500; }
+
+/* ---- review fixes ---- */
+/* focus rings in the ink colour wherever the wall can be mid grey, and on the light footer */
+.ob-page :focus-visible, .br-foot :focus-visible { outline-color: rgb(var(--ink)); }
+/* a wrapped title keeps its row on the first line */
+.ob-moves .ob-list td.c-title a { display: inline-flex; }
+/* labels on the table: a halo in the wall colour where an object passes behind them */
+.sc-labels a, .sc-labels button { text-shadow: 0 0 3px rgb(var(--sc-bg)), 0 0 8px rgb(var(--sc-bg)); }
+/* the list on a phone stays an index: title, then year and status */
+@media (max-width: 899px) {
+  .ob-list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
+  .ob-list thead tr { grid-template-columns: auto 1fr auto; }
+  .ob-list tbody td.c-title { grid-column: 1 / -1; padding: 12px 0 4px; border-bottom: 0; }
+  .ob-list .c-year, .ob-list .c-status { display: block; width: auto; font: 16px var(--mono); }
+  .ob-list tbody td.c-year, .ob-list tbody td.c-status { padding: 0 0 12px; }
+  .ob-list td.c-status { text-align: right; }
+  .ob-list th.c-status button { margin-left: auto; }
+}

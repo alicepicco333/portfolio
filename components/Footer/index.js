@@ -16,9 +16,11 @@ const Footer = () => {
           contact
         </Link>
       )}
-      <a href={`mailto:${data.email}`} className="br-mail">
-        <BigText as="span" by="letter" text={data.email} />
-      </a>
+      {pathname === "/contact" ? null : (
+        <a href={`mailto:${data.email}`} className="br-mail">
+          <BigText as="span" by="letter" text={data.email} />
+        </a>
+      )}
       <div className="br-row">
         <span />
         <nav aria-label="Elsewhere">

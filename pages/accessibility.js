@@ -16,7 +16,7 @@ const Accessibility = () => (
     <main id="main-content" tabIndex={-1} className="px-4 pb-24 pt-10 tablet:px-10">
       <article className="max-w-[760px]">
         <h1 className="fu-display text-[44px] tablet:text-phi3">Accessibility statement</h1>
-        <p className="mt-6 text-[19px] leading-relaxed">
+        <p className="lead mt-6 text-[19px] leading-relaxed">
           This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA. As an HCI researcher, I treat
           accessibility as part of the design, not a check at the end.
         </p>
