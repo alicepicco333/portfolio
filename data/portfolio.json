@@ -13,7 +13,7 @@
   ],
   "darkMode": false,
   "showResume": true,
-  "email": "ap.alicepicco@gmail.com",
+  "email": "alicepicco@proton.me",
   "socials": [
     {
       "id": "1",
@@ -1099,29 +1099,29 @@
     },
     {
       "id": "14",
-      "title": "5PIC3 live at Fulfillment Music Center",
-      "description": "An audio-reactive visual system performed live: real-time feedback between sound, code and projection.",
-      "line": "Live Hydra visuals for a set by the musician SPITS, with the code on screen",
-      "introText": "An audio-reactive visual set performed live as 5PIC3 with the musician SPITS at Fulfillment Music Center, written in Hydra Video Synth in real time.",
+      "title": "else_if and 5PIC3, live visuals",
+      "description": "Audio-reactive visuals written live in Hydra Video Synth and projected together with their code, performed solo as else_if and in 5PIC3, a duo with the musician SPITS.",
+      "line": "Audio-reactive Hydra visuals coded live, solo as else_if and in the duo 5PIC3",
+      "introText": "else_if and 5PIC3 are two live-visual projects with the same method: audio-reactive visuals written in Hydra Video Synth during the set and projected together with their code. else_if is solo, with regular sets at venues including OT301, OCCII and EKKO. 5PIC3 is a duo with the musician SPITS and played at Kriterion and at Fulfillment Music Center. The photos and the recording on this page are from the 5PIC3 set at Fulfillment Music Center in January 2026.",
       "gridImages": [
         {
           "src": "/images/projects/14-g1.jpg",
-          "caption": "The set opens with the code alone on the wall."
+          "caption": "The 5PIC3 set at Fulfillment Music Center opens with the code alone on the dark wall."
         },
         {
           "src": "/images/projects/14-g2.jpg",
-          "caption": "Mid-set: audio-reactive patterns fill the wall while the code, reading the music's frequency bands, stays on screen above the performers."
+          "caption": "Midway through the set, green and cyan patterns fill the wall. The code, which reads the music's frequency bands, stays on screen above the performers."
         },
         {
           "src": "/images/projects/14-g3.jpg",
-          "caption": "Scanline glitches over the code."
+          "caption": "Glitched vertical stripes behind the code."
         },
         {
           "src": "/images/projects/14-g4.jpg",
-          "caption": "Stretched color bands near the end of the set."
+          "caption": "Stretched purple, cyan and yellow bands near the end of the set."
         }
       ],
-      "middleText": "As is usual in live coding, the code was projected together with the visuals, so the room could watch the patches being typed, changed and broken as the music moved.",
+      "middleText": "In 5PIC3, SPITS plays the music and the visuals are written live beside it. As is usual in live coding, the projected code lets the room watch the patches being typed and changed. The patches take their values from the music through Hydra's audio analysis, which splits the sound into frequency bands.",
       "highlightImage": "/images/projects/14-hl.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/14.jpg",
@@ -1132,33 +1132,37 @@
         "Hydra",
         "Performance"
       ],
-      "highlightCaption": "The projection across the wall of the venue.",
+      "highlightCaption": "5PIC3 at Fulfillment Music Center, January 2026. Blue and lilac shapes fill the wall, with the code at the top left and the performers at the table below.",
       "date": "2026-01-30",
-      "dateLabel": "Jan 2026",
-      "context": "Live set with the musician SPITS, Fulfillment Music Center",
+      "dateLabel": "2024 - present",
+      "context": "Solo sets as else_if at OT301, OCCII and EKKO. 5PIC3 at Kriterion and Fulfillment Music Center",
       "collaborators": [
-        "SPITS (music)"
+        "SPITS (music, 5PIC3)"
       ],
       "summary": {
-        "brief": "A real-time audiovisual system for a live music event.",
-        "role": "Visuals, performing as 5PIC3, with SPITS on music.",
-        "method": "Algorithmic, audio-reactive Hydra patches driven by the music's frequency bands, with the code projected alongside the output.",
-        "outcome": "A 23-minute set, recorded in full.",
+        "brief": "Real-time visuals for live music sets, solo and in a duo.",
+        "role": "Live-coded visuals, solo as else_if and in the duo 5PIC3 with SPITS.",
+        "method": "Audio-reactive Hydra patches, written and changed during the set, with the code projected alongside the visuals.",
+        "outcome": "Regular solo sets as else_if, and 5PIC3 sets at Kriterion and Fulfillment Music Center. The Fulfillment set lasted 23 minutes and was recorded in full.",
         "stack": "Hydra · JavaScript"
       },
       "tileMotion": "/images/projects/14-loop43.webp",
-      "short": "5PIC3 live",
+      "short": "else_if and 5PIC3 live",
       "facts": [
         [
-          "23 min",
-          "set, recorded in full"
+          "else_if",
+          "solo live visuals"
         ],
         [
-          "Live",
-          "code projected with the visuals"
+          "5PIC3",
+          "duo with the musician SPITS"
+        ],
+        [
+          "23 min",
+          "Fulfillment set, recorded in full"
         ]
       ],
-      "shows": "The same openness in performance: the code projected beside the visuals, so the audience can see how every change is made.",
+      "shows": "Audio-reactive visuals written live, solo and in a duo, with the code projected for the audience to read.",
       "cardImage": "/images/projects/14-card-v3.jpg",
       "rank": 6,
       "cardWebp": "/images/projects/14-card-v3-800.webp",
@@ -1166,15 +1170,21 @@
       "embed": "https://odysee.com/$/embed/@alicepicco:0/5pic3_livingFull:d",
       "embedAspect": "4 / 3",
       "embedTitle": "full set",
-      "embedCaption": "The full set, recorded at Fulfillment Music Center (Odysee).",
+      "embedCaption": "The full 5PIC3 set with SPITS, recorded at Fulfillment Music Center in January 2026 (Odysee).",
       "decisions": [
         {
-          "choice": "Project the code alongside the visuals.",
-          "why": "So the room could watch the patches being typed, changed and broken as the music moved.",
-          "result": "Nothing about how the visuals are made is hidden: the audience reads the system while it runs."
+          "choice": "Project the code together with the visuals.",
+          "why": "So the audience can follow how each change in the image is made.",
+          "result": "At Fulfillment Music Center the set opened with the code alone on the wall, and in every later photo the code is still visible over the patterns."
+        },
+        {
+          "choice": "Tie the patches to the music's frequency bands.",
+          "why": "So the visuals move with the sound while they are being rewritten.",
+          "result": "In the projected code, the values for scale, threshold and hue are read from a.fft, Hydra's list of frequency bands."
         }
       ],
-      "embedPoster": "/images/projects/14-g2.jpg"
+      "embedPoster": "/images/projects/14-g2.jpg",
+      "methodTitle": "What I did"
     },
     {
       "id": "15",

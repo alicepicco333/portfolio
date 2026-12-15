@@ -95,7 +95,7 @@ export default function ProjectPage({ project, next }) {
           <div className="pj-go">
             {p.url && (
               <a href={p.url} target="_blank" rel="noreferrer">
-                Visit the site ↗
+                {/odysee\.com|vimeo\.com|youtube\.com|youtu\.be/.test(p.url) ? "Recording" : "Visit the site"} ↗
               </a>
             )}
             {p.category === "Work in Progress" && <span>In progress</span>}
@@ -122,7 +122,7 @@ export default function ProjectPage({ project, next }) {
         )}
 
         {p.summary?.brief && <Row title="The problem"><p>{p.summary.brief}</p></Row>}
-        {p.summary?.method && <Row title={p.collaborators?.length ? "What we did" : "What I did"}><p>{p.summary.method}</p></Row>}
+        {p.summary?.method && <Row title={p.methodTitle || (p.collaborators?.length ? "What we did" : "What I did")}><p>{p.summary.method}</p></Row>}
         {p.summary?.outcome && <Row title="The result"><p>{p.summary.outcome}</p></Row>}
         {p.decisions?.length > 0 && (
           <Row title="Key decisions">
