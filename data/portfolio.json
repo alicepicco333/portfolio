@@ -1141,7 +1141,7 @@
       ],
       "summary": {
         "brief": "Real-time visuals for live music sets, solo and in a duo.",
-        "role": "Live-coded visuals, solo as else_if and in the duo 5PIC3 with SPITS.",
+        "role": "Live-coded visuals, solo as else_if and in the duo 5PIC3 with the musician SPITS.",
         "method": "Audio-reactive Hydra patches, written and changed during the set, with the code projected alongside the visuals.",
         "outcome": "Regular solo sets as else_if, and 5PIC3 sets at Kriterion and Fulfillment Music Center. The Fulfillment set lasted 23 minutes and was recorded in full.",
         "stack": "Hydra · JavaScript"
@@ -1170,7 +1170,7 @@
       "embed": "https://odysee.com/$/embed/@alicepicco:0/5pic3_livingFull:d",
       "embedAspect": "4 / 3",
       "embedTitle": "full set",
-      "embedCaption": "The full 5PIC3 set with SPITS, recorded at Fulfillment Music Center in January 2026 (Odysee).",
+      "embedCaption": "The full 5PIC3 set with the musician SPITS, recorded at Fulfillment Music Center in January 2026 (Odysee).",
       "decisions": [
         {
           "choice": "Project the code together with the visuals.",
