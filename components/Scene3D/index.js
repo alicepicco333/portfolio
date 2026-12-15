@@ -354,11 +354,8 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       // an open label is 280 wide: kept whole on the screen, also under the things at the edges
       const half = hot ? 150 : 0;
       const lx = Math.max(half, Math.min(size.width - half, ((v.x + 1) / 2) * size.width));
-      const at = `translate(${lx.toFixed(1)}px, ${(((1 - v.y) / 2) * size.height).toFixed(1)}px) translate(-50%, 0)`;
-      if (el.dataset.at !== at) {
-        el.dataset.at = at;
-        el.style.transform = at;
-      }
+      // where the label wants to be; Labels below places them all together, so they do not cover each other
+      api.current.lpos[t.id] = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot };
     }
   });
 
@@ -436,6 +433,72 @@ const Thing = ({ t, live, hot, setHot, api }) => {
 
 // the camera circles the scene (drag the floor), leans with the pointer, rises as the page scrolls,
 // and flies to a thing when it is opened
+// The labels, placed together after every thing has moved: the nearest first, each where it wants to be. A label
+// further back that would cover a nearer one slides down (or a little up) just enough to clear it; only if there is
+// no room at all does it wait behind, faded, until it is pointed at or focused. The open label is always on top.
+const Labels = ({ api, live }) => {
+  const { invalidate, size } = useThree();
+  const sizes = useRef({});
+  const off = useRef({});
+  useEffect(() => {
+    const ro = new ResizeObserver((all) => {
+      all.forEach((e) => {
+        sizes.current[e.target.dataset.id] = [e.target.offsetWidth, e.target.offsetHeight];
+      });
+      invalidate();
+    });
+    Object.entries(api.current.labels).forEach(([id, el]) => {
+      if (!el) return;
+      el.dataset.id = id;
+      sizes.current[id] = [el.offsetWidth, el.offsetHeight];
+      ro.observe(el);
+    });
+    return () => ro.disconnect();
+  }, [api, invalidate]);
+  useFrame((_, dt) => {
+    const pos = api.current.lpos;
+    const ids = Object.keys(pos).sort((a, b) => (pos[b].hot ? 1 : 0) - (pos[a].hot ? 1 : 0) || pos[a].d - pos[b].d);
+    const taken = [];
+    const GAP = 6;
+    const free = (x, y, w, h) => taken.every((r) => Math.abs(x - r.x) >= (w + r.w) / 2 + GAP || y + h + GAP <= r.y || y >= r.y + r.h + GAP);
+    let moving = false;
+    // the controls along the bottom of the scene keep their strip
+    const floor = size.height - 64;
+    ids.forEach((id, rank) => {
+      const el = api.current.labels[id];
+      if (!el) return;
+      const p = pos[id];
+      const [w, h] = sizes.current[id] || [el.offsetWidth, el.offsetHeight];
+      const o = off.current[id] || (off.current[id] = { to: 0, now: 0 });
+      const lift = Math.min(0, floor - (p.y + h));
+      let under = false;
+      if (!p.hot) {
+        const step = h + GAP;
+        // its own place under the thing first; then down, away from the name above the table; up only a little.
+        // The place it already has comes second, so a label does not flicker between two equally good places.
+        const tries = [lift, o.to, lift + step, lift + 2 * step, lift - step / 2].filter((dy) => p.y + dy + h <= floor);
+        const fit = tries.find((dy) => free(p.x, p.y + dy, w, h));
+        o.to = fit === undefined ? lift : fit;
+        under = fit === undefined;
+        if (!under) taken.push({ x: p.x, y: p.y + o.to, w, h });
+      } else o.to = lift;
+      o.now = live ? ease(o.now, o.to, dt, 10) : o.to;
+      if (Math.abs(o.now - o.to) > 0.5) moving = true;
+      else o.now = o.to;
+      const at = `translate(${p.x.toFixed(1)}px, ${(p.y + o.now).toFixed(1)}px) translate(-50%, 0)`;
+      if (el.dataset.at !== at) {
+        el.dataset.at = at;
+        el.style.transform = at;
+      }
+      const z = String(p.hot ? 200 : 100 - rank);
+      if (el.style.zIndex !== z) el.style.zIndex = z;
+      if (el.classList.contains("is-under") !== under) el.classList.toggle("is-under", under);
+    });
+    if (moving) invalidate();
+  });
+  return null;
+};
+
 const Rig = ({ live, api, going }) => {
   const look = useRef(new THREE.Vector3(0, 1.35, 0));
   const to = useMemo(() => new THREE.Vector3(), []);
@@ -588,7 +651,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const [hot, setHot] = useState(null);
   const [going, setGoing] = useState(null);
   const [moved, setMoved] = useState(false);
-  const api = useRef({ labels: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
+  const api = useRef({ labels: {}, lpos: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
   if (!api.current.opened) api.current.opened = new Promise((r) => (api.current.open3D = r));
   // false until everything is prepared; the name stands there meanwhile, in the colours of the hour
   const [ready, setReady] = useState(false);
@@ -746,6 +809,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         {THINGS.map((t) => (
           <Thing key={t.id} t={t} live={live} hot={hot === t.id} setHot={setHot} api={api} />
         ))}
+        <Labels api={api} live={live} />
         <Rig live={live} api={api} going={going} />
       </Canvas>
       {!shown && (
