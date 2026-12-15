@@ -242,8 +242,8 @@ export const Knit = ({ live, hot }) => {
 const TULIP =
   "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
 
-// Rijksmuseum: the group's Figma prototype on a phone; screens swipe on
-const SCREENS = [1, 2, 3, 4].map((n) => `/images/objects/rijks-${n}.webp`);
+// Rijksmuseum: the player screens of rijkshunt, the group's app, on a phone; screens swipe on
+const SCREENS = [1, 2, 3, 4, 5].map((n) => `/images/objects/rijkshunt-${n}.webp`);
 export const HaltePhone = ({ live, hot }) => {
   const tex = useLoader(THREE.TextureLoader, SCREENS.map(withBase));
   tex.forEach((t) => {
