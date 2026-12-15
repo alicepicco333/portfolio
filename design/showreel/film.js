@@ -258,8 +258,10 @@ const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills
   const write = !stills;
   let ff = null;
   if (write) {
-    // pairs of pictures mixed into one; a silent sound track, since some upload screens ask for one
-    const a = ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-vf", `scale=${OUT_W}:${OUT_H}:flags=lanczos:in_range=full:out_range=tv,tmix=frames=2:weights='1 1',fps=30:round=down,format=yuv420p`, "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "15", "-maxrate", "18M", "-bufsize", "24M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", file];
+    // pairs of pictures mixed into one; a silent sound track, since some upload screens ask for one.
+    // -reinit_filter 0: Chrome puts a colour profile on some pictures and not on others; without it ffmpeg rebuilds the
+    // filters at every change and loses pictures (clips came out at 10-15 a second instead of 30)
+    const a = ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-reinit_filter", "0", "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-vf", `scale=${OUT_W}:${OUT_H}:flags=lanczos:in_range=full:out_range=tv,tmix=frames=2:weights='1 1',fps=30:round=down,format=yuv420p`, "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "15", "-maxrate", "18M", "-bufsize", "24M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", file];
     ff = spawn(FFMPEG, a, { stdio: ["pipe", "inherit", "inherit"] });
   }
   await p.evaluate(() => window.__film.freeze());
