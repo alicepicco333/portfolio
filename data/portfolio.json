@@ -1306,15 +1306,15 @@
           "caption": "The player's phone, first half: joining the team, passing the phone, a hint, and putting the phone down to search together."
         },
         {
-          "src": "/images/projects/17-g4.jpg",
+          "src": "/images/projects/17-g4-v2.jpg",
           "caption": "Second half: a quiz question about the artwork, points, a tile of the mystery painting and the team's result."
         },
         {
-          "src": "/images/projects/17-g1-v2.jpg",
+          "src": "/images/projects/17-g1-v3.jpg",
           "caption": "The host app for the teacher or parent: setting up a game, following the teams live, and the final results."
         }
       ],
-      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited: the first is free, each extra one lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough, led by Ioanna Garmpi.",
+      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited: the first is free, each extra one lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough.",
       "highlightImage": "/images/projects/17-hl-v2.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/17-hl-v2.jpg",
