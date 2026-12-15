@@ -305,8 +305,6 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   const fell = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
-  const box = useMemo(() => new THREE.Box3(), []);
-  const c = useMemo(() => new THREE.Vector3(), []);
 
   useEffect(() => {
     api.current[t.id] = {
@@ -358,17 +356,6 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       const lx = Math.max(half, Math.min(size.width - half, ((v.x + 1) / 2) * size.width));
       // where the label wants to be; Labels below places them all together, so they do not cover each other
       api.current.lpos[t.id] = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot };
-      // and where the thing itself is on the screen, so a label further back can tell when the thing covers it
-      box.setFromObject(o);
-      let l = Infinity, tp = Infinity, rt = -Infinity, bt = -Infinity;
-      for (let i = 0; i < 8; i++) {
-        c.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(camera);
-        const sx = ((c.x + 1) / 2) * size.width;
-        const sy = ((1 - c.y) / 2) * size.height;
-        l = Math.min(l, sx); rt = Math.max(rt, sx); tp = Math.min(tp, sy); bt = Math.max(bt, sy);
-      }
-      box.getCenter(c).project(camera);
-      api.current.lbox[t.id] = { l, t: tp, r: rt, b: bt, d: c.z, on: o.visible, o };
     }
   });
 
@@ -447,12 +434,10 @@ const Thing = ({ t, live, hot, setHot, api }) => {
 // the camera circles the scene (drag the floor), leans with the pointer, rises as the page scrolls,
 // and flies to a thing when it is opened
 // The labels, placed together after every thing has moved: the nearest first, each where it wants to be. A label
-// further back that would cover a nearer one slides up or down just enough to clear it; if there is no room, it
-// waits behind, faded, until it is pointed at or focused. The open label is always on top and moves nothing.
+// further back that would cover a nearer one slides down (or a little up) just enough to clear it; only if there is
+// no room at all does it wait behind, faded, until it is pointed at or focused. The open label is always on top.
 const Labels = ({ api, live }) => {
-  const { invalidate, size, camera } = useThree();
-  const ray = useMemo(() => new THREE.Raycaster(), []);
-  const nd = useMemo(() => new THREE.Vector2(), []);
+  const { invalidate, size } = useThree();
   const sizes = useRef({});
   const off = useRef({});
   useEffect(() => {
@@ -479,22 +464,6 @@ const Labels = ({ api, live }) => {
     let moving = false;
     // the controls along the bottom of the scene keep their strip
     const floor = size.height - 64;
-    // whether a thing nearer to the camera stands in front of a label: five rays through the label, tested only
-    // against the nearer things whose box on the screen reaches it; two hits and the label waits behind
-    const covered = (id, p, y, w, h) => {
-      const near = Object.entries(api.current.lbox)
-        .filter(([k, b]) => k !== id && b.on && b.d < p.d && b.l < p.x + w / 2 && b.r > p.x - w / 2 && b.t < y + h && b.b > y)
-        .map(([, b]) => b.o);
-      if (!near.length) return false;
-      let hits = 0;
-      for (const [px, py] of [[0, 0.5], [-0.33, 0.5], [0.33, 0.5], [0, 0.2], [0, 0.8]]) {
-        nd.set(((p.x + px * w) / size.width) * 2 - 1, 1 - ((y + py * h) / size.height) * 2);
-        ray.setFromCamera(nd, camera);
-        if (ray.intersectObjects(near, true).some((x) => x.object.visible && x.object.isMesh && !x.object.material?.isShadowMaterial)) hits += 1;
-        if (hits >= 2) return true;
-      }
-      return false;
-    };
     ids.forEach((id, rank) => {
       const el = api.current.labels[id];
       if (!el) return;
@@ -508,11 +477,9 @@ const Labels = ({ api, live }) => {
         // its own place under the thing first; then down, away from the name above the table; up only a little.
         // The place it already has comes second, so a label does not flicker between two equally good places.
         const tries = [lift, o.to, lift + step, lift + 2 * step, lift - step / 2].filter((dy) => p.y + dy + h <= floor);
-        // first a place that is free and in front of everything; else a free place, faded behind the nearer thing
-        const clear = tries.find((dy) => free(p.x, p.y + dy, w, h) && !covered(id, p, p.y + dy, w, h));
-        const fit = clear ?? tries.find((dy) => free(p.x, p.y + dy, w, h));
+        const fit = tries.find((dy) => free(p.x, p.y + dy, w, h));
         o.to = fit === undefined ? lift : fit;
-        under = clear === undefined;
+        under = fit === undefined;
         if (!under) taken.push({ x: p.x, y: p.y + o.to, w, h });
       } else o.to = lift;
       o.now = live ? ease(o.now, o.to, dt, 10) : o.to;
@@ -690,7 +657,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const [hot, setHot] = useState(null);
   const [going, setGoing] = useState(null);
   const [moved, setMoved] = useState(false);
-  const api = useRef({ labels: {}, lpos: {}, lbox: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
+  const api = useRef({ labels: {}, lpos: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
   if (!api.current.opened) api.current.opened = new Promise((r) => (api.current.open3D = r));
   // false until everything is prepared; the name stands there meanwhile, in the colours of the hour
   const [ready, setReady] = useState(false);
