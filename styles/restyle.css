@@ -102,9 +102,10 @@
 .sc-labels a, .sc-labels button { text-shadow: 0 0 3px rgb(var(--sc-bg)), 0 0 8px rgb(var(--sc-bg)); }
 /* the list on a phone stays an index: title, then year and status */
 @media (max-width: 899px) {
-  .ob-list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; }
-  .ob-list thead tr { grid-template-columns: auto 1fr auto; }
-  .ob-list tbody td.c-title { grid-column: 1 / -1; padding: 12px 0 4px; border-bottom: 0; }
+  .ob-list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .ob-list thead tr { grid-template-columns: auto 1fr auto; border-bottom-color: currentColor; }
+  .ob-list th, .ob-list td { border-bottom: 0; }
+  .ob-list tbody td.c-title { grid-column: 1 / -1; order: -1; padding: 12px 0 4px; }
   .ob-list .c-year, .ob-list .c-status { display: block; width: auto; font: 16px var(--mono); }
   .ob-list tbody td.c-year, .ob-list tbody td.c-status { padding: 0 0 12px; }
   .ob-list td.c-status { text-align: right; }
