@@ -530,6 +530,66 @@ const Driver = ({ api, motionOK, wiresRef, beadsRef, tags, frame, step, data }) 
   return null;
 };
 
+// Before the first picture (as on the home page): once every part is baked, the graphics card prepares all their
+// programs side by side, then takes the pictures one at a time. Done in the first frame instead, this held the page
+// up for about a fifth of a second as the section came into view.
+const Warm = ({ onReady }) => {
+  const { gl, scene, camera } = useThree();
+  useEffect(() => {
+    let gone = false;
+    const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      const t0 = performance.now();
+      // each program's first use reads all its settings back from the graphics card: one program per task
+      const progs = new Set();
+      const fresh = (mats) => {
+        const out = [];
+        mats.forEach((m) => {
+          const p = gl.properties.get(m).currentProgram;
+          if (p && !progs.has(p)) {
+            progs.add(p);
+            out.push(p);
+          }
+        });
+        return out;
+      };
+      if (gl.extensions.has("KHR_parallel_shader_compile")) {
+        const mats = [...gl.compile(scene, camera)];
+        const busy = () => mats.some((m) => gl.properties.get(m).currentProgram?.isReady() === false);
+        while (!gone && busy() && performance.now() - t0 < 2500) await nap(10);
+        for (const p of fresh(mats)) {
+          if (gone) return;
+          p.getUniforms();
+          await nap(0);
+        }
+      } else {
+        // without side-by-side compiling (Firefox) the first look at any program waits for every one queued, so the
+        // programs are made one part at a time
+        const list = [];
+        scene.traverse((o) => o.material && list.push(o));
+        for (const o of list) {
+          if (gone) return;
+          const ps = fresh([...gl.compile(o, camera, scene)]);
+          ps.forEach((p) => p.getUniforms());
+          if (ps.length) await nap(0);
+        }
+      }
+      const maps = new Set();
+      scene.traverse((o) => [].concat(o.material || []).forEach((m) => m.map?.image && maps.add(m.map)));
+      for (const t of maps) {
+        if (gone) return;
+        gl.initTexture(t);
+        await nap(0);
+      }
+      if (!gone) onReady();
+    })().catch(() => !gone && onReady());
+    return () => {
+      gone = true;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+};
+
 const Light = ({ dark }) => (
   <>
     <hemisphereLight args={["#ffffff", dark ? "#3a3a44" : "#b4b6c2", dark ? 1.5 : 1.9]} />
@@ -650,6 +710,8 @@ export default function Stage({ data, selected, hover, step, run, exploded, pinH
   const bEl = useRef(null);
   const [seen, setSeen] = useState(false);
   const [narrow, setNarrow] = useState(false);
+  // nothing is drawn until the programs are ready (see Warm)
+  const [ready, setReady] = useState(false);
   const api = useRef(null);
   if (!api.current) {
     api.current = {
@@ -698,12 +760,13 @@ export default function Stage({ data, selected, hover, step, run, exploded, pinH
     io.observe(wrap.current);
     return () => io.disconnect();
   }, []);
-  // coming back into view: draw a frame (the camera may have been left mid-ease)
+  // coming back into view, or ready for the first time: draw a frame (the camera may have been left mid-ease)
   useEffect(() => {
-    if (!seen) return;
+    if (!seen && !ready) return;
     A.frameDirty = true;
+    A.layoutDirty = true;
     A.invalidate?.();
-  }, [seen, A]);
+  }, [seen, ready, A]);
   useEffect(() => {
     if (!seen || A.started) return undefined;
     const t = setTimeout(() => {
@@ -824,11 +887,13 @@ export default function Stage({ data, selected, hover, step, run, exploded, pinH
         shadows
         flat
         dpr={[1, 1.75]}
-        frameloop="demand"
+        frameloop={ready ? "demand" : "never"}
         camera={{ fov: 30, position: [0, 8, 24], near: 0.1, far: 120 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
         style={{ touchAction: "pan-y" }}
         onCreated={({ gl }) => {
+          // asking for errors makes the page wait for every program
+          gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
           gl.shadowMap.autoUpdate = false;
           gl.shadowMap.needsUpdate = true;
           gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -853,6 +918,7 @@ export default function Stage({ data, selected, hover, step, run, exploded, pinH
           wireOpacity={wireOpacity}
           narrow={narrow}
         />
+        {!ready && <Warm onReady={() => setReady(true)} />}
       </Canvas>
       <span ref={partEl} className={s.tag} aria-hidden="true">
         {tagName}

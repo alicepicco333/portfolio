@@ -56,10 +56,10 @@ export default function WiringBreakdown({ data }) {
     return parts[id]?.pins.find(([k]) => k === pin)?.[1] ?? pin;
   };
 
-  // load the 3D view when the section is close (200px away); check WebGL once
+  // load the 3D view a screen before the section comes into view, so it is prepared by then; check WebGL once
   useEffect(() => {
     setGl(canGL());
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "200px 0px" });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "100% 0px" });
     io.observe(root.current);
     return () => io.disconnect();
   }, []);
