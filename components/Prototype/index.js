@@ -80,7 +80,8 @@ export const Clip = ({ data, title }) => {
     setSound(on);
   };
 
-  // a GIF-like clip plays only while it is on screen
+  // a GIF-like clip plays only while it is on screen: no autoplay and no preload, so nothing loads until the
+  // observer starts it (Firefox fetches the whole file under preload="metadata")
   useEffect(() => {
     const v = ref.current;
     if (!v || !gif) return undefined;
@@ -126,7 +127,7 @@ export const Clip = ({ data, title }) => {
           aria-label={`${title}: ${data.title || "recording"}`}
           poster={data.poster ? withBase(data.poster) : undefined}
           playsInline
-          {...(gif ? { muted: true, loop: true, autoPlay: true, preload: "auto" } : { controls: true, preload: "none" })}
+          {...(gif ? { muted: true, loop: true, preload: "none" } : { controls: true, preload: "none" })}
         >
           {data.webm && <source src={withBase(data.webm)} type="video/webm" />}
           <source src={withBase(data.src)} type="video/mp4" />
