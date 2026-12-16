@@ -93,7 +93,7 @@ export default function ProjectPage({ project, next }) {
 
   return (
     <div className={`pj min-h-screen bg-bone text-ink ${p.accent ? "project-theme" : ""}`} style={projectStyle(p.accent, p.accentHC)}>
-      <Seo title={`${p.title} | Alice Picco`} description={p.description} path={`/projects/${p.id}/`} image={p.cardImage || p.imageSrc || undefined} type="article" />
+      <Seo title={`${p.title} | Alice Picco`} description={p.description} path={`/projects/${p.id}/`} image={p.cardImage || p.imageSrc || undefined} imageAlt={p.cardImage || p.imageSrc ? `${p.title}: project cover` : undefined} type="article" />
       <Header />
       <main id="main-content" tabIndex={-1}>
         <div className="pj-top">
