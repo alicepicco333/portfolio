@@ -59,6 +59,9 @@ export const useHydra = (live, hot, api) => {
     const canvas = Object.assign(document.createElement("canvas"), { width: PW, height: PH });
     const start = async () => {
       const { default: Hydra } = await import("hydra-synth");
+      // Meyda (inside hydra-synth) keeps a few errors made when it loads; reading their stack lets go of the page
+      // that loaded it, which otherwise stays in memory after the room is left
+      Object.values(window.Meyda?._errors || {}).forEach((e) => e?.stack);
       if (gone) return;
       const hy = new Hydra({ canvas, width: PW, height: PH, precision: "highp", detectAudio: false, makeGlobal: false, autoLoop: false, enableStreamCapture: false });
       const s = hy.synth;
@@ -92,7 +95,9 @@ export const useHydra = (live, hot, api) => {
       for (let i = 0; i < 40; i++) step(0.1);
       h.current = { hy, pic, code, play, step, n: 0, t: 0, energy: 0 };
       setTex({ pic, code });
-      invalidate();
+      // a few frames, so the screen shows up even if the room is already at rest
+      if (api.current.kick) api.current.kick();
+      else invalidate();
     };
     // after the opening, so it does not hold the page up
     let timer = 0;
@@ -113,7 +118,8 @@ export const useHydra = (live, hot, api) => {
   const rest = useRef(0);
   useFrame((_, dt) => {
     const c = h.current;
-    if (!c || !live) return;
+    // it runs while the screen is pointed at or something happens in the room; at rest it holds its last picture
+    if (!c || !live || !(hot || api.current.busy)) return;
     rest.current += dt;
     if (rest.current < 0.032) return;
     const d = Math.min(rest.current, 0.1);
