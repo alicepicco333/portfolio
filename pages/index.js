@@ -9,7 +9,7 @@ import BigText from "../components/BigText";
 import Verbs from "../components/Verbs";
 import PhoneMockup from "../components/PhoneMockup";
 import portfolioData from "../data/portfolio.json";
-import { withBase, useMotionOn, usePrefersReducedMotion } from "../utils";
+import { withBase, useMotionOn, usePrefersReducedMotion, useIsomorphicLayoutEffect } from "../utils";
 import { amsterdam, roomAt } from "../components/Scene3D/time";
 
 // the 3D scene loads only in the browser; small screens and browsers without WebGL get the flat things
@@ -260,17 +260,32 @@ export async function getStaticProps() {
   return { props: { projects, about: portfolioData.about } };
 }
 
+// The view the address asks for, marked on <html> by the page's first script while the static page is still being read,
+// so /#list is drawn with the list's room from the first picture instead of the objects first and then a jump
+const VIEW_FIRST = `document.documentElement.dataset.view=location.hash==="#list"?"list":"objects"`;
+
 const Objects = ({ projects, about }) => {
-  const [view, setView] = useState("objects");
+  // null until the address is read, which happens before the first picture the page's code draws
+  const [view, setView] = useState(null);
+  const shown = view || "objects";
   const motionSetting = useMotionOn();
   const reduced = usePrefersReducedMotion();
   const live = motionSetting && !reduced;
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const read = () => setView(window.location.hash === "#list" ? "list" : "objects");
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
+  useIsomorphicLayoutEffect(() => {
+    if (view) document.documentElement.dataset.view = view;
+  }, [view]);
+  useEffect(
+    () => () => {
+      delete document.documentElement.dataset.view;
+    },
+    []
+  );
   // null until the browser is known, so nothing flashes
   const [three, setThree] = useState(null);
   const [dark, setDark] = useState(false);
@@ -297,12 +312,13 @@ const Objects = ({ projects, about }) => {
     window.history.replaceState(window.history.state, "", v === "list" ? "#list" : window.location.pathname);
   };
   return (
-    <div id="top" className={`ob-page is-${view} min-h-screen bg-bone text-ink `}>
+    <div id="top" className={`ob-page is-${shown} min-h-screen bg-bone text-ink `}>
+      <script dangerouslySetInnerHTML={{ __html: VIEW_FIRST }} />
       <Seo title="Alice Picco, HCI researcher & designer" description={about.lead} />
-      <Header view={view} pick={pick} />
+      <Header view={shown} pick={pick} />
       <main id="main-content" tabIndex={-1} className={live ? "ob-live" : ""}>
         <h1 className="sr-only">Alice Picco, HCI researcher and designer</h1>
-        <section id="work" aria-label="Work" className={`ob-work scroll-mt-16 is-${view}`}>
+        <section id="work" aria-label="Work" className={`ob-work scroll-mt-16 is-${shown}`}>
         {view === "list" ? <List projects={projects} live={live} /> : three === null ? (
           <Wait />
         ) : three ? (
