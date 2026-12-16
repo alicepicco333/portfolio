@@ -128,11 +128,15 @@
 .sc-turn button:hover { background: rgb(var(--olive-fill)); color: #fff; }
 @media (max-width: 899px) { .ob-work.is-objects .ob-switch { position: sticky; float: right; top: 76px; bottom: auto; right: 16px; } .ob-work.is-list .ob-list { padding-top: 70px; } }
 
-/* the line about a thing unfolds under its name */
-.sc-labels small { display: grid; grid-template-rows: 0fr; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; font-size: 15px; line-height: 1.2; font-weight: 500; white-space: normal; margin: 0 auto; }
-.sc-labels .is-on small { max-height: 60px; max-width: 250px; width: 230px; opacity: 1; }
+/* the line about a thing, under its name while the thing is pointed at. It takes its whole room at once (one layout,
+   which the label placement in Scene3D measures) and only its ink moves: a short fade and rise, no growing box */
+.sc-labels small { display: none; font-size: 15px; line-height: 1.2; font-weight: 500; white-space: normal; margin: 0 auto; }
+.sc-labels .is-on small { display: block; }
 .sc-labels li:has(.is-on) { z-index: 5; }
-.ob-live .sc-labels small { transition: max-height 260ms, max-width 200ms, opacity 220ms; }
+.ob-live .sc-labels .is-on small { animation: sc-line-in 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes sc-line-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
 .sc-stage { --sc-ink: 14 14 16; --sc-bg: 213 214 219; --sc-blue: 26 26 255; color: rgb(var(--sc-ink)); }
 .sc-stage[data-dark="true"] { --sc-ink: 236 237 240; --sc-bg: 14 14 16; --sc-blue: 150 150 255; }
 .sc-stage .sc-labels a:not(.is-on), .sc-stage .sc-labels button:not(.is-on) { background: rgb(var(--sc-bg) / 0.72); color: rgb(var(--sc-ink)); }
@@ -219,7 +223,7 @@
 /* nothing below 18px */
 .ob-page { font-size: 20px; }
 .br-head a, .br-head button { font-size: 22px; font-weight: 500; }
-.sc-labels a { font-size: 18px; font-weight: 600; } .sc-labels small { font-size: 18px; width: 270px; } .sc-labels .is-on small { max-width: 270px; width: 270px; max-height: 90px; }
+.sc-labels a { font-size: 18px; font-weight: 600; } .sc-labels small { font-size: 18px; width: 270px; }
 .sc-labels li { max-width: 280px; } .sc-labels em, .ob-label em { font: 18px "Inter Tight", sans-serif; }
 .sc-stage .sc-labels a:not(.is-on) { background: rgb(var(--sc-bg) / 0.82); }
 .sc-say, .sc-light, .sc-reset, .ob-say { font-size: 20px; } .sc-turn button { font-size: 30px; }
@@ -233,6 +237,10 @@
 .br-head { position: absolute; inset: 0 0 auto; height: 72px; background: none; color: rgb(var(--ink)); }
 .ob-page { position: relative; }
 .ob-page.is-list main { padding-top: 72px; }
+/* before the page's code runs, the address has already picked the view (pages/index.js): /#list gets the list's room and
+   no name placeholder, so nothing jumps when the list arrives */
+html[data-view="list"] .ob-page main { padding-top: 72px; }
+html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 .sc-stage { height: 100svh; min-height: 640px; }
 .ob-page[data-dark="true"] { --bone: 14 14 16; --ink: 236 237 240; --paper: 28 28 33; --olive: 150 150 255; --graphite: 170 170 180; color-scheme: dark; }
 .ob-page[data-dark="false"] { --bone: 213 214 219; --ink: 14 14 16; --paper: 236 237 240; --olive: 26 26 255; color-scheme: light; }

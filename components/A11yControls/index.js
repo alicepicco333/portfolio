@@ -1,13 +1,18 @@
 import React, { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "../../utils";
 
 // Visitor controls for motion, contrast and the dark theme. The choice is stored on this device and applied
 // as data-motion / data-contrast / data-theme on <html> (read before paint in _document.js, which also
 // follows the device's light or dark setting until a theme is chosen here).
+// When the device asks for reduced motion, nothing on the site moves whatever is stored here, so the motion
+// button shows off, says why, and cannot be switched on.
 const read = (key) => (typeof document === "undefined" ? null : document.documentElement.dataset[key]);
 const THEME_COLOR = { dark: "#0E0E10", light: "#D5D6DB" };
 
 const A11yControls = ({ className = "", compact = false }) => {
   const [motion, setMotion] = useState("on");
+  const deviceReduces = usePrefersReducedMotion();
+  const motionShown = deviceReduces ? "off" : motion;
   const [contrast, setContrast] = useState("standard");
   const [theme, setTheme] = useState("light");
 
@@ -41,6 +46,7 @@ const A11yControls = ({ className = "", compact = false }) => {
   }, []);
 
   const toggleMotion = () => {
+    if (deviceReduces) return;
     const next = motion === "on" ? "off" : "on";
     document.documentElement.dataset.motion = next;
     try {
@@ -84,9 +90,21 @@ const A11yControls = ({ className = "", compact = false }) => {
   const dot = (on) => (compact ? <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 border border-current ${on ? "bg-current" : ""}`} /> : null);
   return (
     <div className={`flex flex-wrap gap-2 ${className}`} role="group" aria-label="Display settings">
-      <button type="button" className={btn} aria-pressed={motion === "on"} onClick={toggleMotion}>
-        {dot(motion === "on")}
-        {compact ? "motion" : `Motion: ${motion === "on" ? "on" : "off"}`}
+      <button
+        type="button"
+        className={`${btn} ${deviceReduces ? "cursor-default" : ""}`}
+        aria-pressed={motionShown === "on"}
+        aria-disabled={deviceReduces || undefined}
+        onClick={toggleMotion}
+      >
+        {dot(motionShown === "on")}
+        {compact
+          ? deviceReduces
+            ? "motion off (device setting)"
+            : "motion"
+          : deviceReduces
+            ? "Motion: off (your device's setting)"
+            : `Motion: ${motion === "on" ? "on" : "off"}`}
       </button>
       <button type="button" className={btn} aria-pressed={contrast === "high"} onClick={toggleContrast}>
         {dot(contrast === "high")}
