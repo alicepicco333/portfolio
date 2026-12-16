@@ -3396,32 +3396,32 @@
         "motion": [
           {
             "src": "/images/projects/unobravo/motion-splash.mp4",
-            "poster": "/images/projects/unobravo/motion-splash-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-splash-poster.webp",
             "caption": "Splash: portraits pop in one by one, then the message and actions rise"
           },
           {
             "src": "/images/projects/unobravo/motion-breathe.mp4",
-            "poster": "/images/projects/unobravo/motion-breathe-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-breathe-poster.webp",
             "caption": "Guided breathing: the circle expands, holds and releases while the cue changes"
           },
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
-            "poster": "/images/projects/unobravo/motion-section-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-section-poster.webp",
             "caption": "Section completed: the next petal blooms in, and after the third section the Unobravo mark is whole"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
-            "poster": "/images/projects/unobravo/motion-medita-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-medita-poster.webp",
             "caption": "Living illustrations: the figures sway, heads bob and the breath rises on a slow three-second loop"
           },
           {
             "src": "/images/projects/unobravo/motion-booked.mp4",
-            "poster": "/images/projects/unobravo/motion-booked-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-booked-poster.webp",
             "caption": "Booking confirmed: the check springs in with a soft pulse, then the details rise one after another"
           },
           {
             "src": "/images/projects/unobravo/motion-call.mp4",
-            "poster": "/images/projects/unobravo/motion-call-poster.jpg",
+            "poster": "/images/projects/unobravo/motion-call-poster.webp",
             "caption": "Video session: controls slide in and the live indicator pulses"
           }
         ],

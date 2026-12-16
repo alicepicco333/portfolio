@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useState } from "react";
-import { usePrefersReducedMotion, withBase } from "../../utils";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { useMotionOn, usePrefersReducedMotion, withBase } from "../../utils";
 import { BeforeAfterPairs, Cast, DesignSystem, Interviews, UrgencyExplorer } from "./research";
 
 // Long-form case study, rendered when a project in portfolio.json has a `caseStudy` block.
@@ -78,22 +78,42 @@ function Scale({ value, label }) {
   );
 }
 
+// A silent screen recording in a phone: nothing loads until it comes near the window, it plays while on
+// screen and stops off it. With motion off (the site's switch or the system setting) it waits on its
+// poster, with controls to play it by hand.
 function PhoneVideo({ src, poster, caption }) {
+  const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
+  const motion = useMotionOn() && !reduced;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    el.muted = true; // React leaves `muted` out of the server HTML, and browsers only start muted video by script
+    if (!motion) {
+      el.pause();
+      return undefined;
+    }
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [motion]);
   return (
     <figure className="flex flex-col items-center gap-3">
       <div className="fu-band w-full max-w-[260px] overflow-hidden rounded-[40px] border-[10px] border-ink bg-ink">
+        {/* width and height: the clips' own size, so the frame keeps its shape before anything loads */}
         <video
-          key={reduced ? "static" : "motion"}
+          key={motion ? "motion" : "still"}
+          ref={ref}
           src={withBase(src)}
           poster={withBase(poster)}
+          width={720}
+          height={1556}
           className="block h-auto w-full rounded-[30px]"
           muted
           loop
           playsInline
-          autoPlay={!reduced}
-          controls={reduced}
-          preload="metadata"
+          controls={!motion}
+          preload="none"
         />
       </div>
       <figcaption className="fu-meta max-w-[260px] text-center text-fieldgrey">{caption}</figcaption>
