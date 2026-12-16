@@ -35,7 +35,43 @@ try {
   throw err;
 }
 const { renderer, scene, junior, eye, eyeDetect, patches, blockers } = W;
-W.ready.then(() => {
+// Before Start: the graphics card prepares every program side by side; then, one per frame, each program is read back
+// (its first use), each skinned model works out its bounds (vertex by vertex, once) and each texture is handed over.
+// Done in one frame instead, this froze the start screen for a third of a second.
+let warmed = false;
+async function warm() {
+  const nextFrame = () => new Promise(r => { requestAnimationFrame(() => r()); setTimeout(r, 100); });
+  const progs = new Set();
+  const fresh = mats => [...mats].map(m => renderer.properties.get(m).currentProgram).filter(p => { if (!p || progs.has(p)) return false; progs.add(p); return true; });
+  try {
+    if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+      await renderer.compileAsync(scene, chase);
+      await renderer.compileAsync(scene, eye);
+      const mats = new Set();
+      scene.traverse(o => [].concat(o.material || []).forEach(m => mats.add(m)));
+      for (const p of fresh(mats)) { p.getUniforms(); p.getAttributes(); await nextFrame(); }
+    } else {
+      // without side-by-side compiling (Firefox) the first look at any program waits for every one queued, so the
+      // programs are made one model part at a time
+      const list = [];
+      scene.traverse(o => o.material && list.push(o));
+      for (const o of list) {
+        const ps = fresh(renderer.compile(o, chase, scene));
+        ps.forEach(p => { p.getUniforms(); p.getAttributes(); });
+        if (ps.length) await nextFrame();
+      }
+    }
+  } catch (err) { /* the first frame does what is left */ }
+  const skinned = [], maps = new Set();
+  scene.traverse(o => {
+    if (o.isSkinnedMesh && !o.boundingSphere) skinned.push(o);
+    [].concat(o.material || []).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture && m[k].image) maps.add(m[k]); });
+  });
+  for (const o of skinned) { o.computeBoundingSphere(); await nextFrame(); }
+  for (const t of maps) { renderer.initTexture(t); await nextFrame(); }
+  warmed = true;
+}
+W.ready.then(warm).then(() => {
   $('startbtn').disabled = false;
   // ask only for what this browser can use: without speech recognition (Firefox) the microphone would sit unused
   const what = voice.voiceSupported() ? 'camera and microphone' : 'camera';
@@ -430,7 +466,8 @@ function resize() {
   eye.aspect = a;
   eye.setViewOffset(crop.W0, crop.H0, crop.ox, crop.oy, sw, sh);
   eye.updateProjectionMatrix();
-  if (!running) render(0);
+  // (the start screen hides the stage until the world is ready, so nothing is drawn before then)
+  if (!running && warmed) render(0);
 }
 new ResizeObserver(resize).observe(stage);
 

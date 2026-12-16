@@ -2,12 +2,12 @@
 // home ring, and Junior with turning wheels. Same positions and sizes as the prototype; the models are compressed copies.
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
-import { MeshoptDecoder } from '../vendor/meshopt_decoder.js';
+import { DRACOLoader } from '../vendor/DRACOLoader.js';
 
 export const LENGTH = 0.30;  // m, about the size of the Arduino car
 export const MARVIN = new THREE.Vector3(-0.45, 0, -1.3);
 // file -> bytes, for the progress bar when the server sends no length
-const FILES = { 'assets/junior.glb': 900100, 'assets/marvin.glb': 1810516, 'assets/fungus.glb': 156772, 'assets/environment.webp': 37466 };
+const FILES = { 'assets/junior.glb': 632344, 'assets/marvin.glb': 1004752, 'assets/fungus.glb': 122676, 'assets/environment.webp': 37466 };
 
 export function buildWorld(canvas, onProgress) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -28,7 +28,14 @@ export function buildWorld(canvas, onProgress) {
     const t = Object.keys(FILES).reduce((s, f) => s + (total[f] ?? FILES[f]), 0);
     onProgress?.(Math.min(sum(loaded), t), t);
   };
-  const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  // the models' geometry is Draco-compressed; the decoder comes from this site's vendor folder and starts loading now,
+  // beside the models, so it is there when the first one arrives
+  const draco = new DRACOLoader().setDecoderPath({
+    js: new URL('../vendor/draco/draco_wasm_wrapper.js', import.meta.url).href,
+    wasm: new URL('../vendor/draco/draco_decoder.wasm', import.meta.url).href,
+  });
+  draco.preload();
+  const gltf = new GLTFLoader().setDRACOLoader(draco);
   const loadModel = file => new Promise((res, rej) => gltf.load(file, g => { progress(file, { loaded: total[file] ?? FILES[file] }); res(g); }, e => progress(file, e), rej));
   const loadTexture = file => new Promise((res, rej) => new THREE.TextureLoader().load(file, t => { progress(file, { loaded: FILES[file] }); res(t); }, undefined, rej));
 
@@ -102,10 +109,11 @@ export function buildWorld(canvas, onProgress) {
   // Marvin, the salvage worker, behind Junior's home, watching him
   const blockers = [...rocks, { x: MARVIN.x, z: MARVIN.z, r: 0.25, y: 0.5, tall: true }];  // Junior can't drive through Marvin's boots either
   const marvin = new THREE.Group(); marvin.position.copy(MARVIN); scene.add(marvin);
-  const marvinReady = loadModel('assets/marvin.glb').then(({ scene: m }) => {
+  const marvinReady = loadModel('assets/marvin.glb').then(async ({ scene: m }) => {
     const box = new THREE.Box3().setFromObject(m), s = 1.8 / box.getSize(new THREE.Vector3()).y, c = box.getCenter(new THREE.Vector3());
     m.scale.setScalar(s); m.position.set(-c.x * s, -box.min.y * s, -c.z * s);
-    m.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.isSkinnedMesh) o.frustumCulled = false; } });
+    m.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    await bakePose(m);
     marvin.add(m);
   });
 
@@ -118,7 +126,7 @@ export function buildWorld(canvas, onProgress) {
     c.position.set(0, 0.16, LENGTH * 0.45); c.rotation.order = 'YXZ'; c.rotation.set(-0.1, Math.PI, 0);
     junior.add(c);
   }
-  const juniorReady = loadModel('assets/junior.glb').then(({ scene: model }) => {
+  const juniorReady = loadModel('assets/junior.glb').then(async ({ scene: model }) => {
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
     const s = LENGTH / Math.max(size.x, size.z);
@@ -141,7 +149,8 @@ export function buildWorld(canvas, onProgress) {
       piece.castShadow = true;
       wheelPivots.push([pivot, mid.x > c.x ? -1 : 1, geo.boundingBox.getSize(v).y * s / 2]);
     }
-    model.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.isSkinnedMesh) o.frustumCulled = false; } });
+    model.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    await bakePose(model);
   });
 
   // marks the browser adds: the patch you point at, and traces left for the next crew
@@ -158,7 +167,70 @@ export function buildWorld(canvas, onProgress) {
   };
 
   const ready = Promise.all([skyReady, fungusReady, marvinReady, juniorReady]);
+  ready.then(() => draco.dispose(), () => draco.dispose());  // its decoding workers are not needed after this
   return { renderer, scene, sky, sun, hemi, junior, wheelPivots, eye, eyeDetect, marvin, patches, rocks, blockers, pointRing, addTrace, ready };
+}
+
+// Nothing here moves a bone, so each skinned model only ever shows the pose it was saved in. Baked once into plain
+// geometry, through the same sums the graphics card does for every vertex (positions and normals), it skips the skinning
+// in both views and in the shadow pass, and is left out when it is off screen like any other mesh.
+async function bakePose(root) {
+  root.updateMatrixWorld(true);
+  const list = [];
+  root.traverse(o => { if (o.isSkinnedMesh) list.push(o); });
+  // the file's packed numbers (16- and 8-bit) as plain floats
+  const read = a => {
+    const out = new Float32Array(a.count * a.itemSize);
+    for (let i = 0, n = 0; i < a.count; i++) for (let c = 0; c < a.itemSize; c++) out[n++] = a.getComponent(i, c);
+    return out;
+  };
+  const t = new THREE.Matrix4();
+  for (const o of list) {
+    // (hidden: the wheels, already baked on their own pivots)
+    if (!o.visible) { o.parent.remove(o); continue; }
+    const g = o.geometry, { position: P, normal: N, skinIndex: I, skinWeight: Wt } = g.attributes;
+    // each bone's matrix, with the bind matrix and its inverse folded in: the sum over a vertex's bones is then its skin matrix
+    const B = new Float64Array(o.skeleton.bones.length * 16);
+    o.skeleton.bones.forEach((b, i) => B.set(t.multiplyMatrices(b.matrixWorld, o.skeleton.boneInverses[i]).premultiply(o.bindMatrixInverse).multiply(o.bindMatrix).elements, i * 16));
+    const p = read(P), nr = N ? read(N) : null, si = read(I), sw = read(Wt);
+    const pos = new Float32Array(P.count * 3), nor = N ? new Float32Array(P.count * 3) : null;
+    for (let k = 0; k < P.count; k++) {
+      let m0 = 0, m1 = 0, m2 = 0, m4 = 0, m5 = 0, m6 = 0, m8 = 0, m9 = 0, m10 = 0, m12 = 0, m13 = 0, m14 = 0;
+      for (let j = 0; j < 4; j++) {
+        const w = sw[k * 4 + j];
+        if (!w) continue;
+        const b = si[k * 4 + j] * 16;
+        m0 += w * B[b]; m1 += w * B[b + 1]; m2 += w * B[b + 2];
+        m4 += w * B[b + 4]; m5 += w * B[b + 5]; m6 += w * B[b + 6];
+        m8 += w * B[b + 8]; m9 += w * B[b + 9]; m10 += w * B[b + 10];
+        m12 += w * B[b + 12]; m13 += w * B[b + 13]; m14 += w * B[b + 14];
+      }
+      // as the shader: the weighted sum taken as it is, without dividing by w
+      const i = k * 3, x = p[i], y = p[i + 1], z = p[i + 2];
+      pos[i] = m0 * x + m4 * y + m8 * z + m12;
+      pos[i + 1] = m1 * x + m5 * y + m9 * z + m13;
+      pos[i + 2] = m2 * x + m6 * y + m10 * z + m14;
+      if (nor) {
+        const a = nr[i], b = nr[i + 1], c = nr[i + 2];
+        nor[i] = m0 * a + m4 * b + m8 * c;
+        nor[i + 1] = m1 * a + m5 * b + m9 * c;
+        nor[i + 2] = m2 * a + m6 * b + m10 * c;
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    if (nor) geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    for (const k in g.attributes) if (!['position', 'normal', 'skinIndex', 'skinWeight'].includes(k)) geo.setAttribute(k, g.attributes[k]);
+    geo.setIndex(g.index);
+    for (const { start, count, materialIndex } of g.groups) geo.addGroup(start, count, materialIndex);
+    const mesh = new THREE.Mesh(geo, o.material);
+    mesh.name = o.name;
+    mesh.position.copy(o.position); mesh.quaternion.copy(o.quaternion); mesh.scale.copy(o.scale);
+    mesh.castShadow = o.castShadow; mesh.receiveShadow = o.receiveShadow; mesh.renderOrder = o.renderOrder;
+    o.parent.add(mesh);
+    o.parent.remove(o);
+    await new Promise(r => setTimeout(r));  // one model part per task, so the loading screen keeps moving
+  }
 }
 
 // ---------------------------------------------------------------- glow detection, from geometry
