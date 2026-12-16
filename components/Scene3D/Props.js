@@ -4,12 +4,16 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { withBase } from "../../utils";
 import { nameAt } from "./time";
+import { Hit } from "./bake";
 
 export const ease = (from, to, dt, k = 7) => from + (to - from) * Math.min(1, dt * k);
+// loaded pictures stay in the loader's cache for the next visit; when the room goes, they let go of its graphics card,
+// which would otherwise stay in memory through them
 export const useTex = (src) => {
   const t = useLoader(THREE.TextureLoader, withBase(src));
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  useEffect(() => () => t.dispose(), [t]);
   return t;
 };
 const BLUE = new THREE.Color("#1a1aff");
@@ -233,9 +237,11 @@ export const Knit = ({ live, hot }) => {
   });
   return (
     <>
-      <mesh geometry={cloth} castShadow receiveShadow>
+      {/* the pointer finds the scarf by its box: its 45,000 stitched triangles are only drawn */}
+      <mesh geometry={cloth} castShadow receiveShadow raycast={() => null}>
         <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} vertexColors />
       </mesh>
+      <Hit s={[2.57, 1.34, 2.44]} p={[0.02, 0.67, 0.01]} />
       <mesh geometry={fringe} castShadow raycast={() => null}>
         <meshStandardMaterial vertexColors roughness={1} />
       </mesh>
@@ -288,6 +294,14 @@ export const HaltePhone = ({ live, hot }) => {
     });
     return m;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // as useTex: the screens stay cached, the graphics card lets go of them
+  useEffect(
+    () => () => {
+      mat.dispose();
+      tex.forEach((t) => t.dispose());
+    },
+    [mat, tex]
+  );
   useFrame((_, dt) => {
     g.current.rotation.y = ease(g.current.rotation.y, hot && live ? -0.3 : -0.12, dt);
     if (!live) return;
@@ -611,9 +625,11 @@ export const Name = ({ api, live }) => {
   useEffect(() => {
     document.fonts.load('600 360px "Inter Tight"').then(() => {
       setSet(makeLetters());
-      invalidate();
+      // a few frames rather than one: the new letters are only there once React has put them in
+      if (api.current.kick) api.current.kick();
+      else invalidate();
     });
-  }, [invalidate]);
+  }, [invalidate, api]);
   useFrame(({ pointer }, dt) => {
     t.current += Math.min(dt, 0.05);
     g.current.children.forEach((m, i) => {

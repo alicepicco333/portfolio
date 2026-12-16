@@ -12,11 +12,18 @@ import { Dust, HaltePhone, Knit, Name, Switch, Torch, VOTES, ease, faceGeo, roun
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
 const O = "/images/objects/";
-// a playlist of muted clips on one video texture; with motion off it holds one frame
-const useClips = (clips, live, still) => {
+// a playlist of muted clips on one video texture; with motion off it holds one frame. It plays while the phone is
+// pointed at or something happens in the room; at rest it holds the frame it is on, so nothing is decoded or drawn
+const useClips = (clips, live, still, hot, api) => {
   const invalidate = useThree((s) => s.invalidate);
   const dom = useThree((s) => s.gl.domElement);
   const [tex, setTex] = useState(null);
+  const held = useRef(hot);
+  const sync = useRef(() => {});
+  useEffect(() => {
+    held.current = hot;
+    sync.current();
+  }, [hot]);
   useEffect(() => {
     if (!live) {
       const t = new THREE.TextureLoader().load(withBase(still), () => {
@@ -43,18 +50,34 @@ const useClips = (clips, live, still) => {
     t.anisotropy = 4;
     t.generateMipmaps = false;
     t.minFilter = THREE.LinearFilter;
+    // no decoding while the scene is off screen or at rest
+    let near = true;
+    const play = () => (near && (held.current || api.current.busy) ? v.play().catch(() => {}) : v.pause());
+    sync.current = play;
+    api.current.onBusy.add(play);
     const next = () => {
       i = (i + 1) % clips.length;
       v.src = withBase(clips[i]);
-      v.play().catch(() => {});
+      play();
     };
-    v.addEventListener("loadeddata", () => setTex(t), { once: true });
+    v.addEventListener(
+      "loadeddata",
+      () => {
+        setTex(t);
+        api.current.kick();
+      },
+      { once: true }
+    );
     v.addEventListener("ended", next);
-    v.play().catch(() => {});
-    // no decoding while the scene is off screen
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    play();
+    const io = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      play();
+    });
     io.observe(dom);
     return () => {
+      sync.current = () => {};
+      api.current.onBusy.delete(play);
       io.disconnect();
       v.pause();
       v.removeAttribute("src");
@@ -66,8 +89,8 @@ const useClips = (clips, live, still) => {
 };
 
 const PHONE = "section medita breathe".split(" ").map((x) => `/images/objects/phone-${x}.mp4`);
-const Phone = ({ live, hot }) => {
-  const tex = useClips(PHONE, live, "/images/objects/phone-medita-poster.jpg");
+const Phone = ({ live, hot, api }) => {
+  const tex = useClips(PHONE, live, "/images/objects/phone-medita-poster.jpg", hot, api);
   const g = useRef();
   const H = 3.2;
   const W = (H * 720) / 1556;
@@ -91,6 +114,7 @@ const Phone = ({ live, hot }) => {
 const Bronze = ({ live, hot }) => {
   const map = useTex(`${O}bronze.webp`);
   const relief = useLoader(THREE.TextureLoader, withBase(`${O}bronze-relief.png`));
+  useEffect(() => () => relief.dispose(), [relief]);
   const g = useRef();
   const h = 2.35;
   const w = (h * 223) / 530;
@@ -256,6 +280,8 @@ const THINGS = only ? EVERY.filter((t) => t.id === only) : EVERY;
 const There = ({ api }) => {
   useEffect(() => {
     api.current.there += 1;
+    // a thing that comes late drops in while the room is awake
+    api.current.kick();
   }, [api]);
   return null;
 };
@@ -271,10 +297,41 @@ const Warm = ({ api, onReady }) => {
       const t0 = performance.now();
       while (!gone && api.current.there < THINGS.length && performance.now() - t0 < 900) await nap(25); // what is later than that drops in on its own
       if (gone) return;
-      // (three's own compileAsync fails when a material is replaced while it waits)
-      const mats = [...gl.compile(scene, camera)];
-      const busy = () => mats.some((m) => gl.properties.get(m).currentProgram?.isReady() === false);
-      while (!gone && busy() && performance.now() - t0 < 2500) await nap(10);
+      // each program's first use reads all its settings back from the graphics card: one program per task
+      const progs = new Set();
+      const fresh = (mats) => {
+        const out = [];
+        mats.forEach((m) => {
+          const p = gl.properties.get(m).currentProgram;
+          if (p && !progs.has(p)) {
+            progs.add(p);
+            out.push(p);
+          }
+        });
+        return out;
+      };
+      if (gl.extensions.has("KHR_parallel_shader_compile")) {
+        // (three's own compileAsync fails when a material is replaced while it waits)
+        const mats = [...gl.compile(scene, camera)];
+        const busy = () => mats.some((m) => gl.properties.get(m).currentProgram?.isReady() === false);
+        while (!gone && busy() && performance.now() - t0 < 2500) await nap(10);
+        for (const p of fresh(mats)) {
+          if (gone) return;
+          p.getUniforms();
+          await nap(0);
+        }
+      } else {
+        // without side-by-side compiling (Firefox) the first look at any program waits for every one queued, so the
+        // programs are made one thing at a time
+        const list = [];
+        scene.traverse((o) => o.material && list.push(o));
+        for (const o of list) {
+          if (gone) return;
+          const ps = fresh([...gl.compile(o, camera, scene)]);
+          ps.forEach((p) => p.getUniforms());
+          if (ps.length) await nap(0);
+        }
+      }
       const maps = new Set();
       scene.traverse((o) => [].concat(o.material || []).forEach((m) => ["map", "bumpMap", "displacementMap"].forEach((k) => m[k]?.image && !m[k].isVideoTexture && maps.add(m[k]))));
       for (const t of maps) {
@@ -535,43 +592,60 @@ const Rig = ({ live, api, going }) => {
   return null;
 };
 
-// How often the scene is drawn: about 60 times a second while something happens, 24 at rest (the videos), never off
-// screen. Shadows are redrawn only while something moves. If the computer cannot keep up, the picture gets coarser.
-const Pace = ({ api, live, seen, setDpr }) => {
+// How often the scene is drawn: about 60 times a second while something happens, about 30 while a thing is pointed at
+// (the screen, the phones, the switches move then), never at rest and never off screen: the last picture stays.
+// Shadows are redrawn only while something moves. If the computer cannot keep up, the picture gets coarser.
+const Pace = ({ api, live, seen, held, setDpr }) => {
   const { invalidate, gl } = useThree();
   const until = useRef(0);
   const slow = useRef([0, 0, 0]);
+  const hold = useRef(held);
+  hold.current = held;
   useEffect(() => {
     let raf = 0;
     let timer = 0;
     let last = 0;
+    const a = api.current;
+    // the screen and the phone play only while the room is busy or they are pointed at
+    const busy = (on) => {
+      if (a.busy === on) return;
+      a.busy = on;
+      a.onBusy.forEach((f) => f());
+    };
     const wake = () => {
       until.current = Math.max(until.current, performance.now() + 1400);
-      if (timer) {
-        clearTimeout(timer);
+      if (live && seen) {
+        if (timer) clearTimeout(timer);
         timer = 0;
-        raf = requestAnimationFrame(tick);
-      }
-      if (!live) {
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else if (!live) {
         gl.shadowMap.needsUpdate = true;
         invalidate();
       }
     };
+    a.kick = wake;
     until.current = performance.now() + 4000; // the opening
     const ev = ["pointermove", "pointerdown", "scroll", "keydown", "input"];
     ev.forEach((e) => window.addEventListener(e, wake, { passive: true }));
     const tick = (now) => {
-      const busy = now < until.current || api.current.grab || api.current.orbit || Math.abs(api.current.night - api.current.nightNow) > 0.004;
+      raf = 0;
+      const on = now < until.current || a.grab || a.orbit || Math.abs(a.night - a.nightNow) > 0.004;
+      busy(on);
       const gap = now - last;
-      // at rest a slow timer, so the browser is not woken for every screen refresh
-      if (busy) raf = requestAnimationFrame(tick);
-      else
+      if (on) raf = requestAnimationFrame(tick);
+      // pointed at: a slow timer, so the browser is not woken for every screen refresh
+      else if (hold.current)
         timer = setTimeout(() => {
           timer = 0;
           raf = requestAnimationFrame(tick);
         }, 26);
-      if (gap < (busy ? 13 : 30)) return;
-      if (busy && last) {
+      // at rest: nothing until something happens
+      else {
+        last = 0;
+        return;
+      }
+      if (gap < (on ? 13 : 30)) return;
+      if (on && last) {
         const q = slow.current;
         q[0] = q[0] * 0.95 + Math.min(gap, 200) * 0.05;
         q[1] += 1;
@@ -583,7 +657,7 @@ const Pace = ({ api, live, seen, setDpr }) => {
         }
       }
       last = now;
-      gl.shadowMap.needsUpdate = busy;
+      gl.shadowMap.needsUpdate = on;
       invalidate();
     };
     if (live && seen) raf = requestAnimationFrame(tick);
@@ -591,8 +665,14 @@ const Pace = ({ api, live, seen, setDpr }) => {
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       ev.forEach((e) => window.removeEventListener(e, wake));
+      a.kick = () => {};
+      busy(false);
     };
   }, [live, seen, invalidate, gl, api, setDpr]);
+  // pointing at a thing wakes the room up even when the pointer comes from a label
+  useEffect(() => {
+    if (held) api.current.kick();
+  }, [held, api]);
   return null;
 };
 
@@ -657,7 +737,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const [hot, setHot] = useState(null);
   const [going, setGoing] = useState(null);
   const [moved, setMoved] = useState(false);
-  const api = useRef({ labels: {}, lpos: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [] });
+  const api = useRef({ labels: {}, lpos: {}, dragging: false, yaw: 0, pitch: 0, scroll: 0, yawNow: 0, night: 0, nightNow: 0, there: 0, votes: [], busy: false, onBusy: new Set(), kick: () => {} });
   if (!api.current.opened) api.current.opened = new Promise((r) => (api.current.open3D = r));
   // false until everything is prepared; the name stands there meanwhile, in the colours of the hour
   const [ready, setReady] = useState(false);
@@ -774,8 +854,18 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         frameloop={!seen || !ready ? "never" : "demand"}
         camera={{ fov: 31, position: [0, 4.7, 13], near: 0.1, far: 60 }}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
-        onCreated={({ gl, invalidate }) => {
-          poke.current = invalidate;
+        onCreated={({ gl, clock }) => {
+          poke.current = () => api.current.kick();
+          // nothing is drawn at rest: the first frame after a pause counts as one frame, so nothing jumps to catch up
+          clock.getDelta = function getDelta() {
+            if (!this.running) return THREE.Clock.prototype.getDelta.call(this);
+            const now = performance.now();
+            let d = (now - this.oldTime) / 1000;
+            this.oldTime = now;
+            if (d > 0.25) d = 1 / 60;
+            this.elapsedTime += d;
+            return d;
+          };
           // asking for errors makes the page wait for every program
           gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
           gl.shadowMap.autoUpdate = false;
@@ -794,7 +884,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <planeGeometry args={[70, 12]} />
           <shadowMaterial opacity={0.22} />
         </mesh>
-        <Pace api={api} live={live} seen={seen && ready} setDpr={setDpr} />
+        <Pace api={api} live={live} seen={seen && ready} held={hot != null} setDpr={setDpr} />
         <Warm
           api={api}
           onReady={() => {
