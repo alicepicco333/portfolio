@@ -78,24 +78,46 @@ def graph():
 
 
 def mystery():
-    """Rijksmuseum group hunt: a painting that appears one tile per stop, 3 by 3, hidden tiles in the app's purple (#cd5ef5) with its ink (#170f1e) for the lines,
-    as in the rijkshunt look of December 2026.
+    """RijksHunt: the mystery painting as the app draws it (player board, December 2026): a white card with an ink outline
+    on the team purple, nine rounded tiles in the painting's proportions, four found, the last one ringed in yellow
+    inside an ink outline. No words. A close-up: the card is drawn large and cut by the frame, the newest tile at the right
+    of centre (under the team and status columns), so it reads as a detail of the game and never as a grey panel behind
+    the titles once the list's shade is over it. The app's white card and pale tiles turned a flat mid-grey under the
+    shade, so here the card and the hidden tiles are a lighter step of the team purple.
     Johannes Vermeer, Woman Reading a Letter, c. 1663, Rijksmuseum, public domain (dl/vermeer.jpg, from Wikimedia Commons:
     File:Vermeer,_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg)"""
-    im = raw("dl/vermeer.jpg").convert("RGB")
-    w = im.width
-    top = round(im.height * 0.17)
-    im = im.crop((0, top, w, top + round(w * H / W))).resize((W, H), Image.LANCZOS)
-    found = {1, 2, 4, 5, 8}  # five of nine
+    PURPLE, INK, PALE, YELLOW = (199, 87, 238), (23, 15, 30), (216, 140, 244), (255, 224, 61)
+    s = 4.6  # the app's 2x pixels to these: a close-up
+    pad, gap, th = round(18 * s), round(10 * s), round(155 * s)
+    paint = raw("dl/vermeer.jpg").convert("RGB")
+    tw = round(th * paint.width / paint.height)
+    cw, ch = 2 * pad + 3 * tw + 2 * gap, 2 * pad + 3 * th + 2 * gap
+    paint = paint.resize((3 * tw + 2 * gap, 3 * th + 2 * gap), Image.LANCZOS)
+    im = Image.new("RGB", (W, H), PURPLE)
     d = ImageDraw.Draw(im)
+    # the newest tile (the middle one) is centred at 70% across and halfway down
+    x0, y0 = round(W * 0.70 - pad - tw - gap - tw / 2), round(H / 2 - pad - th - gap - th / 2)
+    d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=round(24 * s), fill=PURPLE, outline=INK, width=round(4 * s))
+    found, last = {1, 3, 4, 7}, 4
     for i in range(9):
-        x, y = i % 3 * 800, i // 3 * 500
+        cx, cy = i % 3 * (tw + gap), i // 3 * (th + gap)
+        x, y = x0 + pad + cx, y0 + pad + cy
+        r = round(10 * s)
         if i not in found:
-            d.rectangle([x, y, x + 800, y + 500], fill=(205, 94, 245))
-    for x in (800, 1600):
-        d.line([x, 0, x, H], fill=(23, 15, 30), width=16)
-    for y in (500, 1000):
-        d.line([0, y, W, y], fill=(23, 15, 30), width=16)
+            d.rounded_rectangle([x, y, x + tw, y + th], radius=r, fill=PALE)
+            continue
+        if i == last:
+            o, yl = round(4 * s), round(6 * s)
+            d.rounded_rectangle([x - o, y - o, x + tw + o, y + th + o], radius=r + o, fill=INK)
+            d.rounded_rectangle([x, y, x + tw, y + th], radius=r, fill=YELLOW)
+            x, y, w, h, r = x + yl, y + yl, tw - 2 * yl, th - 2 * yl, max(r - yl, 4)
+            tile = paint.crop((cx + yl, cy + yl, cx + tw - yl, cy + th - yl))
+        else:
+            w, h = tw, th
+            tile = paint.crop((cx, cy, cx + tw, cy + th))
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=r, fill=255)
+        im.paste(tile, (x, y), mask)
     return im
 
 
