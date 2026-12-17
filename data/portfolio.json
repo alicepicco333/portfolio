@@ -1309,7 +1309,7 @@
         },
         {
           "src": "/images/projects/17-g2-v3.jpg",
-          "caption": "The player's phone, first half: the home screen, joining with the host's QR code, picking a team colour, and a hint."
+          "caption": "The player's phone, first half: joining the team and adding first names, picking a team colour, and a hint."
         },
         {
           "src": "/images/projects/17-g4-v3.jpg",
@@ -1317,7 +1317,7 @@
         },
         {
           "src": "/images/projects/17-g5.jpg",
-          "caption": "The same hint screen in the team colours Purple, Green and Sky. The colour fills the whole phone, and the keys are dark ink on each one."
+          "caption": "The same hint screen in the team colours Purple, Pink and Sky. The colour fills the whole phone, and the text and buttons are dark ink on each one."
         },
         {
           "src": "/images/projects/17-g1-v4.jpg",
@@ -1333,7 +1333,9 @@
         "height": 844,
         "caption": "The letters of rijkshunt, set in the variable font Anybody, go from hairline to heavy one by one, in the order the tiles of the mystery painting arrive. Then the next team colour rises from the bottom.",
         "loop": true,
-        "sound": false
+        "sound": false,
+        "panel": "#170F1E",
+        "frame": true
       },
       "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
       "highlightImage": "/images/projects/17-hl-v3.jpg",

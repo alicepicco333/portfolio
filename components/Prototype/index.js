@@ -56,6 +56,9 @@ const Speaker = ({ off }) => (
 // its transcript in the other in large type, each line lit while it is spoken (timed by the captions
 // file). With motion off (the site's toggle or the system setting) it waits, with its controls,
 // until played.
+// data.frame: a phone-shaped recording gets the same rounded corners and faint outline as the phone stills
+const FRAME = { borderRadius: "11.3% / 5.2%", overflow: "hidden", outline: "2px solid rgba(255,255,255,0.12)" };
+
 export const Clip = ({ data, title }) => {
   const motion = useMotionOn();
   const reduced = usePrefersReducedMotion();
@@ -131,9 +134,9 @@ export const Clip = ({ data, title }) => {
           so the lit line sits next to the car: the portrait recording keeps its shape at the panel's full
           height (or the half's width, if that is narrower), and the transcript's type grows with the
           window, so no half is left mostly empty */}
-      <div className={`grid w-full  overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] ${lines.length ? "tablet:grid-cols-2" : ""} tablet:grid-rows-[minmax(0,1fr)]`}>
-        <div className={`flex min-w-0 items-center justify-center tablet:h-full ${lines.length ? "tablet:justify-end" : ""}`}>
-        <div className="relative w-full tablet:h-full tablet:w-auto tablet:max-w-full" style={data.width && data.height ? { aspectRatio: `${data.width} / ${data.height}` } : undefined}>
+      <div className={`relative grid w-full  overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] ${lines.length ? "tablet:grid-cols-2" : ""} tablet:grid-rows-[minmax(0,1fr)]`} style={data.panel ? { background: data.panel } : undefined}>
+        <div className={`flex min-w-0 items-center justify-center tablet:h-full ${lines.length ? "tablet:justify-end" : ""} ${data.frame ? "px-6 py-16 tablet:py-10" : ""}`}>
+        <div className="relative w-full tablet:h-full tablet:w-auto tablet:max-w-full" style={{ ...(data.width && data.height ? { aspectRatio: `${data.width} / ${data.height}` } : {}), ...(data.frame ? FRAME : {}) }}>
         <video
           key={gif ? "gif" : "player"}
           ref={ref}
@@ -149,15 +152,6 @@ export const Clip = ({ data, title }) => {
         </video>
         {/* the name says what a press does ("Sound on" while silent), so no aria-pressed: "Sound off,
             pressed" would read as if the sound were off */}
-        {gif && silent && (
-          <button
-            type="button"
-            onClick={togglePause}
-            className="absolute right-4 top-4 inline-flex min-h-[44px] items-center gap-2 border border-[rgba(213,214,219,0.6)] bg-[rgba(14,14,16,0.82)] px-4 font-mono text-[14px] uppercase tracking-[0.12em] text-[#D5D6DB] hover:bg-[#0E0E10] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FD9A4]"
-          >
-            {paused ? "Play" : "Pause"}
-          </button>
-        )}
         {gif && !silent && (
           <button
             type="button"
@@ -170,6 +164,16 @@ export const Clip = ({ data, title }) => {
         )}
         </div>
         </div>
+        {/* a silent loop's Pause sits in the panel's corner, off the recording, so it is not read as part of it */}
+        {gif && silent && (
+          <button
+            type="button"
+            onClick={togglePause}
+            className="absolute right-3 top-3 inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[rgba(213,214,219,0.6)] bg-[rgba(14,14,16,0.82)] px-4 font-mono text-[14px] uppercase tracking-[0.12em] text-[#D5D6DB] hover:bg-[#0E0E10] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FD9A4]"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
         {lines.length > 0 && (
           <div className="flex min-w-0 flex-col justify-center gap-4 px-6 py-8 tablet:px-12">
             <p className="font-mono text-[14px] uppercase tracking-[0.12em] text-[rgba(213,214,219,0.7)]">Spoken to the car</p>
