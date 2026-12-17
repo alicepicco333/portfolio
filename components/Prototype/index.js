@@ -65,6 +65,20 @@ export const Clip = ({ data, title }) => {
   const [line, setLine] = useState(-1);
   const [sound, setSound] = useState(false);
   const lines = data.transcript || [];
+  // a loop with no sound track (data.sound === false) gets Pause and Play in place of the sound button, so
+  // the motion can be stopped (WCAG 2.2.2); a paused clip stays paused when it scrolls back into view
+  const silent = data.sound === false;
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const togglePause = () => {
+    const v = ref.current;
+    if (!v) return;
+    const stop = !pausedRef.current;
+    pausedRef.current = stop;
+    if (stop) v.pause();
+    else v.play().catch(() => {});
+    setPaused(stop);
+  };
 
   // the loop starts silent (browsers only autoplay muted video); sound comes on with a click, and the
   // recording starts again from the first command so the words are heard in order
@@ -86,7 +100,7 @@ export const Clip = ({ data, title }) => {
     const v = ref.current;
     if (!v || !gif) return undefined;
     v.muted = !sound; // React does not write `muted` into the server HTML, and browsers only autoplay muted video
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? !pausedRef.current && v.play().catch(() => {}) : v.pause()), { threshold: 0.25 });
     io.observe(v);
     return () => io.disconnect();
   }, [gif]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -117,8 +131,8 @@ export const Clip = ({ data, title }) => {
           so the lit line sits next to the car: the portrait recording keeps its shape at the panel's full
           height (or the half's width, if that is narrower), and the transcript's type grows with the
           window, so no half is left mostly empty */}
-      <div className="grid w-full  overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] tablet:grid-cols-2 tablet:grid-rows-[minmax(0,1fr)]">
-        <div className="flex min-w-0 items-center justify-center tablet:h-full tablet:justify-end">
+      <div className={`grid w-full  overflow-hidden border border-ink bg-[#0E0E10] tablet:h-[clamp(620px,88vh,960px)] ${lines.length ? "tablet:grid-cols-2" : ""} tablet:grid-rows-[minmax(0,1fr)]`}>
+        <div className={`flex min-w-0 items-center justify-center tablet:h-full ${lines.length ? "tablet:justify-end" : ""}`}>
         <div className="relative w-full tablet:h-full tablet:w-auto tablet:max-w-full" style={data.width && data.height ? { aspectRatio: `${data.width} / ${data.height}` } : undefined}>
         <video
           key={gif ? "gif" : "player"}
@@ -135,7 +149,16 @@ export const Clip = ({ data, title }) => {
         </video>
         {/* the name says what a press does ("Sound on" while silent), so no aria-pressed: "Sound off,
             pressed" would read as if the sound were off */}
-        {gif && (
+        {gif && silent && (
+          <button
+            type="button"
+            onClick={togglePause}
+            className="absolute right-4 top-4 inline-flex min-h-[44px] items-center gap-2 border border-[rgba(213,214,219,0.6)] bg-[rgba(14,14,16,0.82)] px-4 font-mono text-[14px] uppercase tracking-[0.12em] text-[#D5D6DB] hover:bg-[#0E0E10] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8FD9A4]"
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+        {gif && !silent && (
           <button
             type="button"
             onClick={toggleSound}

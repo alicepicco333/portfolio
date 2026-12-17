@@ -1308,22 +1308,37 @@
           "caption": "The group's A0 ideation poster, which I designed: “Creating Meaningful Interactions in the Museum Space”, with our research question about teenage visitors, the target user and an example route across the museum floors."
         },
         {
-          "src": "/images/projects/17-g2-v2.jpg",
-          "caption": "The player's phone, first half: joining the team, passing the phone, a hint, and putting the phone down to search together."
+          "src": "/images/projects/17-g2-v3.jpg",
+          "caption": "The player's phone, first half: the home screen, joining with the host's QR code, picking a team colour, and a hint."
         },
         {
-          "src": "/images/projects/17-g4-v2.jpg",
-          "caption": "Second half: a quiz question about the artwork, points, a tile of the mystery painting and the team's result."
+          "src": "/images/projects/17-g4-v3.jpg",
+          "caption": "Second half: phone down to search together or ask the AI guide, a “Look closely” question about the artwork, points with a tile of the mystery painting, and the team's result."
         },
         {
-          "src": "/images/projects/17-g1-v3.jpg",
-          "caption": "The host app for the teacher or parent: setting up a game, following the teams live, and the final results."
+          "src": "/images/projects/17-g5.jpg",
+          "caption": "The same hint screen in the team colours Purple, Green and Sky. The colour fills the whole phone, and the keys are dark ink on each one."
+        },
+        {
+          "src": "/images/projects/17-g1-v4.jpg",
+          "caption": "The host app in orange, a colour no team can pick: choosing a team's colour, following the teams live, and the final results."
         }
       ],
-      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited: the first is free, each extra one lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough.",
-      "highlightImage": "/images/projects/17-hl-v2.jpg",
+      "video": {
+        "title": "The home screen",
+        "src": "/videos/17-home-loop.mp4",
+        "webm": "/videos/17-home-loop.webm",
+        "poster": "/images/projects/17-home-poster.jpg",
+        "width": 390,
+        "height": 844,
+        "caption": "The letters of rijkshunt, set in the variable font Anybody, go from hairline to heavy one by one, in the order the tiles of the mystery painting arrive. Then the next team colour rises from the bottom.",
+        "loop": true,
+        "sound": false
+      },
+      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
+      "highlightImage": "/images/projects/17-hl-v3.jpg",
       "conclusionText": "",
-      "imageSrc": "/images/projects/17-hl-v2.jpg",
+      "imageSrc": "/images/projects/17-hl-v3.jpg",
       "url": "",
       "category": "Work in Progress",
       "tags": [
@@ -1361,7 +1376,7 @@
         ]
       ],
       "shows": "Interaction design for a group in a gallery, where the AI chat is one part of a shared game.",
-      "highlightCaption": "My rijkshunt prototypes: the player's phone when a team joins, and the host's phone following the teams live."
+      "highlightCaption": "My reworked rijkshunt prototypes: the home screen and the “Pick your colour” step on the player's phone, and the host's Live screen in orange."
     },
     {
       "id": "22",
