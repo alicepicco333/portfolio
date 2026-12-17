@@ -81,9 +81,8 @@ export const Knit = ({ live, hot }) => {
   }, []);
   const [lx, label] = useMemo(() => canvasTex(720, 410), []);
   useEffect(() => {
-    const l = document.createElement("link");
-    l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&display=swap&text=KnitedArTgjWolamsx%26%C2%AE%20";
+    // the label's EB Garamond is a self-hosted subset of just these letters (@font-face in _document.js)
+    let live = true;
     const paint = () => {
       lx.fillStyle = "#0b0b0c";
       lx.fillRect(0, 0, 720, 410);
@@ -106,10 +105,11 @@ export const Knit = ({ live, hot }) => {
       label.needsUpdate = true;
       invalidate();
     };
-    l.onload = () => document.fonts.load('500 78px "EB Garamond"', "Knit").then(paint, paint);
-    document.head.appendChild(l);
+    document.fonts.load('500 78px "EB Garamond"', "Knit").then(() => live && paint(), () => {});
     paint();
-    return () => l.remove();
+    return () => {
+      live = false;
+    };
   }, [lx, label, invalidate]);
   // one long strip of thick knit, folded back and forth on itself: five layers, so two fat folds face you, and the first end
   // comes out underneath with its fringe on the table
@@ -485,11 +485,11 @@ export const Folder = ({ live, hot }) => {
       ctx.lineWidth = 3;
       ctx.strokeRect(120, 150, 660, 300);
       ctx.fillStyle = "#0e0e10";
-      ctx.font = '700 60px "Inter Tight", sans-serif';
+      ctx.font = '700 60px "Archivo", sans-serif';
       ctx.fillText("Archivio", 155, 235);
       ctx.fillText("Associazione Luki Massa", 155, 300, 590);
       ctx.fillStyle = "#1a1aff";
-      ctx.font = '500 42px "JetBrains Mono", monospace';
+      ctx.font = '500 42px "Commit Mono", monospace';
       ctx.fillText("1976-2015", 155, 400);
       ctx.fillText("9,882 scans", 480, 400);
       tex.needsUpdate = true;
@@ -599,7 +599,7 @@ const GAP = -0.045;
 const NIGHTBLUE = new THREE.Color("#8c8cff");
 const makeLetters = () => {
   const P = 360;
-  const font = `600 ${P}px "Inter Tight", sans-serif`;
+  const font = `600 ${P}px "Archivo", sans-serif`;
   const [m] = canvasTex(8, 8);
   m.font = font;
   let x = 0;
@@ -623,7 +623,7 @@ export const Name = ({ api, live }) => {
   const t = useRef(9); // the page has already shown the name, so it does not rise again
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
-    document.fonts.load('600 360px "Inter Tight"').then(() => {
+    document.fonts.load('600 360px "Archivo"').then(() => {
       setSet(makeLetters());
       // a few frames rather than one: the new letters are only there once React has put them in
       if (api.current.kick) api.current.kick();

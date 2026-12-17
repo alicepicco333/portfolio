@@ -1,15 +1,15 @@
 /* Restyle, December 2026 (references: Modem, teenage engineering, Nothing). Loaded last, so everything the restyle
-   changes is in this one file. One family, Inter Tight, set apart by weight: 500 for titles, 300 for the statement
-   and the leads, 400 for the body; JetBrains Mono for metadata. (A serif for the leads was tried and dropped.) */
+   changes is in this one file. One family, Archivo, set apart by weight: 500 for titles, 300 for the statement
+   and the leads, 400 for the body; Commit Mono for metadata. (Inter Tight and JetBrains Mono were swapped out on 17 Dec 2026: too common on AI-built sites.) (A serif for the leads was tried and dropped.) */
 :root {
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --mono: "Commit Mono", ui-monospace, monospace;
 }
 
 /* ---- type ---- */
 
 /* the statement under the name: large and light */
 .br-page main .br-big {
-  font-family: "Inter Tight", system-ui, sans-serif;
+  font-family: "Archivo", system-ui, sans-serif;
   font-weight: 300;
   font-size: clamp(30px, 4.4vw, 68px);
   line-height: 1.08;
@@ -24,7 +24,7 @@
 
 /* the line under a title is read, not scanned: light, a step above the body */
 .br-page main .lead, .pj main .pj-lead, .pj main h1 + .pj-lead {
-  font-family: "Inter Tight", system-ui, sans-serif;
+  font-family: "Archivo", system-ui, sans-serif;
   font-weight: 300;
   font-size: clamp(24px, 2vw, 30px);
   line-height: 1.32;
@@ -59,8 +59,8 @@
 .ob-list th { padding: 0; border-bottom: 1px solid currentColor; }
 .ob-list th button { min-height: 44px; font: 16px var(--mono); }
 .ob-list td { font: 16px/1.3 var(--mono); padding: 12px 16px 12px 0; vertical-align: baseline; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
-.ob-list td.c-title { font: 500 clamp(22px, 2vw, 32px)/1.1 "Inter Tight", sans-serif; letter-spacing: -0.025em; padding-right: 24px; }
-.ob-list td.c-line { font: 400 18px/1.3 "Inter Tight", sans-serif; }
+.ob-list td.c-title { font: 500 clamp(22px, 2vw, 32px)/1.1 "Archivo", sans-serif; letter-spacing: -0.025em; padding-right: 24px; }
+.ob-list td.c-line { font: 400 18px/1.3 "Archivo", sans-serif; }
 @media (min-width: 900px) {
   .ob-list .c-year { width: 8%; } .ob-list .c-title { width: 38%; } .ob-list .c-line { width: 32%; display: table-cell; }
   .ob-list .c-team { width: 11%; } .ob-list .c-status { width: 11%; }
@@ -77,11 +77,11 @@
 /* ---- footer: the address is the big thing ---- */
 .br-foot { border-top: 1px solid rgb(var(--ink) / 0.85); margin-top: 12vh; padding-top: 28px; }
 .br-label { display: inline-flex; align-items: center; min-height: 44px; font: 16px var(--mono); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.br-mail { display: block; width: fit-content; max-width: 100%; margin: 4vh 0 8vh -0.04em; font-size: min(10.2vw, 190px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.95; overflow-wrap: anywhere; }
+.br-mail { display: block; width: fit-content; max-width: 100%; margin: 4vh 0 8vh -0.04em; font-size: min(9.8vw, 183px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.95; overflow-wrap: anywhere; }
 .br-mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .br-mail:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 @media (max-width: 899px) {
-  .br-mail { font-size: calc((100vw - 32px) / 9.3); padding-block: 8px; }
+  .br-mail { font-size: calc((100vw - 32px) / 9.7); padding-block: 8px; }
   .br-foot .br-row { justify-content: flex-start; } .br-foot .br-row > span:empty { display: none; }
   .br-foot [role="group"] { justify-content: flex-start; flex-wrap: wrap; gap: 8px 24px; }
 }
@@ -92,7 +92,7 @@
 .pj-spec dt { font: 16px var(--mono); opacity: 0.65; }
 .pj-spec dd { margin: 4px 0 0; font: 16px/1.35 var(--mono); }
 .pj main .pj-go { margin-top: 24px; }
-.pj main .pj-go a { font: 500 20px "Inter Tight", sans-serif; }
+.pj main .pj-go a { font: 500 20px "Archivo", sans-serif; }
 @media (max-width: 899px) { .pj-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; } }
 @media (max-width: 899px) {
   .br-page main .br-big { text-wrap: pretty; letter-spacing: -0.03em; }

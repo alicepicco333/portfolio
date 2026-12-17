@@ -1,6 +1,6 @@
 /* Draft homepage (pages/objects.js): projects as things on a surface, or as a table */
 .ob-page main { position: relative; outline: none; }
-.ob-switch, .ob-filter { display: inline-flex; font: 14px "JetBrains Mono", monospace; }
+.ob-switch, .ob-filter { display: inline-flex; font: 14px "Commit Mono", monospace; }
 .ob-work { position: relative; }
 .ob-switch { position: absolute; z-index: 20; right: max(16px, 2.2vw); bottom: 18px; background: rgb(var(--paper)); }
 .ob-switch button, .ob-filter button, .ob-reset { min-height: 44px; padding: 0 16px; border: 1px solid rgb(var(--ink)); margin-left: -1px; }
@@ -19,7 +19,7 @@
 
 .ob-say { position: absolute; left: max(16px, 2.2cqw); bottom: 20px; margin: 0; width: 25cqw; min-width: 270px; font-size: clamp(22px, 2cqw, 32px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; z-index: 1; pointer-events: none; }
 .ob-say span { color: rgb(var(--olive)); }
-.ob-reset { position: absolute; right: max(16px, 2.2cqw); top: 10px; z-index: 40; font: 14px "JetBrains Mono", monospace; background: rgb(var(--paper)); }
+.ob-reset { position: absolute; right: max(16px, 2.2cqw); top: 10px; z-index: 40; font: 14px "Commit Mono", monospace; background: rgb(var(--paper)); }
 
 /* phone */
 .phone-body { box-sizing: content-box; aspect-ratio: 720 / 1556; border: 6px solid #1f1a19; border-radius: 30px; background: #1f1a19; overflow: hidden; filter: drop-shadow(0 14px 18px rgb(14 14 16 / 0.28)); }
@@ -76,10 +76,10 @@
 .ob-clip .phone-body { height: 86%; }
 .ob-filter { margin-bottom: 10px; }
 .ob-list table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.ob-list th { text-align: left; font: 14px "JetBrains Mono", monospace; padding: 0; border-bottom: 1px solid currentColor; }
+.ob-list th { text-align: left; font: 14px "Commit Mono", monospace; padding: 0; border-bottom: 1px solid currentColor; }
 .ob-list th button { min-height: 44px; text-align: left; }
 .ob-list td { padding: 9px 12px 9px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: 16px; line-height: 1.2; vertical-align: baseline; }
-.ob-list .c-year { width: 7%; font-family: "JetBrains Mono", monospace; font-size: 14px; }
+.ob-list .c-year { width: 7%; font-family: "Commit Mono", monospace; font-size: 14px; }
 .ob-list .c-title { width: 40%; }
 .ob-list .c-line { width: 31%; }
 .ob-list td.c-title { font-size: clamp(21px, 1.9vw, 30px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; position: relative; }
@@ -118,13 +118,13 @@
 .sc-stage.is-going .sc-labels, .sc-stage.is-going .sc-say { opacity: 0; }
 .sc-say { position: absolute; left: max(16px, 2.2vw); top: 18px; width: min(640px, 60%); margin: 0; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; pointer-events: none; }
 .sc-say span { color: rgb(var(--olive)); }
-.sc-reset { position: absolute; right: max(16px, 2.2vw); top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(var(--ink)); font: 14px "JetBrains Mono", monospace; background: rgb(var(--paper)); }
+.sc-reset { position: absolute; right: max(16px, 2.2vw); top: 10px; min-height: 44px; padding: 0 16px; border: 1px solid rgb(var(--ink)); font: 14px "Commit Mono", monospace; background: rgb(var(--paper)); }
 
 .ob-work.is-list .ob-switch { bottom: auto; top: 14px; }
 .sc-stage canvas { touch-action: pan-y; cursor: grab; }
 .sc-stage.is-turning canvas, .sc-stage.is-turning { cursor: grabbing; user-select: none; }
 .sc-turn { position: absolute; z-index: 20; right: calc(max(16px, 2.2vw) + 174px); bottom: 18px; display: inline-flex; background: rgb(var(--paper)); }
-.sc-turn button { width: 46px; height: 46px; border: 1px solid rgb(var(--ink)); margin-left: -1px; font: 18px "JetBrains Mono", monospace; }
+.sc-turn button { width: 46px; height: 46px; border: 1px solid rgb(var(--ink)); margin-left: -1px; font: 18px "Commit Mono", monospace; }
 .sc-turn button:hover { background: rgb(var(--olive-fill)); color: #fff; }
 @media (max-width: 899px) { .ob-work.is-objects .ob-switch { position: sticky; float: right; top: 76px; bottom: auto; right: 16px; } .ob-work.is-list .ob-list { padding-top: 70px; } }
 
@@ -141,7 +141,7 @@
 .sc-stage[data-dark="true"] { --sc-ink: 236 237 240; --sc-bg: 14 14 16; --sc-blue: 150 150 255; }
 .sc-stage .sc-labels a:not(.is-on), .sc-stage .sc-labels button:not(.is-on) { background: rgb(var(--sc-bg) / 0.72); color: rgb(var(--sc-ink)); }
 .sc-stage .sc-say span { color: rgb(var(--sc-blue)); }
-.sc-light { position: absolute; z-index: 20; left: max(16px, 2.2vw); bottom: 18px; display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 14px; background: rgb(var(--paper)); color: rgb(var(--ink)); border: 1px solid rgb(var(--ink)); font: 14px "JetBrains Mono", monospace; }
+.sc-light { position: absolute; z-index: 20; left: max(16px, 2.2vw); bottom: 18px; display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 14px; background: rgb(var(--paper)); color: rgb(var(--ink)); border: 1px solid rgb(var(--ink)); font: 14px "Commit Mono", monospace; }
 .sc-light input { width: 150px; height: 24px; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #d5d6db, #c2c3c8 35%, #6e6f75 60%, #0e0e10 80%) center / 100% 8px no-repeat; border: 1px solid rgb(var(--ink) / 0.4); cursor: ew-resize; }
 .sc-light input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #1a1aff; border: 2px solid #fff; transition: transform 150ms; }
 .sc-light input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #1a1aff; border: 2px solid #fff; }
@@ -150,7 +150,7 @@
 .sc-turn button:active, .ob-switch button:active, .sc-reset:active { transform: translateY(2px); }
 .sc-turn, .sc-reset, .ob-switch button:not([aria-pressed="true"]) { color: rgb(var(--ink)); }
 
-.sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
+.sc-labels em { display: block; font: 13px "Commit Mono", monospace; letter-spacing: 0; }
 .sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }
 
 /* ——— brutalist pass: one size of small text, very large type, no boxes ——— */
@@ -160,7 +160,7 @@
 .br-head a, .br-head button, .br-foot div a { min-height: 44px; display: inline-flex; align-items: center; }
 .br-head a:hover, .br-head button:hover, .br-foot a:hover { color: rgb(var(--olive)); text-decoration: underline; text-underline-offset: 5px; }
 .sc-say { top: auto; bottom: 18px; left: 50%; width: auto; transform: translateX(-50%); text-align: center; font-size: 16px; line-height: 1.3; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
-.sc-light, .sc-turn, .sc-reset, .sc-turn button { background: none; border: 0; color: rgb(var(--sc-ink)); padding: 0; font: 16px "Inter Tight", sans-serif; }
+.sc-light, .sc-turn, .sc-reset, .sc-turn button { background: none; border: 0; color: rgb(var(--sc-ink)); padding: 0; font: 16px "Archivo", sans-serif; }
 .sc-light { gap: 12px; } .sc-light input { width: 110px; background: linear-gradient(rgb(var(--sc-ink)), rgb(var(--sc-ink))) center / 100% 1px no-repeat; }
 .sc-turn { right: var(--pad); } .sc-turn button { font-size: 26px; width: 46px; }
 .sc-turn button:hover { background: none; color: rgb(var(--sc-blue)); }
@@ -171,12 +171,12 @@
 .sc-labels small { width: 230px; }
 
 .ob-list { padding: 24px var(--pad) 120px; }
-.ob-filter { gap: 24px; font: 16px "Inter Tight", sans-serif; margin-bottom: 40px; }
+.ob-filter { gap: 24px; font: 16px "Archivo", sans-serif; margin-bottom: 40px; }
 .ob-filter button, .ob-list.is-hot .ob-filter button { border: 0; padding: 0; margin: 0; background: none; }
 .ob-filter button[aria-pressed="true"], .ob-list.is-hot .ob-filter button[aria-pressed="true"] { background: none; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
-.ob-list th { font: 16px "Inter Tight", sans-serif; border: 0; } .ob-list td { border: 0; padding: 0 12px 0 0; }
+.ob-list th { font: 16px "Archivo", sans-serif; border: 0; } .ob-list td { border: 0; padding: 0 12px 0 0; }
 .ob-list td.c-title { font-size: clamp(34px, 6.4vw, 108px); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
-.ob-list .c-title { width: auto; } .ob-list .c-year { width: 6%; font: 16px "Inter Tight", sans-serif; } .ob-list .c-team { width: 9%; } .ob-list .c-status { width: 9%; } .ob-list .c-line { display: none; }
+.ob-list .c-title { width: auto; } .ob-list .c-year { width: 6%; font: 16px "Archivo", sans-serif; } .ob-list .c-team { width: 9%; } .ob-list .c-status { width: 9%; } .ob-list .c-line { display: none; }
 .ob-list tr.is-on td { background: none; }
 
 .br-about { padding: 26vh var(--pad) 22vh; scroll-margin-top: 64px; }
@@ -188,8 +188,8 @@
 .br-foot { padding: 10vh var(--pad) 20px; overflow: hidden; }
 .br-huge { display: block; font-size: 27vw; line-height: 0.8; letter-spacing: -0.07em; font-weight: 800; margin-left: -0.05em; padding-bottom: 0.1em; }
 .br-foot div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
-.br-foot [role="group"] button { font: 16px "Inter Tight", sans-serif; padding-left: 0; }
-.ob-label em { display: block; font: 16px "Inter Tight", sans-serif; }
+.br-foot [role="group"] button { font: 16px "Archivo", sans-serif; padding-left: 0; }
+.ob-label em { display: block; font: 16px "Archivo", sans-serif; }
 .ob-name { position: absolute; left: var(--pad); top: 0; margin: 0; font-size: 20cqw; line-height: 0.9; letter-spacing: -0.06em; font-weight: 800; white-space: nowrap; z-index: 0; }
 
 @media (max-width: 899px) {
@@ -224,7 +224,7 @@
 .ob-page { font-size: 20px; }
 .br-head a, .br-head button { font-size: 22px; font-weight: 500; }
 .sc-labels a { font-size: 18px; font-weight: 600; } .sc-labels small { font-size: 18px; width: 270px; }
-.sc-labels li { max-width: 280px; } .sc-labels em, .ob-label em { font: 18px "Inter Tight", sans-serif; }
+.sc-labels li { max-width: 280px; } .sc-labels em, .ob-label em { font: 18px "Archivo", sans-serif; }
 .sc-stage .sc-labels a:not(.is-on) { background: rgb(var(--sc-bg) / 0.82); }
 .sc-say, .sc-light, .sc-reset, .ob-say { font-size: 20px; } .sc-turn button { font-size: 30px; }
 .ob-list td, .ob-list th, .ob-filter, .ob-list .c-year, .ob-list th button { font-size: 18px; } .ob-filter { font-size: 22px; }

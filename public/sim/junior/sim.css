@@ -1,5 +1,10 @@
-/* The browser Junior, in Alice Picco's site language: Inter Tight and JetBrains Mono, grey and near-black, hairline
+/* The browser Junior, in Alice Picco's site language: Archivo and Commit Mono, grey and near-black, hairline
    rules, square buttons. The project's accent is the fungus green; amber is kept for the hazard box alone. */
+/* the site's own font files, two folders up; no request to a font service */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:300 800;font-display:swap;src:url(${B}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:300 800;font-display:swap;src:url(${B}
+@font-face{font-family:"Commit Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url(${B}
+@font-face{font-family:"Commit Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url(${B}
 :root {
   --grey: #d5d6db;
   --paper: #ecedf0;
@@ -13,8 +18,8 @@
   --line: rgba(213, 214, 219, 0.2);
   --line-2: rgba(213, 214, 219, 0.36);
   --glass: rgba(14, 14, 16, 0.74);
-  --sans: "Inter Tight", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Archivo", system-ui, sans-serif;
+  --mono: "Commit Mono", ui-monospace, monospace;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * { box-sizing: border-box; }

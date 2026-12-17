@@ -1,4 +1,4 @@
-/* Type: Inter Tight (text) and JetBrains Mono (labels, data), loaded in _document.js */
+/* Type: Archivo (text) and Commit Mono (labels, data), loaded in _document.js */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -83,7 +83,7 @@ body {
 body {
   background-color: rgb(var(--bone));
   color: rgb(var(--ink));
-  font-family: "Inter Tight", system-ui, sans-serif;
+  font-family: "Archivo", system-ui, sans-serif;
   font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
 }
@@ -208,7 +208,7 @@ html[data-motion="off"] ::after {
     min-height: 44px;
     padding: 0 16px;
     border: 1px solid rgb(var(--ink));
-    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-family: "Commit Mono", ui-monospace, monospace;
     font-size: 14px;
     font-weight: 500;
     transition: background-color 0.15s, color 0.15s, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
