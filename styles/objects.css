@@ -290,3 +290,7 @@ html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 /* until the scene has loaded, the name is already there; it stays over the scene until that is ready to be shown */
 .sc-hold { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .sc-wait p { position: absolute; left: 50%; top: 11.5%; transform: translateX(-50%); margin: 0; font-size: 18.6vw; line-height: 1; letter-spacing: -0.045em; font-weight: 600; white-space: nowrap; }
+/* a label with no room at all near its object waits faded behind the nearer ones */
+.sc-labels li.is-under { opacity: 0.4; }
+.sc-labels li.is-under:hover, .sc-labels li.is-under:focus-within, .sc-labels li.is-under:has(.is-on) { opacity: 1; }
+.ob-live .sc-labels li { transition: opacity 200ms; }
