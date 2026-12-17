@@ -1,6 +1,6 @@
 /* Wiring breakdown (components/WiringBreakdown): the exploded 3D view, its side panel, the signal path and the
-   table. Site tokens only (--ink, --bone, --graphite, --olive = the project's accent), hairline rules, Archivo
-   for names, buttons and part chips, and Commit Mono at 16px for pins and values. */
+   table. Site tokens only (--ink, --bone, --graphite, --olive = the project's accent), hairline rules, Host Grotesk
+   for names, buttons and part chips, and Reddit Mono at 16px for pins and values. */
 
 .wb {
   --rule: rgb(var(--ink) / 0.85);
@@ -94,7 +94,7 @@
   translate: -50% -100%;
   padding: 3px 7px;
   white-space: nowrap;
-  font: 500 16px/1.2 "Archivo", system-ui, sans-serif;
+  font: 500 16px/1.2 "Host Grotesk", system-ui, sans-serif;
   color: rgb(var(--ink));
   background: rgb(var(--bone) / 0.88);
   border: 1px solid rgb(var(--ink) / 0.5);
@@ -122,7 +122,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 14px;
-  font: 500 16px "Archivo", system-ui, sans-serif;
+  font: 500 16px "Host Grotesk", system-ui, sans-serif;
   color: rgb(var(--ink));
   background: transparent;
   border: 1px solid rgb(var(--ink));
@@ -231,7 +231,7 @@
 .chip {
   min-height: 44px;
   padding: 0 10px;
-  font: 500 16px "Archivo", system-ui, sans-serif;
+  font: 500 16px "Host Grotesk", system-ui, sans-serif;
   color: rgb(var(--ink));
   background: transparent;
   border: 1px solid var(--hair);
@@ -269,12 +269,12 @@
 }
 .name {
   margin: 6px 0 10px;
-  font: 500 clamp(26px, 2.2vw, 34px)/1.05 "Archivo", system-ui, sans-serif;
+  font: 500 clamp(26px, 2.2vw, 34px)/1.05 "Host Grotesk", system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 .does {
   margin: 0 0 18px;
-  font: 400 18px/1.4 "Archivo", system-ui, sans-serif;
+  font: 400 18px/1.4 "Host Grotesk", system-ui, sans-serif;
   max-width: 34em;
 }
 .values {
@@ -340,12 +340,12 @@
 }
 .pinNote {
   grid-column: 2;
-  font: 400 16px/1.4 "Archivo", system-ui, sans-serif;
+  font: 400 16px/1.4 "Host Grotesk", system-ui, sans-serif;
   color: rgb(var(--graphite));
 }
 .empty {
   margin: 0;
-  font: 400 18px/1.45 "Archivo", system-ui, sans-serif;
+  font: 400 18px/1.45 "Host Grotesk", system-ui, sans-serif;
   color: rgb(var(--ink));
 }
 
@@ -410,13 +410,13 @@
   color: rgb(var(--graphite));
 }
 .stepTitle {
-  font: 500 18px/1.2 "Archivo", system-ui, sans-serif;
+  font: 500 18px/1.2 "Host Grotesk", system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 .stepText {
   margin: 2px 0 6px;
   min-height: 2.7em;
-  font: 300 clamp(20px, 1.6vw, 24px)/1.35 "Archivo", system-ui, sans-serif;
+  font: 300 clamp(20px, 1.6vw, 24px)/1.35 "Host Grotesk", system-ui, sans-serif;
   max-width: 36em;
 }
 
@@ -450,7 +450,7 @@
 .table td {
   padding: 10px 16px 10px 0;
   vertical-align: baseline;
-  font: 400 17px/1.4 "Archivo", system-ui, sans-serif;
+  font: 400 17px/1.4 "Host Grotesk", system-ui, sans-serif;
   border-bottom: 1px solid var(--hair);
 }
 .table td code {

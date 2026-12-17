@@ -38,7 +38,7 @@ const PH = 360;
 
 const write = (x, code) => {
   x.clearRect(0, 0, W, H);
-  x.font = '500 46px "Commit Mono", ui-monospace, Consolas, monospace';
+  x.font = '500 46px "Reddit Mono", ui-monospace, Consolas, monospace';
   x.textBaseline = "middle";
   code.split("\n").forEach((l, i) => {
     const y = 66 + i * 66;

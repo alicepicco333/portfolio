@@ -1,7 +1,7 @@
 // Small layout helpers for the maps: text width estimates and a rectangle relaxation that
 // pushes labelled points apart until nothing overlaps.
 
-// Rough advance width of a label; Archivo averages ~0.55em, Commit Mono is 0.6em.
+// Rough advance width of a label; Host Grotesk averages ~0.58em, Reddit Mono is 0.56em.
 export const textWidth = (text, px, mono = false) => text.length * px * (mono ? 0.6 : 0.55);
 
 export const overlapArea = (a, b) => {

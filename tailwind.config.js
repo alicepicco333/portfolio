@@ -37,8 +37,8 @@ module.exports = {
         olive: "rgb(var(--olive-fill) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["Archivo", "system-ui", "sans-serif"],
-        mono: ["Commit Mono", "ui-monospace", "monospace"],
+        sans: ["Host Grotesk", "system-ui", "sans-serif"],
+        mono: ["Reddit Mono", "ui-monospace", "monospace"],
       },
       gridTemplateColumns: {
         13: "repeat(13, minmax(0, 1fr))",

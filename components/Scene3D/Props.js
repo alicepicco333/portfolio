@@ -485,11 +485,11 @@ export const Folder = ({ live, hot }) => {
       ctx.lineWidth = 3;
       ctx.strokeRect(120, 150, 660, 300);
       ctx.fillStyle = "#0e0e10";
-      ctx.font = '700 60px "Archivo", sans-serif';
+      ctx.font = '700 60px "Host Grotesk", sans-serif';
       ctx.fillText("Archivio", 155, 235);
       ctx.fillText("Associazione Luki Massa", 155, 300, 590);
       ctx.fillStyle = "#1a1aff";
-      ctx.font = '500 42px "Commit Mono", monospace';
+      ctx.font = '500 42px "Reddit Mono", monospace';
       ctx.fillText("1976-2015", 155, 400);
       ctx.fillText("9,882 scans", 480, 400);
       tex.needsUpdate = true;
@@ -599,7 +599,7 @@ const GAP = -0.045;
 const NIGHTBLUE = new THREE.Color("#8c8cff");
 const makeLetters = () => {
   const P = 360;
-  const font = `600 ${P}px "Archivo", sans-serif`;
+  const font = `600 ${P}px "Host Grotesk", sans-serif`;
   const [m] = canvasTex(8, 8);
   m.font = font;
   let x = 0;
@@ -623,7 +623,7 @@ export const Name = ({ api, live }) => {
   const t = useRef(9); // the page has already shown the name, so it does not rise again
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
-    document.fonts.load('600 360px "Archivo"').then(() => {
+    document.fonts.load('600 360px "Host Grotesk"').then(() => {
       setSet(makeLetters());
       // a few frames rather than one: the new letters are only there once React has put them in
       if (api.current.kick) api.current.kick();
