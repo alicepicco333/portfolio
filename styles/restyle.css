@@ -42,6 +42,8 @@
 /* ---- metadata in mono, 16px at least ---- */
 .sc-light { font: 16px var(--mono); }
 .ob-list th, .ob-list .c-year, .ob-list .c-team, .ob-list .c-status { font: 16px var(--mono); }
+/* team and status wrap in the narrower restyle columns ("Solo and duo" ran into Status from 900 to 1080 px) */
+.ob-list .c-team, .ob-list .c-status { white-space: normal; }
 .br-foot [role="group"] button { font: 16px var(--mono); }
 .ob-label em, .sc-labels em { font: 16px var(--mono); }
 .br-page main .font-mono { font-family: var(--mono); letter-spacing: 0; text-transform: none; }
@@ -64,6 +66,9 @@
   .ob-list .c-team { width: 11%; } .ob-list .c-status { width: 11%; }
 }
 .ob-list tr.is-on td { border-bottom-color: currentColor; }
+/* while a row's picture fills the list, the header goes dark with it instead of staying a light strip above it */
+.ob-page:has(.ob-list.is-hot) .br-head { background: #0e0e10; color: #ecedf0; }
+.ob-moves .br-head { transition: background-color 260ms cubic-bezier(0.23, 1, 0.32, 1), color 260ms cubic-bezier(0.23, 1, 0.32, 1); }
 @media (max-width: 899px) {
   .ob-list td.c-title { padding-bottom: 12px; }
   .ob-filter { gap: 8px 20px; flex-wrap: wrap; } .ob-filter button { font-size: 16px; }
