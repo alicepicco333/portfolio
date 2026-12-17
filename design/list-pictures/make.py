@@ -1,6 +1,6 @@
 """The pictures behind the homepage's list, 2400 x 1500 each, from shoot.js's raw shots and the project images.
 
-    py design/list-pictures/make.py <raw folder>
+    py design/list-pictures/make.py <raw folder> [id ...]   (only those ids, when given)
 
 Nothing is enlarged with smoothing unless it is a photo, and no picture carries text that would show behind the
 titles. Line drawings on white (the folktales map, the bias matrix) are turned to white on black, since the list
@@ -11,6 +11,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 RAW = sys.argv[1]
+ONLY = sys.argv[2:]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PROJ = os.path.join(ROOT, "public", "images", "projects")
 OUT = os.path.join(ROOT, "public", "images", "list")
@@ -98,7 +99,7 @@ def mystery():
 
 
 JOBS = {
-    "18": lambda: cover(proj("18-hl.jpg")),
+    "18": lambda: cover(raw("18.png")),  # the wiring diagram: the project page's 3D model alone (shoot.js)
     "22": lambda: cover(raw("22.png")),
     "17": mystery,
     "13": barcode,
@@ -115,6 +116,8 @@ JOBS = {
     "2": lambda: cover(negative(raw("2.png"))),
 }
 for k, f in JOBS.items():
+    if ONLY and k not in ONLY:
+        continue
     im = f()
     p = os.path.join(OUT, k + ".webp")
     im.save(p, "WEBP", quality=76, method=6)

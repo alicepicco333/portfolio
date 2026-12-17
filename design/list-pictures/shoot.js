@@ -99,6 +99,17 @@ const JOBS = {
   } },
 };
 
+// Glove, Visor, Rover: the wiring diagram, the project page's own 3D model (glove, laptop and rover with every wire, taken
+// apart as the page first shows it), alone in a 1200 x 750 window at twice the pixels, on the dark theme's ground
+JOBS[18] = { url: HOME + "projects/18", dpr: 2, size: [1200, 750], dark: true, settle: 1500, run: async (p) => {
+  await p.locator("#wiring-title").scrollIntoViewIfNeeded();
+  const stage = p.locator('[aria-label^="3D model of the wiring"]');
+  await stage.locator("canvas").waitFor({ timeout: 30000 });
+  await p.addStyleTag({ content: 'header,.br-head{visibility:hidden!important}[aria-label^="3D model of the wiring"]{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:99999!important;border:0!important;margin:0!important;background:#0e0e10!important}' });
+  await wait(p, 4000);
+  await p.screenshot({ path: `${OUT}/18.png` });
+} };
+
 // Things that exist only as objects on the homepage: each drawn alone, large (?only=<id>)
 // The camera stands far back, so the scene is drawn zoomed in: k times larger, with the thing's centre (cx, cy, where it
 // stands in a 2400 x 1500 window) moved to 'at'. Real pixels, not an enlarged picture.
