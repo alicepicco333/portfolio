@@ -60,9 +60,9 @@
         }
       ],
       "middleText": "Visitors pick one of three tours (Timeline, Colonial Conquests, Geo) and choose how long and how complex the texts should be: every object has nine versions of its text for each tour, 810 in all. Each object page explains how the object left, who claims it and who holds it, with the sources for each position. An atlas traces the thirty routes on a map, and a floor plan places the objects in thirteen rooms over two floors.",
-      "highlightImage": "/images/projects/0-hl-v7.jpg",
+      "highlightImage": "/images/projects/0-hl-v8.jpg",
       "highlightLoop": {
-        "src": "/videos/0-home-loop.mp4",
+        "src": "/videos/0-home-loop-v2.mp4",
         "width": 1440,
         "height": 900
       },
