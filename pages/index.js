@@ -45,7 +45,7 @@ const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} cla
 // x, y: centre, in % of the stage; w: width in % of the stage
 const THINGS = [
   { id: "18", x: 66, y: 72, w: 24, pic: "car" },
-  { id: "20", x: 44, y: 42, w: 14, phone: true },
+  { id: "20", x: 44, y: 42, w: 14, pic: "unobravo" },
   { id: "0", x: 90, y: 40, w: 11, pic: "bronze" },
   { id: "12", x: 24, y: 72, w: 17, pic: "memes" },
   { id: "11", x: 11, y: 36, w: 14, pic: "tag" },

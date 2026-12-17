@@ -168,7 +168,7 @@ const EVERY = [
   { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
   { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
-  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0.15, 1.75], B: Respiro },
+  { id: "20", p: [-0.82, -0.65], r: 0.06, s: 0.72, foot: [0, 1.05], B: Respiro },
   { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
   { id: "12", p: [-2.05, 2.1], r: 0.16, s: 0.48, foot: [0, 0.5], B: Memes },
