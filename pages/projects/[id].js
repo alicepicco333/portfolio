@@ -9,6 +9,7 @@ import CaseStudy from "../../components/CaseStudy";
 import BigText from "../../components/BigText";
 import Embed from "../../components/Embed";
 import { TryIt, Clip } from "../../components/Prototype";
+import LoopImage from "../../components/LoopImage";
 import Deck from "../../components/Deck";
 import PlateSections from "../../components/PlateSections";
 import WiringBreakdown from "../../components/WiringBreakdown";
@@ -119,7 +120,11 @@ export default function ProjectPage({ project, next }) {
         {p.tryIt && <TryIt data={p.tryIt} title={p.title} first />}
         {!p.tryIt && p.highlightImage && (
           <figure className="pj-wide">
-            <img src={withBase(p.highlightImage)} alt={p.highlightCaption || p.title} fetchpriority="high" />
+            {p.highlightLoop ? (
+              <LoopImage src={p.highlightImage} loop={p.highlightLoop} alt={p.highlightCaption || p.title} />
+            ) : (
+              <img src={withBase(p.highlightImage)} alt={p.highlightCaption || p.title} fetchpriority="high" />
+            )}
             {p.highlightCaption && <figcaption>{p.highlightCaption}</figcaption>}
           </figure>
         )}
