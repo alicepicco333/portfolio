@@ -17,7 +17,7 @@ import s from "./graph.module.css";
 // A click pins a practice, and a second click unpins it.
 
 // max: wide enough for the longest name on one line (Collective Decision Making in Shared Spaces, about 365px)
-const LEAF = { font: '500 18px "Host Grotesk", sans-serif', max: 380, line: 22, padY: 4 };
+const LEAF = { font: '500 18px "Inter Tight", sans-serif', max: 380, line: 22, padY: 4 };
 const cx = (...c) => c.filter(Boolean).join(" ");
 const SIDE = { right: s.right, left: s.left, above: s.above, below: s.below };
 

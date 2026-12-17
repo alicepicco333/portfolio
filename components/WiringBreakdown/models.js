@@ -381,19 +381,19 @@ const Screen = ({ dark }) => {
         x.lineWidth = on ? 6 : 2;
         x.strokeRect(left, 96, 436, 300);
         x.fillStyle = on ? "#d5d6db" : "#92929c";
-        x.font = '500 34px "Reddit Mono", ui-monospace, monospace';
+        x.font = '500 34px "JetBrains Mono", ui-monospace, monospace';
         x.fillText(on ? `${name}  ACTIVE` : name, left, 72);
       });
       x.fillStyle = "#d5d6db";
-      x.font = '500 40px "Reddit Mono", ui-monospace, monospace';
+      x.font = '500 40px "JetBrains Mono", ui-monospace, monospace';
       x.fillText("M,200,200", 56, 476);
       x.fillStyle = "#92929c";
-      x.font = '400 32px "Reddit Mono", ui-monospace, monospace';
+      x.font = '400 32px "JetBrains Mono", ui-monospace, monospace';
       x.fillText("FSR=0   BT CONNECTED", 56, 532);
       tex.needsUpdate = true;
     };
     paint();
-    if (document.fonts) document.fonts.load('500 34px "Reddit Mono"').then(paint, () => {});
+    if (document.fonts) document.fonts.load('500 34px "JetBrains Mono"').then(paint, () => {});
   }, [tex, dark]);
   useEffect(() => () => tex.dispose(), [tex]);
   return (
