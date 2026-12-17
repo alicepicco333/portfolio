@@ -100,8 +100,17 @@ const JOBS = {
 };
 
 // Glove, Visor, Rover: the wiring diagram, the project page's own 3D model (glove, laptop and rover with every wire, taken
-// apart as the page first shows it), alone in a 1200 x 750 window at twice the pixels, on the dark theme's ground
-JOBS[18] = { url: HOME + "projects/18", dpr: 2, size: [1200, 750], dark: true, settle: 1500, run: async (p) => {
+// apart as the page first shows it), alone in a 1200 x 750 window at twice the pixels, on the dark theme's ground. The
+// laptop's screen is left blank: its camera labels would read as text in the list behind the titles. Its canvas
+// (1024 x 640, the only 2D canvas on the page) keeps only its dark fill.
+JOBS[18] = { url: HOME + "projects/18", dpr: 2, size: [1200, 750], dark: true, settle: 1500, init: () => {
+  const C = CanvasRenderingContext2D.prototype;
+  const screen = (x) => x.canvas.width === 1024 && x.canvas.height === 640;
+  const [fillText, strokeRect, fillRect] = [C.fillText, C.strokeRect, C.fillRect];
+  C.fillText = function (...a) { if (!screen(this)) fillText.apply(this, a); };
+  C.strokeRect = function (...a) { if (!screen(this)) strokeRect.apply(this, a); };
+  C.fillRect = function (x, y, w, h) { if (!screen(this) || (w === 1024 && h === 640)) fillRect.call(this, x, y, w, h); };
+}, run: async (p) => {
   await p.locator("#wiring-title").scrollIntoViewIfNeeded();
   const stage = p.locator('[aria-label^="3D model of the wiring"]');
   await stage.locator("canvas").waitFor({ timeout: 30000 });
