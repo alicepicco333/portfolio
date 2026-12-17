@@ -8,7 +8,10 @@
 // from the old `main`), each served locally from .tmp-iter/ (see .tmp-iter/serve.sh; the template runs with
 // `npx next start -p 3025` in .tmp-iter/src-main). Nothing is fetched from the live site.
 //
-//   node design/showreel/iterations.js design/showreel/out [--stills 0.5,1.5] [--only 2023,main] [--final <url>]
+//   node design/showreel/iterations.js design/showreel/out [--stills 0.5,1.5] [--only 2023,main] [--final <url>] [--join]
+//     [--refilm final]
+// --join  only joins the pieces already filmed in .tmp-iter/seg (same list and --final as when they were filmed)
+// --refilm final  films only those pieces again (e.g. the final, after the site changed) and joins them with the rest
 //
 // --final <url>  adds the last segment, THE FINAL PRODUCT: the restyled site (e.g. http://127.0.0.1:3005/), filmed
 //                like the current table and dissolved in after it. Without it the reel ends on the current live site.
@@ -23,6 +26,8 @@ const opt = (k) => (args.indexOf(k) >= 0 ? args[args.indexOf(k) + 1] : null);
 const stills = opt("--stills") ? opt("--stills").split(",").map(Number) : null;
 const only = opt("--only") ? opt("--only").split(",") : null;
 const FINAL = opt("--final");
+const JOIN = args.includes("--join");
+const REFILM = opt("--refilm") ? opt("--refilm").split(",") : null;
 const TMP = path.resolve(".tmp-iter/seg");
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(TMP, { recursive: true });
@@ -37,8 +42,9 @@ const tidy = `(() => {
     if (el.tagName === "A" && /^mailto:/.test(el.getAttribute("href") || "") && mail.test(el.textContent)) el.style.visibility = "hidden";
   }
 })()`;
-// (nextjs-portal: the badge `next dev` puts on the page, for --final on the dev server)
-const CSS = "nextjs-portal{display:none!important}*{cursor:none!important}.custom-cursor,[class*=cursor__],[class*=Cursor],#cursor{display:none!important}";
+// (nextjs-portal: the badge `next dev` puts on the page. sc-reset: "Put everything back", which shows up after the drag at
+// the right edge, where the push-in cuts it)
+const CSS = "nextjs-portal{display:none!important}*{cursor:none!important}.custom-cursor,[class*=cursor__],[class*=Cursor],#cursor{display:none!important}.sc-reset{opacity:0!important}";
 // the centre of the first element whose own text is exactly `t` (optionally inside a box of the viewport)
 const find = (p, t, box = [0, 0, 1440, 1800]) =>
   p.evaluate(([t, b]) => {
@@ -63,9 +69,9 @@ const VERSIONS = [
   { key: "dec1195", url: "http://127.0.0.1:3018/react-portfolio-template/", secs: 2.0, a: WIDE, b: { cx: 680, cy: 860, w: 1300 }, to: ["Creative coding"] },
   { key: "f8eb077", url: "http://127.0.0.1:3019/react-portfolio-template/", secs: 2.0, a: WIDE, b: { cx: 680, cy: 830, w: 1300 }, to: ["Interaction design"] },
   { key: "0403dad", url: "http://127.0.0.1:3011/portfolio/", secs: 2.0, a: WIDE, b: { cx: 680, cy: 990, w: 1300 }, to: ["Live coding"] },
-  { key: "f9fa720", url: "http://127.0.0.1:3020/portfolio/", secs: 3.4, a: WIDE, b: { cx: 720, cy: 960, w: 1330 }, to: ["Teigetje & Woelrat"], three: true, drag: true },
+  { key: "f9fa720", url: "http://127.0.0.1:3020/portfolio/", secs: 3.4, a: WIDE, b: { cx: 720, cy: 880, w: 1330 }, to: ["Teigetje & Woelrat"], three: true, drag: true },
   // THE FINAL PRODUCT: the restyled site, added with --final <url>
-  ...(FINAL ? [{ key: "final", url: FINAL, secs: 3.6, a: WIDE, b: { cx: 720, cy: 930, w: 1300 }, to: ["Teigetje & Woelrat"], three: true, fade: 0.6, drag: true }] : []),
+  ...(FINAL ? [{ key: "final", url: FINAL, secs: 3.6, a: WIDE, b: { cx: 720, cy: 880, w: 1300 }, to: ["Teigetje & Woelrat"], three: true, fade: 0.6, drag: true }] : []),
 ];
 const LIST = VERSIONS.filter((v) => !only || only.includes(v.key));
 
@@ -86,8 +92,17 @@ const toPic = (q, c) => ((b) => ({ fx: (q.x - b.x) / b.w, fy: (q.y - b.y) / b.h 
   let at = START;
   const files = [];
   for (const [i, v] of LIST.entries()) {
+    // --join: the pieces are already filmed, only put them together again; --refilm: only these are filmed again
+    if (JOIN || (REFILM && !REFILM.includes(v.key))) {
+      const secs = v.secs + (LIST[i + 1]?.fade || 0);
+      files.push({ file: path.join(TMP, `${String(i).padStart(2, "0")}-${v.key}.mp4`), secs, fade: LIST[i + 1]?.fade || 0 });
+      // where the cursor left the picture, for the next one (known without the page only after a drag, which ends on
+      // the floor; otherwise it stays where it was)
+      if (v.drag) at = toPic({ x: 700, y: 1440 }, fit(v.b, v.vp || [1440, 1800]));
+      continue;
+    }
     const vp = v.vp || [1440, 1800];
-    const s = await open({ url: v.url, w: vp[0], h: vp[1], hour: "14:00", ready: v.three ? scene : null });
+    const s = await open({ url: v.url, w: vp[0], h: vp[1], hour: "13:00", ready: v.three ? scene : null });
     await s.p.addStyleTag({ content: CSS });
     await s.p.evaluate(tidy);
     await s.p.waitForTimeout(v.three ? 5000 : 2500);
@@ -122,17 +137,18 @@ const toPic = (q, c) => ((b) => ({ fx: (q.x - b.x) / b.w, fy: (q.y - b.y) / b.h 
   if (stills) return;
   // join: hard cuts, except where the next version dissolves in
   const inputs = files.flatMap((f) => ["-i", f.file]);
-  let chain = "";
-  let cur = "[0:v]";
+  // every piece on the same clock first: xfade refuses two inputs whose time bases differ (a concat's and a file's)
+  let chain = files.map((_, k) => `[${k}:v]fps=30,setpts=PTS-STARTPTS,settb=AVTB[s${k}];`).join("");
+  let cur = "[s0]";
   let len = files[0].secs;
   for (let k = 1; k < files.length; k++) {
     const prev = files[k - 1];
     const o = `[v${k}]`;
     if (prev.fade) {
-      chain += `${cur}[${k}:v]xfade=transition=fade:duration=${prev.fade}:offset=${(len - prev.fade).toFixed(3)}${o};`;
+      chain += `${cur}[s${k}]xfade=transition=fade:duration=${prev.fade}:offset=${(len - prev.fade).toFixed(3)}${o};`;
       len += files[k].secs - prev.fade;
     } else {
-      chain += `${cur}[${k}:v]concat=n=2:v=1:a=0${o};`;
+      chain += `${cur}[s${k}]concat=n=2:v=1:a=0,settb=AVTB${o};`;
       len += files[k].secs;
     }
     cur = o;

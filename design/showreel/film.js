@@ -1,5 +1,6 @@
 // Films the portfolio frame by frame: the page gets a clock that only moves when told to, so every frame is exact however
-// long it takes to draw. 60 pictures a second are taken and mixed in pairs to 30, which gives real motion blur.
+// long it takes to draw. 30 x SUB pictures a second are taken (SUB=4 by default: 120) and each SUB are mixed into one of
+// the 30, which gives real motion blur; with only 2 a fast pan showed as two sharp copies instead of a blur.
 // The camera is a 4:5 window on the page (cx, cy, w in page pixels). The 3D scene is drawn anew for that window, so a
 // close-up is as sharp as the wide shot; text is redrawn at its size by the browser.
 // Runs on a local copy of the built site (see reels.js); nothing is sent anywhere.
@@ -10,11 +11,29 @@ const EXE = "C:/Users/awlic/AppData/Local/ms-playwright/chromium-1243/chrome-win
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 const OUT_W = 1080;
 const OUT_H = 1350;
-const FPS = 60;
+const SUB = Math.max(1, Math.round(+process.env.SUB || 4));
+const FPS = 30 * SUB;
 
 // runs in the page before anything else
-const clock = (hour) => {
+const clock = ([hour, dpr]) => {
   const R = { raf: requestAnimationFrame.bind(window), now: performance.now.bind(performance), st: setTimeout.bind(window), D: Date };
+  // the scene hands over its renderer (see open). It keeps the filming resolution: the room lowers its own when frames
+  // come slowly, and frames always come slowly while filming
+  Object.defineProperty(window, "__gl", {
+    configurable: true,
+    get: () => window.__glr,
+    set: (g) => {
+      window.__glr = g;
+      const sp = g.setPixelRatio.bind(g);
+      g.setPixelRatio = () => sp(dpr);
+      // what it last drew, so the camera's window can be drawn even when the room is at rest
+      const r0 = g.render.bind(g);
+      g.render = (sc, cam) => {
+        if (g.getRenderTarget() === null && cam.isPerspectiveCamera) window.__glLast = [sc, cam];
+        return r0(sc, cam);
+      };
+    },
+  });
   let now = 0;
   let frozen = false;
   let id = 1;
@@ -117,6 +136,8 @@ const clock = (hour) => {
     },
     step: async (dt) => {
       due(dt);
+      // the room draws only while something happens; when only the camera's window has moved, it is drawn again here
+      window.__film.redraw?.();
       hold(dt);
       for (const v of vids) {
         if (!v.__on) continue;
@@ -144,6 +165,7 @@ const clock = (hour) => {
       await new Promise((r) => R.st(r, 0));
     },
     real: R,
+    vids,
   };
 };
 
@@ -161,7 +183,8 @@ const stageHands = () => {
   F.lens = (win) => {
     F.win = win;
     const gl = window.__gl;
-    if (!gl) return;
+    // (no room on this page, or it has been left)
+    if (!gl || !gl.domElement.isConnected) return;
     const el = gl.domElement;
     if (!F.glass || F.glass.__of !== el) {
       const g = document.createElement("canvas");
@@ -174,6 +197,7 @@ const stageHands = () => {
       F.glass = g;
       const render = gl.render.bind(gl);
       const x = g.getContext("2d");
+      const key = (b) => (b ? `${b.x.toFixed(2)},${b.y.toFixed(2)},${b.w.toFixed(2)}` : "");
       gl.render = (scene, cam) => {
         const b = F.win;
         const main = gl.getRenderTarget() === null && cam.isPerspectiveCamera;
@@ -183,7 +207,16 @@ const stageHands = () => {
           cam.clearViewOffset();
           x.clearRect(0, 0, g.width, g.height);
           x.drawImage(el, 0, 0, g.width, g.height);
+          F.last = [scene, cam, key(b)];
         }
+      };
+      F.redraw = () => {
+        const last = F.last || (window.__glLast && [...window.__glLast, ""]);
+        if (!last || !el.isConnected || last[2] === key(F.win)) return;
+        const sm = gl.shadowMap.needsUpdate;
+        gl.shadowMap.needsUpdate = false;
+        gl.render(last[0], last[1]);
+        gl.shadowMap.needsUpdate = sm;
       };
     }
     Object.assign(F.glass.style, { left: `${win.x}px`, top: `${win.y}px`, width: `${win.w}px`, height: `${win.h}px` });
@@ -212,19 +245,58 @@ const track = (keys) => (t) => {
 };
 
 // opens a page ready to be filmed
-const open = async ({ url, w = 1440, h = 1800, dpr = 1.5, hour = "14:00", theme = "light", ready, holdAt }) => {
+// hour: Amsterdam time on the page's clock (13:00 is full daylight in the room). init: more scripts to run first.
+const open = async ({ url, w = 1440, h = 1800, dpr = 1.5, hour = "13:00", theme = "light", ready, holdAt, init = [] }) => {
   const b = await chromium.launch({ executablePath: EXE, args: ["--ignore-gpu-blocklist", "--disable-gpu-vsync", "--disable-background-timer-throttling"] });
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, colorScheme: theme });
-  await ctx.addInitScript(clock, hour);
+  // nothing leaves this computer. The scarf's woven label asks Google Fonts for EB Garamond: it gets the Garamond that
+  // comes with Windows instead (without it the label falls back to Georgia)
+  await ctx.route(
+    (u) => !/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(u.href),
+    (r) =>
+      /fonts\.googleapis\.com\/css2\?family=EB\+Garamond/.test(r.request().url())
+        ? r.fulfill({ status: 200, contentType: "text/css", body: "@font-face{font-family:'EB Garamond';font-weight:500;src:local('Garamond')}" })
+        : r.abort()
+  );
+  // clips are moved along by seeking, picture by picture, and a browser can only seek in a file whose server answers
+  // byte ranges; a plain static server (python -m http.server) does not, so the clips stood still on their first
+  // picture. The file is read once and its ranges are answered here.
+  const media = new Map();
+  await ctx.route(/^https?:\/\/(127\.0\.0\.1|localhost)[:/][^?#]*\.(mp4|webm|m4v)(\?|#|$)/i, async (r) => {
+    const u = r.request().url();
+    if (!media.has(u)) {
+      try {
+        let res = null;
+        for (let k = 0; k < 6 && !res; k++) res = await fetch(u).catch(() => new Promise((ok) => setTimeout(ok, 120 * (k + 1))).then(() => null));
+        if (!res || !res.ok) throw new Error(res ? res.status : "refused");
+        media.set(u, { body: Buffer.from(await res.arrayBuffer()), type: res.headers.get("content-type") || "video/mp4" });
+      } catch (e) {
+        // (a file that is not there, or a server that is not up: the browser asks as it would have)
+        return r.continue().catch(() => {});
+      }
+    }
+    const { body, type } = media.get(u);
+    const m = /bytes=(\d*)-(\d*)/.exec(r.request().headers().range || "");
+    if (!m) return r.fulfill({ status: 200, headers: { "content-type": type, "accept-ranges": "bytes", "content-length": String(body.length) }, body });
+    const a = m[1] === "" ? Math.max(0, body.length - +m[2]) : +m[1];
+    const z = m[1] !== "" && m[2] !== "" ? Math.min(+m[2], body.length - 1) : body.length - 1;
+    return r.fulfill({ status: 206, headers: { "content-type": type, "accept-ranges": "bytes", "content-range": `bytes ${a}-${z}/${body.length}`, "content-length": String(z - a + 1) }, body: body.subarray(a, z + 1) });
+  });
+  await ctx.addInitScript(clock, [hour, dpr]);
+  for (const s of init) await ctx.addInitScript(s);
   // stop the clock the moment this comes true, to film what happens right after
   if (holdAt) await ctx.addInitScript(`(() => { const ok = ${holdAt}; const look = () => (ok() ? window.__film.freeze() : window.__film.real.st(look, 4)); look(); })()`);
   const p = await ctx.newPage();
   p.on("pageerror", (e) => console.log("   page:", e.message.slice(0, 160)));
   // the scene hands over its renderer, at full resolution and with finer shadows
   await p.route(/_next\/static\/chunks\/.*\.js/, async (r) => {
-    const res = await r.fetch();
+    // a plain static server turns connections away when many come at once (python's keeps 5 waiting): ask again
+    let res = null;
+    for (let k = 0; k < 8 && !res; k++) res = await r.fetch().catch(() => new Promise((ok) => setTimeout(ok, 120 * (k + 1))).then(() => null));
+    if (!res) return r.continue().catch(() => {});
     let s = await res.text();
-    s = s.replace(/(\w+)\.debug\.checkShaderErrors=/, "window.__gl=$1,$1.debug.checkShaderErrors=").replace(/\[1,1\.5\]/g, `[${dpr},${dpr}]`).replace(/"shadow-mapSize":\[1024,1024\]/, '"shadow-mapSize":[4096,4096]');
+    // (and draws every picture: it skips any that comes sooner than 13 ms after the last, as 120 a second do)
+    s = s.replace(/<\((\w+)\?13:30\)/, "<($1?4:30)").replace(/(\w+)\.debug\.checkShaderErrors=/, "window.__gl=$1,$1.debug.checkShaderErrors=").replace(/\[1,1\.5\]/g, `[${dpr},${dpr}]`).replace(/"shadow-mapSize":\[1024,1024\]/, '"shadow-mapSize":[4096,4096]');
     await r.fulfill({ response: res, body: s });
   });
   await p.goto(url, { waitUntil: "load" });
@@ -252,8 +324,10 @@ const settle = async (s, secs, win) => {
   }
 };
 
-// films `secs` seconds: cam and cur are tracks; on = [[time, (page) => ...]] are things to do once
-const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills, from = 0 }) => {
+// films `secs` seconds: cam and cur are tracks; on = [[time, (page) => ...]] are things to do once.
+// after(page, t): called once the picture is drawn, before it is taken; if it returns true the camera is asked again
+// (for a cut that has to land on the very picture where the page changes)
+const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, after, stills, from = 0 }) => {
   const { p, cdp, w: W, h: H, dpr } = s;
   const write = !stills;
   let ff = null;
@@ -261,7 +335,7 @@ const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills
     // pairs of pictures mixed into one; a silent sound track, since some upload screens ask for one.
     // -reinit_filter 0: Chrome puts a colour profile on some pictures and not on others; without it ffmpeg rebuilds the
     // filters at every change and loses pictures (clips came out at 10-15 a second instead of 30)
-    const a = ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-reinit_filter", "0", "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-vf", `scale=${OUT_W}:${OUT_H}:flags=lanczos:in_range=full:out_range=tv,tmix=frames=2:weights='1 1',fps=30:round=down,format=yuv420p`, "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "15", "-maxrate", "18M", "-bufsize", "24M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", file];
+    const a = ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-reinit_filter", "0", "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-vf", `scale=${OUT_W}:${OUT_H}:flags=lanczos:in_range=full:out_range=tv,tmix=frames=${SUB}:weights='${Array(SUB).fill(1).join(" ")}',fps=30:round=down,format=yuv420p`, "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "15", "-maxrate", "18M", "-bufsize", "24M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", file];
     ff = spawn(FFMPEG, a, { stdio: ["pipe", "inherit", "inherit"] });
   }
   await p.evaluate(() => window.__film.freeze());
@@ -270,12 +344,15 @@ const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills
   let held = false;
   const n = Math.round(secs * FPS);
   const t0 = Date.now();
+  const frame = (c) => {
+    const v = { w: c.w, h: (c.w * OUT_H) / OUT_W };
+    v.x = c.cx - v.w / 2;
+    v.y = c.cy - v.h / 2;
+    return v;
+  };
   for (let i = 0; i < n; i++) {
     const t = from + i / FPS;
-    const c = cam(t);
-    const win = { w: c.w, h: (c.w * OUT_H) / OUT_W };
-    win.x = c.cx - win.w / 2;
-    win.y = c.cy - win.h / 2;
+    let win = frame(cam(t));
     while (todo.length && todo[0][0] <= t) await todo.shift()[1](p, s);
     let sy = 0;
     if (cur) {
@@ -290,6 +367,10 @@ const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills
     }
     if (each) await each(p, t);
     await tick(p, win);
+    if (after && (await after(p, t))) {
+      win = frame(cam(t));
+      if (each) await each(p, t);
+    }
     sy = await p.evaluate(() => window.scrollY);
     const pick = stills ? stills.find((x) => Math.abs(x - t) < 0.5 / FPS) !== undefined : true;
     if (!pick) continue;
@@ -297,7 +378,7 @@ const shoot = async (s, { file, secs, cam, cur, down = [], on = [], each, stills
     const buf = Buffer.from(data, "base64");
     if (stills) fs.writeFileSync(`${file}-${t.toFixed(1).padStart(4, "0")}.jpg`, buf);
     else if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-    if (write && i % 120 === 0) console.log(`   ${t.toFixed(1)} s, ${(((Date.now() - t0) / (i + 1)) | 0)} ms a picture`);
+    if (write && i % (FPS * 2) === 0) console.log(`   ${t.toFixed(1)} s, ${(((Date.now() - t0) / (i + 1)) | 0)} ms a picture`);
   }
   if (ff) {
     ff.stdin.end();
