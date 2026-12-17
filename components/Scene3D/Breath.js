@@ -5,8 +5,8 @@ import { withBase } from "../../utils";
 import { ease, faceGeo, roundRect, useTex } from "./Props";
 
 // Unobravo: the redesign's breathing exercise, Respiro 4-7-8, as a thing on the table. The Medita mark (two petals
-// and a dot) in soft matte plastic: it fills for 4 seconds, holds for 7, empties for 8. The dot rests between the
-// petals and rises and sinks with them. The phone lies in front of it on the same exercise, in step with it.
+// and a dot) as thin matte plates: it fills for 4 seconds, holds for 7, empties for 8, and the dot above it lifts as
+// it fills. The phone lies in front of it on the same exercise, in step with it.
 const IN = 4;
 const HOLD = 7;
 const OUT = 8;
@@ -119,116 +119,85 @@ const PETAL = [
 // the dot: its centre above the base and its radius, in the same units
 const DOT_AT = 1.3875;
 const DOT_R = 0.0878;
-// the mark's tones: coral left, tan right, the overlap where they cross, the dot in the app's brighter orange
-const CORAL = "#e59570";
-const TAN = "#dcb093";
-const LENS = "#d2724a";
-const DOT = "#de6b3e";
+// the mark's tones, as in the app: coral left, a paler sand right, the darker overlap where the left petal crosses
+// the right one, and the dot in the app's brighter orange
+const CORAL = "#f59a72";
+const SAND = "#ebcdb6";
+const LENS = "#d2683f";
+const DOT = "#ec7243";
 
 const MH = 1.16; // the petals' height on the table
-const DEEP = 0.34; // the piece's depth
-const ROUND = 0.055; // its round edge
-// breathing in it grows across and up from its base, and the dot lifts by its own width: at full breath the mark is
-// whole, with the dot where the app has it
+// each petal is a thin plate cut to its own outline, the left one standing in front of the right with a gap
+// between them, so both outlines show where they cross
+const PLATE = 0.08;
+const EDGE = 0.014;
+const GAP = 0.07;
+const Z = (PLATE + GAP) / 2;
+// breathing in, the mark grows across and up from its base and the dot lifts by its own width: at full breath the
+// mark is whole, with the dot where the app has it
 const GROW = 0.045;
-const SWELL = 0.06;
 const LIFT = DOT_R * 2;
+// at night (and in the dark theme) the plates take more of the sky's light, so away from the torch they stay coral
+// and sand instead of going brown
+const NIGHT_LIFT = 4;
 
-// where a ray from o leaves a closed outline
-const reach = (poly, o, dx, dy) => {
-  let far = 0;
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    const ex = b[0] - a[0];
-    const ey = b[1] - a[1];
-    const den = dx * ey - dy * ex;
-    if (Math.abs(den) > 1e-12) {
-      const ax = a[0] - o[0];
-      const ay = a[1] - o[1];
-      const t = (ax * ey - ay * ex) / den;
-      const u = (ax * dy - ay * dx) / den;
-      if (u >= 0 && u <= 1 && t > far) far = t;
-    }
-  }
-  return far;
+// a flat plate of an outline, with a small edge, standing on a foot cut flat; uv is where each point falls in a
+// picture of the mark, straight through, so the edges take the colour of the face next to them
+const plate = (poly, F) => {
+  const shape = new THREE.Shape(poly.map(([x, y]) => new THREE.Vector2(x, y)));
+  const core = PLATE - 2 * EDGE;
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: core, bevelEnabled: true, bevelThickness: EDGE, bevelSize: EDGE, bevelOffset: -EDGE, bevelSegments: 3, curveSegments: 1 }).translate(0, 0, -core / 2);
+  const p = geo.attributes.position;
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - F[0]) / F[2], (p.getY(i) - F[1]) / F[3]);
+  const sink = 0.02;
+  for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, p.getY(i) - sink));
+  geo.computeVertexNormals();
+  return geo;
 };
 
-// one piece: the outline of both petals together, extruded with a round edge, standing on a flat foot. A small
-// picture of the three tones is laid on it straight through, so each petal's face and edge has its colour and the
-// overlap is the darker lens
 const useMark = () =>
   useMemo(() => {
     const L = PETAL.map(([x, y]) => [x * MH, y * MH]);
     const R = L.map(([x, y]) => [-x, y]).reverse();
-    const o = [0, 0.45 * MH];
-    const shape = new THREE.Shape();
-    const N = 240;
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const dx = Math.cos(a);
-      const dy = Math.sin(a);
-      // a soft maximum: the notch between the petals is rounded just enough for the edge to follow it
-      const r = (reach(L, o, dx, dy) ** 16 + reach(R, o, dx, dy) ** 16) ** (1 / 16);
-      if (i) shape.lineTo(o[0] + dx * r, o[1] + dy * r);
-      else shape.moveTo(o[0] + dx * r, o[1] + dy * r);
-    }
-    shape.closePath();
-    const core = DEEP - 2 * ROUND;
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: core, bevelEnabled: true, bevelThickness: ROUND, bevelSize: ROUND, bevelOffset: -ROUND, bevelSegments: 7, curveSegments: 1 }).translate(0, 0, -core / 2);
-    // the foot: sunk a little and cut flat
-    geo.computeBoundingBox();
-    const sink = geo.boundingBox.min.y - 0.015;
-    const p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, p.getY(i) - sink));
-    // the picture's frame, in the mark's own units
+    // the picture for the front plate: coral, and the lens where it lies over the right petal
     const F = [-0.62 * MH, -0.06 * MH, 1.24 * MH, 1.14 * MH];
-    const uv = geo.attributes.uv;
-    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - F[0]) / F[2], (p.getY(i) + sink - F[1]) / F[3]);
-    geo.computeVertexNormals();
     const c = document.createElement("canvas");
-    c.width = 512;
-    c.height = Math.round((512 * F[3]) / F[2]);
+    c.width = 1024;
+    c.height = Math.round((1024 * F[3]) / F[2]);
     const x = c.getContext("2d");
-    const path = (poly) => {
-      const q = new Path2D();
-      poly.forEach(([px, py], i) => q[i ? "lineTo" : "moveTo"](((px - F[0]) / F[2]) * c.width, (1 - (py - F[1]) / F[3]) * c.height));
-      q.closePath();
-      return q;
-    };
-    const left = path(L);
-    const right = path(R);
-    x.lineWidth = 14;
-    x.lineJoin = "round";
-    [[right, TAN], [left, CORAL]].forEach(([q, col]) => {
-      x.fillStyle = col;
-      x.strokeStyle = col;
-      x.fill(q);
-      x.stroke(q);
-    });
-    x.fillStyle = TAN;
-    x.fill(right);
-    x.save();
-    x.clip(right);
+    const q = new Path2D();
+    R.forEach(([px, py], i) => q[i ? "lineTo" : "moveTo"](((px - F[0]) / F[2]) * c.width, (1 - (py - F[1]) / F[3]) * c.height));
+    q.closePath();
+    x.fillStyle = CORAL;
+    x.fillRect(0, 0, c.width, c.height);
     x.fillStyle = LENS;
-    x.fill(left);
-    x.restore();
+    x.fill(q);
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
-    // the dot: a thick coin with the same round edge, in the same plane
-    const disc = new THREE.Shape(Array.from({ length: 48 }, (_, i) => new THREE.Vector2(Math.cos((i / 48) * Math.PI * 2) * DOT_R * MH, Math.sin((i / 48) * Math.PI * 2) * DOT_R * MH)));
-    const coin = new THREE.ExtrudeGeometry(disc, { depth: DEEP * 0.4, bevelEnabled: true, bevelThickness: DOT_R * MH * 0.55, bevelSize: DOT_R * MH * 0.55, bevelOffset: -DOT_R * MH * 0.55, bevelSegments: 7, curveSegments: 40 }).translate(0, 0, -DEEP * 0.2);
-    return { geo, tex, coin };
+    // the dot: a flat coin, as thick as the plates
+    const r = DOT_R * MH;
+    const disc = new THREE.Shape(Array.from({ length: 48 }, (_, i) => new THREE.Vector2(Math.cos((i / 48) * Math.PI * 2) * r, Math.sin((i / 48) * Math.PI * 2) * r)));
+    const core = PLATE - 2 * EDGE;
+    const coin = new THREE.ExtrudeGeometry(disc, { depth: core, bevelEnabled: true, bevelThickness: EDGE, bevelSize: EDGE, bevelOffset: -EDGE, bevelSegments: 3, curveSegments: 1 }).translate(0, 0, -core / 2);
+    return { front: plate(L, F), back: plate(R, F), tex, coin };
   }, []);
 
-// matte. Under the night torch a light colour would burn to white: past full brightness it keeps its hue instead
+// matte. Under the night torch a light colour would burn to white: past full brightness it keeps its hue instead.
+// lift scales the light it gets from the sky
 const matte = (opts) => {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.86, ...opts });
+  m.userData.lift = { value: 1 };
   m.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", "outgoingLight /= max(1.0, max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)));\n#include <opaque_fragment>");
+    sh.uniforms.lift = m.userData.lift;
+    sh.fragmentShader =
+      "uniform float lift;\n" +
+      sh.fragmentShader
+        .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\nreflectedLight.indirectDiffuse *= lift;")
+        .replace("#include <opaque_fragment>", "outgoingLight /= max(1.0, max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)));\n#include <opaque_fragment>");
   };
-  m.customProgramCacheKey = () => "keep-hue";
+  m.customProgramCacheKey = () => "keep-hue-lift";
   return m;
 };
 
@@ -238,8 +207,9 @@ const PH_W = (PH_H * 720) / 1556;
 
 export const Respiro = ({ live, hot, api }) => {
   const [clip, ctl] = useBreathClip(live, hot, api);
-  const { geo, tex, coin } = useMark();
-  const mats = useMemo(() => [matte({ map: tex }), matte({ color: DOT })], [tex]);
+  const { front, back, tex, coin } = useMark();
+  // front plate, back plate, dot
+  const mats = useMemo(() => [matte({ map: tex }), matte({ color: SAND }), matte({ color: DOT })], [tex]);
   const g = useRef();
   const body = useRef();
   const dot = useRef();
@@ -253,26 +223,29 @@ export const Respiro = ({ live, hot, api }) => {
   );
   useEffect(
     () => () => {
-      [geo, coin, tex, phone, screen, ...mats].forEach((x) => x.dispose());
+      [front, back, coin, tex, phone, screen, ...mats].forEach((x) => x.dispose());
     },
-    [geo, coin, tex, mats, phone, screen]
+    [front, back, coin, tex, mats, phone, screen]
   );
   useFrame((_, dt) => {
     if (live) t.current = (t.current + dt) % CYCLE;
     const c = live ? t.current : START;
     const k = fill(c);
     const sx = 1 + GROW * (2 * k - 1);
-    body.current.scale.set(sx, sx, 1 + SWELL * (2 * k - 1));
+    body.current.scale.set(sx, sx, 1);
     dot.current.position.y = (DOT_AT - LIFT * (1 - k)) * MH;
-    // pointed at, it turns a little, to show it is a solid thing
+    const lift = 1 + NIGHT_LIFT * api.current.nightNow;
+    mats.forEach((m) => (m.userData.lift.value = lift));
+    // pointed at, it turns a little, and the two plates show
     g.current.rotation.y = ease(g.current.rotation.y, hot && live ? 0.45 : 0, live ? dt : 1, 4);
     if (ctl.current) ctl.current.steer(c);
   });
   return (
     <group ref={g}>
       <group ref={body}>
-        <mesh geometry={geo} material={mats[0]} castShadow receiveShadow />
-        <mesh ref={dot} geometry={coin} material={mats[1]} position={[0, (DOT_AT - LIFT / 2) * MH, 0]} castShadow receiveShadow />
+        <mesh geometry={front} material={mats[0]} position={[0, 0, Z]} castShadow receiveShadow />
+        <mesh geometry={back} material={mats[1]} position={[0, 0, -Z]} castShadow receiveShadow />
+        <mesh ref={dot} geometry={coin} material={mats[2]} position={[0, (DOT_AT - LIFT / 2) * MH, 0]} castShadow receiveShadow />
       </group>
       <group position={[0.1, 0.062, 0.84]} rotation={[-Math.PI / 2, 0, 0.22]}>
         <mesh geometry={phone} castShadow receiveShadow>
