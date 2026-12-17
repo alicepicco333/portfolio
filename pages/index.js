@@ -8,6 +8,8 @@ import Footer from "../components/Footer";
 import BigText from "../components/BigText";
 import Verbs from "../components/Verbs";
 import PhoneMockup from "../components/PhoneMockup";
+import PracticeGraph from "../components/PracticeGraph";
+import { nodeOf } from "../components/Graph/data";
 import portfolioData from "../data/portfolio.json";
 import { withBase, useMotionOn, usePrefersReducedMotion, useIsomorphicLayoutEffect } from "../utils";
 import { amsterdam, roomAt } from "../components/Scene3D/time";
@@ -169,6 +171,9 @@ const List = ({ projects, live }) => {
   const [sort, setSort] = useState(["year", -1]);
   const [only, setOnly] = useState("All");
   const [hot, setHot] = useState(null);
+  // the practice open in the graph over the list: its projects are lit in the rows
+  const [practice, setPractice] = useState(null);
+  const lit = practice ? new Set(nodeOf(practice).work) : null;
   const rows = useMemo(
     () =>
       projects
@@ -185,7 +190,8 @@ const List = ({ projects, live }) => {
         .sort((a, b) => sort[1] * (sort[0] === "year" ? a.p.date.localeCompare(b.p.date) : a[sort[0]].localeCompare(b[sort[0]]))),
     [projects, sort, only]
   );
-  const on = rows.find((r) => r.id === hot)?.p;
+  // a project pointed at in the graph shows its picture even when the filter hides its row
+  const on = projects.find((p) => p.id === hot);
   // the pictures are fetched one after another as soon as the list is open, so pointing at a row shows its picture at once
   useEffect(() => {
     if (!window.matchMedia("(hover: hover)").matches) return undefined;
@@ -204,7 +210,7 @@ const List = ({ projects, live }) => {
     };
   }, [projects]);
   return (
-    <div className={`ob-list ${on ? "is-hot" : ""}`}>
+    <div className={`ob-list ${on ? "is-hot" : ""} ${lit ? "is-lit" : ""}`}>
       {on && (
         <div className="ob-backdrop" aria-hidden="true">
           {on.id === "20" ? (
@@ -214,6 +220,7 @@ const List = ({ projects, live }) => {
           )}
         </div>
       )}
+      <PracticeGraph projects={projects} short={short} active={practice} onActive={setPractice} hot={hot} onHot={setHot} />
       <div className="ob-filter" role="group" aria-label="Show">
         {["All", "Finished", "In progress", "Earlier"].map((f) => (
           <button key={f} type="button" aria-pressed={only === f} onClick={() => setOnly(f)}>
@@ -236,7 +243,7 @@ const List = ({ projects, live }) => {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} onMouseEnter={() => setHot(r.id)} className={hot === r.id ? "is-on" : ""}>
+            <tr key={r.id} onMouseEnter={() => setHot(r.id)} className={`${hot === r.id ? "is-on" : ""} ${lit?.has(r.id) ? "is-of" : ""}`}>
               <td className="c-year">{r.year}</td>
               <td className="c-title">
                 <Link href={`/projects/${r.id}`} onFocus={() => setHot(r.id)} onBlur={() => setHot(null)}>

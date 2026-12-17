@@ -126,3 +126,13 @@
 .sc-labels li.is-under { opacity: 0.4; }
 .sc-labels li.is-under:hover, .sc-labels li.is-under:focus-within, .sc-labels li.is-under:has(.is-on) { opacity: 1; }
 .ob-live .sc-labels li { transition: opacity 200ms; }
+
+/* ---- the practice graph over the list (components/PracticeGraph): an open practice lights its projects' rows ---- */
+.ob-list.is-lit tbody tr:not(.is-of) td { color: rgb(var(--graphite)); }
+.ob-list.is-lit tr.is-of td.c-title a { color: rgb(var(--olive)); }
+.ob-list.is-hot.is-lit tbody tr:not(.is-of) td { color: rgb(236 237 240 / 0.74); }
+.ob-list.is-hot.is-lit tr.is-of td.c-title a { color: inherit; }
+.ob-moves .ob-list td, .ob-moves .ob-list td.c-title a { transition: color 160ms ease; }
+.ob-moves .ob-list td.c-title a { transition: color 160ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* phones: the list no longer keeps 70px at its top for the view switch that sat there; the graph starts under the bar */
+@media (max-width: 899px) { .ob-work.is-list .ob-list { padding-top: 24px; } }
