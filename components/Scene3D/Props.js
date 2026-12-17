@@ -268,62 +268,90 @@ export const Knit = ({ live, hot }) => {
 const TULIP =
   "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
 
-// Rijksmuseum: rijkshunt, the group's app, on a phone: its home screen first (what a still or reduced motion shows),
-// then the player screens swipe on
-const SCREENS = ["home", 1, 2, 3, 4, 5].map((n) => `/images/objects/rijkshunt-${n}.webp`);
-export const HaltePhone = ({ live, hot }) => {
-  const tex = useLoader(THREE.TextureLoader, SCREENS.map(withBase));
-  tex.forEach((t) => {
+// Rijksmuseum: rijkshunt, the group's app, on a phone: a recording of the player app in use (join, pick a colour, the
+// hint, phone down, found, the quiz, points, a mystery tile, home again), with its own press states and screen changes.
+// Like the other clips on the table it plays while the room is awake or the phone is pointed at and stops off screen;
+// with motion off the phone shows the first frame, the home screen.
+const LOOP = "/videos/17-phone-loop.mp4";
+const LOOP_STILL = "/images/objects/rijkshunt-phone-poster.webp";
+const useLoop = (src, live, hot, api) => {
+  const dom = useThree((s) => s.gl.domElement);
+  const [tex, setTex] = useState(null);
+  const held = useRef(hot);
+  const ctl = useRef(null);
+  useEffect(() => {
+    held.current = hot;
+    if (ctl.current) ctl.current();
+  }, [hot]);
+  useEffect(() => {
+    if (!live) return undefined;
+    const room = api.current;
+    const v = document.createElement("video");
+    Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: true, src: withBase(src) });
+    // read only when the scene is drawn, and sent to the graphics card only when the frame has changed
+    const t = new THREE.Texture(v);
+    let shown = -1;
+    t.isVideoTexture = true;
+    t.update = () => {
+      if (v.readyState >= 2 && v.currentTime !== shown) {
+        shown = v.currentTime;
+        t.needsUpdate = true;
+      }
+    };
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-  });
+    t.anisotropy = 4;
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearFilter;
+    let near = true;
+    const play = () => (near && (held.current || room.busy) ? v.play().catch(() => {}) : v.pause());
+    room.onBusy.add(play);
+    ctl.current = play;
+    v.addEventListener(
+      "loadeddata",
+      () => {
+        setTex(t);
+        room.kick();
+        play();
+      },
+      { once: true }
+    );
+    const io = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      play();
+    });
+    io.observe(dom);
+    return () => {
+      ctl.current = null;
+      room.onBusy.delete(play);
+      io.disconnect();
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+      t.dispose();
+      setTex(null);
+    };
+  }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
+  return tex;
+};
+export const HaltePhone = ({ live, hot, api }) => {
+  const still = useTex(LOOP_STILL);
+  const clip = useLoop(LOOP, live, hot, api);
   const H = 2.75;
   const W = (H * 390) / 844;
   const g = useRef();
-  const a = useRef();
-  const b = useRef();
-  const st = useRef({ at: 0, t: 0, slide: 1 });
-  const clip = useMemo(() => [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0)], []);
   const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(W + 0.1, H + 0.1, 0.22), { depth: 0.09, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06), [W]);
   const face = useMemo(() => faceGeo(roundRect(W, H, 0.18), W, H), [W]);
-  const mat = useMemo(() => {
-    // one material that slides from screen A to screen B
-    const m = new THREE.ShaderMaterial({
-      uniforms: { A: { value: tex[0] }, B: { value: tex[1] }, k: { value: 0 } },
-      vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: "uniform sampler2D A; uniform sampler2D B; uniform float k; varying vec2 v; void main(){ float x = v.x + k; gl_FragColor = x < 1.0 ? texture2D(A, vec2(x, v.y)) : texture2D(B, vec2(x - 1.0, v.y));\n#include <colorspace_fragment>\n}",
-    });
-    return m;
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  // as useTex: the screens stay cached, the graphics card lets go of them
-  useEffect(
-    () => () => {
-      mat.dispose();
-      tex.forEach((t) => t.dispose());
-    },
-    [mat, tex]
-  );
   useFrame((_, dt) => {
     g.current.rotation.y = ease(g.current.rotation.y, hot && live ? -0.3 : -0.12, dt);
-    if (!live) return;
-    const s = st.current;
-    s.t += dt * (hot ? 2 : 1);
-    if (s.t > 3.2) {
-      s.t = 0;
-      s.at = (s.at + 1) % tex.length;
-      mat.uniforms.k.value = 0;
-      mat.uniforms.A.value = tex[s.at];
-      mat.uniforms.B.value = tex[(s.at + 1) % tex.length];
-    }
-    const k = Math.max(0, Math.min(1, (s.t - 2.75) / 0.45));
-    mat.uniforms.k.value = 1 - (1 - k) ** 3;
   });
   return (
     <group ref={g} position={[0, H / 2 + 0.08, 0]} rotation={[-0.1, -0.12, 0]}>
       <mesh geometry={body} castShadow>
         <meshStandardMaterial color="#26252b" roughness={0.32} metalness={0.5} />
       </mesh>
-      <mesh geometry={face} position={[0, 0, 0.062]} material={mat} />
+      <mesh geometry={face} position={[0, 0, 0.062]}>
+        <meshBasicMaterial key={clip ? clip.uuid : 0} map={clip || still} toneMapped={false} />
+      </mesh>
     </group>
   );
 };
