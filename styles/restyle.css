@@ -132,7 +132,7 @@
 .ob-list.is-lit tr.is-of td.c-title a { color: rgb(var(--olive)); }
 .ob-list.is-hot.is-lit tbody tr:not(.is-of) td { color: #fff; } /* over a picture, only full white keeps 5:1 */
 .ob-list.is-hot.is-lit tr.is-of td.c-title a { color: inherit; }
-.ob-moves .ob-list td, .ob-moves .ob-list td.c-title a { transition: color 160ms ease; }
-.ob-moves .ob-list td.c-title a { transition: color 160ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* colours switch at once: the picture behind comes and goes at once, and a fading colour would leave white text on the
+   grey for a moment */
 /* phones: the list no longer keeps 70px at its top for the view switch that sat there; the graph starts under the bar */
 @media (max-width: 899px) { .ob-work.is-list .ob-list { padding-top: 24px; } }

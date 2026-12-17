@@ -16,10 +16,9 @@
   --pg-ground: #0e0e10;
 }
 
-/* lines between the practices */
+/* lines between the practices: they stop short of each point (the point's ring of page colour covers their ends) */
 .links,
-.wires,
-.arcs {
+.wires {
   position: absolute;
   left: 0;
   top: 0;
@@ -30,18 +29,18 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1;
-  opacity: 0.42;
+  opacity: 0.5;
 }
 .isOpen .link {
-  opacity: 0.16;
+  opacity: 0.18;
 }
 .isOpen .link.isNear {
   opacity: 1;
   stroke-width: 1.5;
 }
 
-/* a practice: its point, its name. The name always carries the padding of the blue tag it wears when open, so
-   opening one moves nothing */
+/* a practice: its point, its name and how many projects it carries. The name always carries the padding of the blue
+   tag it wears when open, so opening one moves nothing */
 .practice {
   display: flex;
   align-items: center;
@@ -64,12 +63,19 @@
   border: 1.5px solid currentColor;
   border-radius: 50%;
   background: var(--pg-ground);
+  box-shadow: 0 0 0 2px var(--pg-ground);
 }
 .label {
   padding: 4px 7px 5px;
   margin: 0 -7px;
-  /* a ring of the page colour where a line passes behind the letters */
+  /* a ring of the page colour where a line passes near the letters */
   text-shadow: 0 0 2px var(--pg-ground), 0 0 4px var(--pg-ground), 0 0 7px var(--pg-ground);
+}
+.count {
+  margin-left: 7px;
+  font: 16px/1 var(--mono);
+  color: var(--pg-quiet);
+  letter-spacing: 0;
 }
 .isNear .dot,
 .isHotOf .dot {
@@ -84,6 +90,9 @@
   color: #fff;
   text-shadow: none;
 }
+.isActive .count {
+  color: rgb(255 255 255 / 0.85);
+}
 .isPinned .dot {
   outline: 1.5px solid currentColor;
   outline-offset: 3px;
@@ -92,15 +101,16 @@
 .isOpen .row:not(.isActive):not(.isNear) .label {
   color: var(--pg-quiet);
 }
-.practice:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
+:global(.ob-list.is-hot) .practice:focus-visible {
+  outline-color: #fff;
 }
 
-/* the open practice's step, in blue over its name; in the phone column the steps name the groups and the open one is blue */
+/* the open practice's step, in blue by its name; in the phone column the steps name the groups and the open one is blue */
+/* placed when its practice opens (placeVerb), 12px clear of the name, so the focus ring never cuts it */
 .verb {
   position: absolute;
-  transform: translate(calc(var(--r) + 12px), calc(-28px - 50%));
+  left: 0;
+  top: 0;
   font: 16px/1 var(--mono);
   color: var(--pg-accent);
   white-space: nowrap;
@@ -119,10 +129,11 @@
   position: relative;
   height: clamp(500px, calc(100svh - 300px), 580px);
 }
-/* the room the points stretch over; the names reach out of it to the right, the verbs over and under */
+/* the room the points stretch over; the names reach out of it: over the top point, under the bottom one, left of
+   User research and right of Visual design */
 .field {
   position: absolute;
-  inset: 46px 150px 44px 10px;
+  inset: 46px 172px 46px 58px;
 }
 .links {
   width: 100%;
@@ -139,12 +150,35 @@
 }
 .node > .practice {
   position: absolute;
+}
+/* the name beside its point: right (the default), left, above or below */
+.right > .practice {
   left: calc(-1 * var(--r));
   top: -16px;
   height: 32px;
 }
+.left > .practice {
+  right: calc(-1 * var(--r));
+  top: -16px;
+  height: 32px;
+  flex-direction: row-reverse;
+}
+.above > .practice,
+.below > .practice {
+  left: 0;
+  transform: translateX(-50%);
+  gap: 6px;
+}
+.above > .practice {
+  bottom: calc(-1 * var(--r));
+  flex-direction: column-reverse;
+}
+.below > .practice {
+  top: calc(-1 * var(--r));
+  flex-direction: column;
+}
 
-/* the open practice's projects: a line from its point to each, a blue square, the name */
+/* the open practice's projects: a line from it to each, a blue square, the name */
 .wires {
   width: 1px;
   height: 1px;
@@ -200,47 +234,53 @@
 .isHot .name {
   text-decoration-color: currentColor;
 }
+/* as the list's own links: the ring in the text colour, so it shows over a picture too */
 .leaf a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-/* ——— phones: one column by step, the links as arcs to the left of the points ——— */
+/* ——— phones: the practices by step, side by side where they fit ——— */
 .col {
   display: none;
-  position: relative;
-}
-.arcs {
-  width: 100%;
 }
 .step {
-  position: relative;
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr);
   border-top: 1px solid var(--pg-rule);
-  padding: 6px 0;
 }
 .step:last-child {
   border-bottom: 1px solid var(--pg-rule);
 }
 .stepName {
-  padding-top: 14px;
-  font: 16px/16px var(--mono);
+  padding-top: 15px;
+  font: 15px/15px var(--mono);
   color: var(--pg-quiet);
 }
 .rows {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
 }
+/* names a size down from the map, so two fit side by side in most steps */
 .row .practice {
-  width: 100%;
   min-height: 44px;
-  padding-left: calc(50px - var(--r));
+  gap: 8px;
+  font-size: 16px;
 }
-/* the projects hang from the point on one blue line */
+.row .count {
+  margin-left: 5px;
+  font-size: 14px;
+}
+/* the open practice's projects on their own line under its name, hanging from its point by one blue line */
+.colOpen {
+  flex: 0 0 100%;
+}
 .colLeaves {
-  margin: 0 0 8px 49px;
+  margin: -6px 0 10px;
   border-left: 1.5px solid var(--pg-accent);
 }
 .colLeaves .leaf {
@@ -251,6 +291,8 @@
   align-items: center;
   margin: 0;
   padding: 6px 0;
+  font-size: 16px;
+  line-height: 20px;
   white-space: normal;
 }
 .colLeaves .leaf a::before {
@@ -277,15 +319,10 @@
   }
 }
 
-/* ——— motion: colours ease, and an opened practice's lines draw out to its projects ——— */
+/* ——— motion: an opened practice's links come forward and its lines draw out to its projects. Colours switch at
+   once, as the picture behind the list does (a fading colour would leave white text on the grey for a moment) ——— */
 :global(.ob-moves) .link {
   transition: opacity 160ms ease, stroke-width 160ms ease;
-}
-:global(.ob-moves) .dot,
-:global(.ob-moves) .label,
-:global(.ob-moves) .verb,
-:global(.ob-moves) .stepName {
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 :global(.ob-moves) .wires line {
   stroke-dasharray: var(--len) var(--len);

@@ -1,23 +1,24 @@
 // The practice graph, shared by the home map, the header mark and the project pages.
 // Skills have no parent nodes: each links to the ones it actually feeds into. Positions are
 // hand-placed in 3D (x, y, z in -1…1) so the shape stays asymmetric.
-// `work` lists the projects (by id) where each skill shows up; `tools` are the methods and
-// tools behind the skill, taken from what those projects actually used.
+// `work` lists the projects (by id) where each skill shows up, every project on the site included (since December 2026
+// also the seven earlier ones, from their own tags); `tools` are the methods and tools behind the skill, taken from
+// what those projects actually used. The verbs under About leave the earlier projects out (components/Verbs).
 // Ten skills since the November 2026 audit (eleven with speculative design, added for Glove, Visor, Rover): semantic web joined ontologies, digital humanities joined
 // digital archives, cultural analytics joined data visualization, and creative coding and performance
 // joined live coding, so the HCI side of the map carries the weight of the selected work.
 export const NODES = [
   { id: "anth", label: "Ethnography", p: [-0.9, -0.7, 0.3], work: ["0"], tools: ["Fieldwork", "Critical theory"] },
   { id: "ur", label: "User research", p: [-0.2, -0.85, 0.55], work: ["20", "17", "22"], tools: ["Interviews", "Personas", "Think-aloud tests"] },
-  { id: "arch", label: "Digital archives", p: [-0.95, 0.55, -0.5], work: ["13", "0"], tools: ["Cataloging", "METS and EAD3", "Digitization"] },
-  { id: "onto", label: "Ontologies", p: [-0.55, 0.8, -0.75], work: ["12"], tools: ["OWL", "RDF", "SPARQL", "Wikidata"] },
+  { id: "arch", label: "Digital archives", p: [-0.95, 0.55, -0.5], work: ["13", "0", "1", "21"], tools: ["Cataloging", "METS and EAD3", "Digitization"] },
+  { id: "onto", label: "Ontologies", p: [-0.55, 0.8, -0.75], work: ["12", "2"], tools: ["OWL", "RDF", "SPARQL", "Wikidata"] },
   { id: "hci", label: "HCI", p: [0.15, -0.55, 0.35], work: ["18", "20", "17", "22"], tools: ["Usability testing", "SUS", "Critical data studies"] },
   { id: "ux", label: "UX design", p: [0.55, -0.8, 0.15], work: ["20", "11", "0"], tools: ["Figma", "Prototyping", "Information architecture"] },
   { id: "ixd", label: "Interaction design", p: [0.35, -0.05, 0.75], work: ["18", "20", "0", "22"], tools: ["Multimodal interaction", "Arduino"] },
-  { id: "dv", label: "Data visualization", p: [0.05, 0.2, -0.35], work: ["12"], tools: ["D3.js", "Web scraping", "CLIP"] },
+  { id: "dv", label: "Data visualization", p: [0.05, 0.2, -0.35], work: ["12", "3", "15"], tools: ["D3.js", "Web scraping", "CLIP"] },
   { id: "vis", label: "Visual design", p: [0.85, -0.35, -0.25], work: ["11", "0", "20"], tools: ["Typography", "Visual identity"] },
   { id: "spec", label: "Speculative design", p: [0.7, 0.2, 0.55], work: ["18"], tools: ["Worldbuilding", "Personas", "Design fiction"] },
-  { id: "live", label: "Live coding", p: [0.45, 0.95, -0.3], work: ["14"], tools: ["Hydra", "Audio-reactive visuals", "Projection"] },
+  { id: "live", label: "Live coding", p: [0.45, 0.95, -0.3], work: ["14", "5", "10"], tools: ["Hydra", "Audio-reactive visuals", "Projection"] },
 ];
 
 export const EDGES = [
@@ -60,19 +61,14 @@ export const SKILL_NOTES = {
   arch: "METS and EAD3 metadata for digitized collections, and object records with their sources, so archives stay findable.",
 };
 
-// The home map is a fixed, hand-placed 2D layout, drawn at 1440 × 920 and scaled to the screen,
-// so no node, label or card can leave the frame. Every skill sits on a grid of five even columns, and no
-// two links cross: the ring of seven (ethnography, user research, HCI, UX design, visual design, data
-// visualization, digital archives) runs round the edge, the HCI path (HCI, interaction design, live
-// coding) down the middle, speculative design under interaction design, ontologies outside the archives.
-// The HCI side holds the centre column. Every label sits to the right of its skill.
+// The practice map over the list (components/PracticeGraph): a fixed, hand-placed layout, drawn in a 1440 x 920 frame and
+// stretched to the screen (only the distances stretch; names keep their size). Every skill sits on a grid of five even
+// columns and no two links cross: the ring of seven (ethnography, user research, HCI, UX design, visual design, data
+// visualization, digital archives) runs round the edge, the HCI path (HCI, interaction design, live coding) down the
+// middle, speculative design under interaction design, ontologies outside the archives.
 export const MAP = {
   W: 1440,
   H: 920,
-  // one open ring of seven (ethnography, user research, HCI, UX design, visual design, data visualization,
-  // digital archives) with HCI at its top; the chain HCI, interaction design, live coding, data
-  // visualization runs down the middle; speculative design and ontologies sit inside their halves.
-  // No two links cross.
   pos: {
     hci: [630, 100],
     ur: [250, 230], ux: [1010, 230],
@@ -83,14 +79,11 @@ export const MAP = {
     onto: [230, 690],
     arch: [300, 860], dv: [1000, 860],
   },
-  label: {
-    anth: [22, 6, "start"], ur: [22, 6, "start"], hci: [22, 6, "start"], ux: [22, 6, "start"], vis: [22, 6, "start"],
-    ixd: [22, 6, "start"], spec: [22, 6, "start"], live: [22, 6, "start"], dv: [22, 6, "start"], arch: [22, 6, "start"], onto: [22, 6, "start"],
-  },
-  // each verb sits with its step, as a line over (-1) or under (1) one of its skills, on the outer side
-  clusters: { listening: ["hci", -1], shaping: ["vis", -1], ordering: ["onto", -1], counting: ["dv", 1], playing: ["live", -1] },
-  // the cropped top strip above the graph: nothing is placed there
-  reserved: [[0, 0, 1440, 100]],
+  // where each name sits beside its point, so no link runs through a name: right unless named here. HCI's links leave
+  // it to both sides, so its name stands over it; Digital archives' run left, up and right, so its name hangs under it;
+  // User research's link to HCI rises to the right, so its name stands to the left; Speculative design's one link rises
+  // to the right close over where its name would start, so its name hangs under it
+  side: { hci: "above", arch: "below", ur: "left", spec: "below" },
 };
 
 // Rotate a 3D point and project it onto a W×H canvas.
