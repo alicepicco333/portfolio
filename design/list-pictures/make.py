@@ -86,7 +86,7 @@ def mystery():
     shade, so here the card and the hidden tiles are a lighter step of the team purple.
     Johannes Vermeer, Woman Reading a Letter, c. 1663, Rijksmuseum, public domain (dl/vermeer.jpg, from Wikimedia Commons:
     File:Vermeer,_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg)"""
-    PURPLE, INK, PALE, YELLOW = (199, 87, 238), (23, 15, 30), (216, 140, 244), (255, 224, 61)
+    PURPLE, INK, PALE, YELLOW = (205, 94, 245), (23, 15, 30), (220, 142, 248), (255, 224, 61)  # team purple #CD5EF5 (the app's tokens.css)
     s = 4.6  # the app's 2x pixels to these: a close-up
     pad, gap, th = round(18 * s), round(10 * s), round(155 * s)
     paint = raw("dl/vermeer.jpg").convert("RGB")
