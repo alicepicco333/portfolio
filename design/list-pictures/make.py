@@ -78,7 +78,8 @@ def graph():
 
 
 def mystery():
-    """Rijksmuseum group hunt: a painting that appears one tile per stop, 3 by 3 and navy as in the halte prototype.
+    """Rijksmuseum group hunt: a painting that appears one tile per stop, 3 by 3, hidden tiles in the app's purple (#cd5ef5) with its ink (#170f1e) for the lines,
+    as in the rijkshunt look of December 2026.
     Johannes Vermeer, Woman Reading a Letter, c. 1663, Rijksmuseum, public domain (dl/vermeer.jpg, from Wikimedia Commons:
     File:Vermeer,_Johannes_-_Woman_reading_a_letter_-_ca._1662-1663.jpg)"""
     im = raw("dl/vermeer.jpg").convert("RGB")
@@ -90,11 +91,11 @@ def mystery():
     for i in range(9):
         x, y = i % 3 * 800, i // 3 * 500
         if i not in found:
-            d.rectangle([x, y, x + 800, y + 500], fill=(19, 38, 78))
+            d.rectangle([x, y, x + 800, y + 500], fill=(205, 94, 245))
     for x in (800, 1600):
-        d.line([x, 0, x, H], fill=(10, 25, 50), width=16)
+        d.line([x, 0, x, H], fill=(23, 15, 30), width=16)
     for y in (500, 1000):
-        d.line([0, y, W, y], fill=(10, 25, 50), width=16)
+        d.line([0, y, W, y], fill=(23, 15, 30), width=16)
     return im
 
 
