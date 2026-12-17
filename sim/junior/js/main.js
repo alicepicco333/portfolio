@@ -697,7 +697,7 @@ function drawOverlay(jMain) {
   octx.strokeStyle = '#FFB547'; octx.lineWidth = jMain ? 2 : 1.5;
   octx.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.round(w), Math.round(h));
   const text = `GLOW ${pct(b.strength)}`;
-  octx.font = `500 ${jMain ? 12 : 10}px "JetBrains Mono", ui-monospace, monospace`;
+  octx.font = `500 ${jMain ? 12 : 10}px "Reddit Mono", ui-monospace, monospace`;
   const tw = octx.measureText(text).width + 8, th = jMain ? 18 : 15, ty = y - th >= (jMain ? 0 : insetRect.y) ? y - th : y;
   const tx = Math.round(clamp(x, jMain ? 0 : insetRect.x, (jMain ? sw : insetRect.x + insetRect.w) - tw));  // keep the label in the picture
   octx.fillStyle = 'rgba(30,18,0,.8)'; octx.fillRect(tx, Math.round(ty), tw, th);
