@@ -129,17 +129,6 @@ export default function ProjectPage({ project, next }) {
           </figure>
         )}
 
-        {p.facts?.length > 0 && (
-          <dl className="pj-facts" aria-label="Key facts">
-            {p.facts.map(([value, label]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
         {p.summary?.brief && <Row title="The problem"><p>{p.summary.brief}</p></Row>}
         {p.summary?.method && <Row title={p.methodTitle || (p.collaborators?.length ? "What we did" : "What I did")}><p>{p.summary.method}</p></Row>}
         {p.summary?.outcome && <Row title="The result"><p>{p.summary.outcome}</p></Row>}
@@ -166,7 +155,7 @@ export default function ProjectPage({ project, next }) {
           </figure>
         )}
         {p.video && <Clip data={p.video} title={p.title} />}
-        {p.caseStudy && <CaseStudy data={p.caseStudy} showStats={false} />}
+        {p.caseStudy && <CaseStudy data={p.caseStudy} />}
 
         {notes && notes.length > 0 && (
           <Row title="More about it">

@@ -240,9 +240,8 @@ function PartHeader({ title, text }) {
   );
 }
 
-export default function CaseStudy({ data, showStats = true }) {
+export default function CaseStudy({ data }) {
   const {
-    stats = [],
     context,
     methods = [],
     interviews,
@@ -549,17 +548,6 @@ export default function CaseStudy({ data, showStats = true }) {
 
   return (
     <div>
-      {showStats && stats.length > 0 && (
-        <section className="grid grid-cols-2 gap-x-4 gap-y-8 px-4 py-14 tablet:px-10 laptop:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col gap-2">
-              <span className="fu-display text-[48px] tabular-nums tablet:text-phi3">{s.value}</span>
-              <span className="max-w-[240px] text-[16px] leading-snug text-graphite">{s.label}</span>
-            </div>
-          ))}
-        </section>
-      )}
-
       {views && <ViewSwitcher view={view} setView={setView} views={views} />}
 
       {!visible.includes("context") && flexible()}

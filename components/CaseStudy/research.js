@@ -45,8 +45,8 @@ export function Interviews({ data }) {
                 <span className="fu-meta text-fieldgrey">{s.stage}</span>
                 <h3 className="fu-title text-xl">{s.segment}</h3>
               </div>
-              <span className="fu-display text-[40px] leading-none" aria-label={`${s.count} interviews`}>
-                {s.count}
+              <span className="fu-meta shrink-0 text-fieldgrey">
+                {s.count} {s.count === 1 ? "interview" : "interviews"}
               </span>
             </div>
             <ul className="flex flex-col gap-2 text-[14px] leading-snug text-graphite">
@@ -692,7 +692,7 @@ const UNOBRAVO_FONTS = `@font-face{font-family:"DM Sans";font-style:normal;font-
 const hexOf = (primitives, name) => primitives.find((p) => p.name === name)?.hex;
 
 export function DesignSystem({ data }) {
-  const { text, stats = [], primitives = [], semantic = [], pairs = [], type = [], spacing = [], radius = [], tiles = [], illustrations } = data;
+  const { text, primitives = [], semantic = [], pairs = [], type = [], spacing = [], radius = [], tiles = [], illustrations } = data;
   return (
     <>
       <Head>
@@ -700,16 +700,6 @@ export function DesignSystem({ data }) {
         <style dangerouslySetInnerHTML={{ __html: UNOBRAVO_FONTS }} />
       </Head>
       {text && <p className="max-w-[68ch] text-lg leading-relaxed">{text}</p>}
-      {stats.length > 0 && (
-        <dl className="grid grid-cols-2 gap-4 tablet:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse gap-1">
-              <dt className="text-[16px] text-graphite">{s.label}</dt>
-              <dd className="fu-display text-[48px] leading-none">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
 
       {primitives.length > 0 && (
         <div className="flex flex-col gap-4">

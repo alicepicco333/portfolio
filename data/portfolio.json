@@ -91,24 +91,6 @@
         "outcome": "A virtual museum each visitor reads at their own depth, with one numbering system, floor plans numbered along the walking route, and for 22 objects the museum's own wording struck through beside a plain alternative.",
         "stack": "HTML, CSS, JavaScript, Leaflet, three.js, GSAP, RDF"
       },
-      "facts": [
-        [
-          "30",
-          "objects, from five continents"
-        ],
-        [
-          "810",
-          "texts: 3 tours × 3 lengths × 3 reading levels"
-        ],
-        [
-          "13",
-          "rooms on two floors"
-        ],
-        [
-          "3",
-          "ways through: timeline, conquests, geography"
-        ]
-      ],
       "shows": "How visitors read and move through a contested collection: the depth they choose, routes they can follow, and every claim beside its sources.",
       "cardImage": "/images/projects/0-card-v6.jpg",
       "rank": 3,
@@ -185,24 +167,6 @@
         "outcome": "A searchable edition of 11 Jesus-and-Peter tales from Friuli and Sicily: 56 passages aligned in three languages and compared by tale type.",
         "stack": "TEI, Python, JavaScript, D3.js, Wikidata"
       },
-      "facts": [
-        [
-          "11",
-          "tales from Friuli and Sicily"
-        ],
-        [
-          "56",
-          "passages aligned in three languages"
-        ],
-        [
-          "7",
-          "tale types compared north and south"
-        ],
-        [
-          "1890-1894",
-          "Friulian legends recovered from Pagine friulane"
-        ]
-      ],
       "shows": "Scholarly sources made readable side by side, with the edition’s own uncertainties marked.",
       "cardImage": "/images/projects/1-card-v4.jpg",
       "rank": 10,
@@ -281,24 +245,6 @@
         "outcome": "16 OWL ontologies (119 classes, 52 object properties) and an explorer that walks through each story and tests all 47 competency questions: 37 are answered by the files.",
         "stack": "OWL, RDF, SPARQL, Python (rdflib, owlready2), JavaScript, Oxigraph"
       },
-      "facts": [
-        [
-          "16",
-          "OWL ontologies"
-        ],
-        [
-          "47",
-          "competency questions, each run as SPARQL"
-        ],
-        [
-          "37",
-          "answered by the files"
-        ],
-        [
-          "4",
-          "people in the team"
-        ]
-      ],
       "shows": "Testing a model against its own requirements, and reporting what it cannot answer.",
       "cardImage": "/images/projects/2-card-v4.jpg",
       "rank": 8,
@@ -380,24 +326,6 @@
         "outcome": "No area reaches parity; roles line up only loosely across countries, and in six of eight bodies the top level has fewer women than the level below.",
         "stack": "D3.js, JavaScript, Python, EIGE open data"
       },
-      "facts": [
-        [
-          "6",
-          "policy areas merged from EIGE data"
-        ],
-        [
-          "15",
-          "pairs of roles correlated across the EU-27"
-        ],
-        [
-          "6 of 8",
-          "bodies with fewer women at the top"
-        ],
-        [
-          "CC BY 4.0",
-          "open mashup datasets"
-        ]
-      ],
       "shows": "A research question answered with the data rather than illustrated, with a plain reading of how far to trust each result.",
       "cardImage": "/images/projects/3-card-v5.jpg",
       "rank": 7,
@@ -452,20 +380,6 @@
         "outcome": "An 18-minute performance, recorded and published by the Institute of Network Cultures.",
         "stack": "Hydra · JavaScript"
       },
-      "facts": [
-        [
-          "18 min",
-          "live set, published by the INC"
-        ],
-        [
-          "2",
-          "performers"
-        ],
-        [
-          "Hydra",
-          "visuals coded in real time"
-        ]
-      ],
       "shows": "Real-time interactive systems and collaboration: visuals generated and rewritten live, in dialogue with another performer.",
       "tileMotion": "/images/projects/5-loop-sm.webp",
       "cardImage": "/images/projects/5-card-v3.jpg",
@@ -516,20 +430,6 @@
         "stack": "Hydra · OBS"
       },
       "short": "Creative Coding Jam",
-      "facts": [
-        [
-          "15",
-          "participants at most"
-        ],
-        [
-          "3 hours",
-          "introduction, then a collective jam"
-        ],
-        [
-          "2024",
-          "Hackers & Designers summer program"
-        ]
-      ],
       "shows": "Teaching as opening the tools up: newcomers writing and performing real-time visuals in one afternoon.",
       "cardImage": "/images/projects/10-card-v2.jpg",
       "rank": 12,
@@ -593,20 +493,6 @@
         "outcome": "A bilingual site for the label's collection and archive.",
         "stack": "Figma, React, TypeScript, Vite"
       },
-      "facts": [
-        [
-          "2 languages",
-          "on every page, filter and label"
-        ],
-        [
-          "Now + then",
-          "the current collection and the archive, browsed apart"
-        ],
-        [
-          "1972",
-          "to today: the label’s history as a timeline"
-        ]
-      ],
       "shows": "A client commission taken from Figma to a working bilingual site, built around how visitors browse a label’s collection and its history.",
       "cardImage": "/images/projects/11-card-v3.jpg",
       "rank": 4,
@@ -685,24 +571,6 @@
         "outcome": "A published ontology (206,923 triples) with documentation, eleven interactive visualizations, a SPARQL explorer linked to Wikidata and the full thesis as an indexed reader.",
         "stack": "Python, CLIP, OWL 2 / Protégé, SPARQL (Comunica), D3.js"
       },
-      "facts": [
-        [
-          "5,000",
-          "memes scraped from Know Your Meme"
-        ],
-        [
-          "391",
-          "variant images, 50 annotated by hand"
-        ],
-        [
-          "206,923",
-          "RDF triples in the populated ontology"
-        ],
-        [
-          "11",
-          "interactive visualizations"
-        ]
-      ],
       "shows": "A messy cultural archive made queryable, with the limits of its automatic classification stated.",
       "cardImage": "/images/projects/12-card-v4.jpg",
       "rank": 5,
@@ -1062,24 +930,6 @@
         "stack": "Python, lxml, METS, EAD3, NISO MIX 2.0, XML Schema"
       },
       "short": "Luki Massa archive",
-      "facts": [
-        [
-          "9,882",
-          "images described, each with its size and MD5 checksum"
-        ],
-        [
-          "1,629",
-          "documentary units in 85 archival files"
-        ],
-        [
-          "90",
-          "METS records, none with validation errors"
-        ],
-        [
-          "1976-2015",
-          "years of activism documented"
-        ]
-      ],
       "shows": "A community archive described to national preservation standards, with every record checked against the files it points to.",
       "cardImage": "/images/projects/13-v3-card.jpg",
       "cardWebp": "/images/projects/13-v3-card-800.webp",
@@ -1159,20 +1009,6 @@
       },
       "tileMotion": "/images/projects/14-loop43.webp",
       "short": "else_if and 5PIC3 live",
-      "facts": [
-        [
-          "else_if",
-          "solo live visuals"
-        ],
-        [
-          "5PIC3",
-          "duo with the musician SPITS"
-        ],
-        [
-          "23 min",
-          "Fulfillment set, recorded in full"
-        ]
-      ],
       "shows": "Audio-reactive visuals written live, solo and in a duo, with the code projected for the audience to read.",
       "cardImage": "/images/projects/14-card-v3.jpg",
       "rank": 6,
@@ -1264,20 +1100,6 @@
         "outcome": "A data story: one municipality in four has no library, southern libraries lend a fraction of what northern ones do, and reading fell almost everywhere from 2011 to 2021.",
         "stack": "D3.js, GeoJSON, Python"
       },
-      "facts": [
-        [
-          "3.5 million",
-          "people live in a municipality with no library"
-        ],
-        [
-          "Follow a region",
-          "through every chart"
-        ],
-        [
-          "Every chart",
-          "has a how-to line and a data table"
-        ]
-      ],
       "shows": "Data storytelling anyone can check: fair measures, findings stated plainly and a data table behind every chart.",
       "cardImage": "/images/projects/15-card-v5.jpg",
       "rank": 5,
@@ -1369,20 +1191,6 @@
         "outcome": "In progress (2026/27): a game design for the hunt, the rijkshunt identity, and coded prototypes of the player and host apps."
       },
       "short": "RijksHunt",
-      "facts": [
-        [
-          "12 to 18",
-          "year-olds visiting in groups, on two levels: 12 to 14 and 15 to 18"
-        ],
-        [
-          "4",
-          "visual identity directions, each built as a clickable prototype"
-        ],
-        [
-          "0",
-          "timers: points come from looking and finding"
-        ]
-      ],
       "shows": "Interaction design for a group in a gallery, where the AI chat is one part of a shared game.",
       "highlightCaption": "My reworked rijkshunt prototypes: the home screen and the “Pick your colour” step on the player's phone, and the host's Live screen in orange. On the home screen the letters of rijkshunt, set in the variable font Anybody, go from hairline to heavy one by one, in the order the tiles of the mystery painting arrive, then the next team colour rises from the bottom."
     },
@@ -1413,20 +1221,6 @@
         "method": "Research through design in four phases: interviews with people who share and manage university rooms, two co-design workshops, an iterative prototype, and a within-group study of agency, perceived fairness and comfort."
       },
       "short": "Collective Decision Making in Shared Spaces",
-      "facts": [
-        [
-          "4",
-          "phases: understand, co-design, build, evaluate"
-        ],
-        [
-          "About 25",
-          "participants planned for the study, in 5 or 6 groups of 4 to 6"
-        ],
-        [
-          "Feb to Jul 2027",
-          "project period"
-        ]
-      ],
       "shows": "Research through design on a question of fairness: who gets a say in a shared room, and how to give it without exposing anyone."
     },
     {
@@ -1552,24 +1346,6 @@
         "outcome": "Two working parts: an Arduino car that follows two hands and spoken commands, and a 3D Junior that runs the whole system with one hand.",
         "stack": "Arduino, Python, MediaPipe, Whisper, Gemma 3 4B (Ollama), XTTS v2, force-sensitive resistor"
       },
-      "facts": [
-        [
-          "0.38 s",
-          "to react to a fixed command such as “stop”"
-        ],
-        [
-          "27 / 30",
-          "hard squeezes were recognized"
-        ],
-        [
-          "63 vs 64%",
-          "of gestures were read, with and without a work glove"
-        ],
-        [
-          "Offline",
-          "everything runs on one laptop"
-        ]
-      ],
       "shows": "Multimodal input designed as relations between channels, with fixed limits on what a language model may decide, prototyped on a physical car and in a 3D world.",
       "cardImage": "/images/projects/18-card.jpg",
       "cardWebp": "/images/projects/18-card-800.webp",
@@ -2453,24 +2229,6 @@
         "Figma"
       ],
       "caseStudy": {
-        "stats": [
-          {
-            "value": "91.25",
-            "label": "SUS score on the final version, up from 75 on the original product"
-          },
-          {
-            "value": "100%",
-            "label": "task completion in the summative test, with zero errors"
-          },
-          {
-            "value": "9",
-            "label": "usability issues found in research, all resolved"
-          },
-          {
-            "value": "86",
-            "label": "screens in the final interactive prototype"
-          }
-        ],
         "overview": [
           {
             "label": "Role",
@@ -3461,24 +3219,6 @@
         },
         "system": {
           "text": "Behind the screens is a small design system: 46 variables, 14 text styles, 34 components, 47 icons and ten illustrations. Fifteen primitives feed seventeen semantic tokens, and every fill has exactly one job: coral is the only action colour, a coral tint marks selection, clay holds information, sage means something went well, and crimson is kept for errors. Icons are drawn in warm clay and ink, like the text around them, and only turn coral when active. Screens sit on flat paper, with no gradient.",
-          "stats": [
-            {
-              "value": "46",
-              "label": "variables"
-            },
-            {
-              "value": "14",
-              "label": "text styles"
-            },
-            {
-              "value": "34",
-              "label": "components"
-            },
-            {
-              "value": "47",
-              "label": "icons"
-            }
-          ],
           "primitives": [
             {
               "name": "coral/100",
@@ -4005,24 +3745,6 @@
         "outcome": "SUS rose from 75 to 91.25, with 100% task success and zero errors (4 participants).",
         "stack": "Figma, prototyping, SUS"
       },
-      "facts": [
-        [
-          "75 → 91.25",
-          "SUS score, original vs redesign"
-        ],
-        [
-          "9",
-          "usability issues found"
-        ],
-        [
-          "3",
-          "design iterations"
-        ],
-        [
-          "4 of 4",
-          "participants finished every task, no errors"
-        ]
-      ],
       "shows": "Trust through transparency: research, three iterations and a measured gain in usability.",
       "cardImage": "/images/projects/20-card-v12.jpg",
       "rank": 1,
@@ -4104,24 +3826,6 @@
         "outcome": "A reading edition of nine authors from 1558 to 1958 that follows each concept across texts.",
         "stack": "TEI, Python, JavaScript, Wikidata"
       },
-      "facts": [
-        [
-          "9",
-          "women authors"
-        ],
-        [
-          "1558-1958",
-          "first editions"
-        ],
-        [
-          "300",
-          "passages tagged"
-        ],
-        [
-          "127",
-          "passages translated into English"
-        ]
-      ],
       "shows": "Following a theme across five centuries, with every editorial choice kept visible.",
       "cardImage": "/images/projects/21-card-v5.jpg",
       "rank": 9,
