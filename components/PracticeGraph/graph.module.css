@@ -9,8 +9,9 @@
   position: relative;
   margin: 0 0 40px;
 }
+/* over a picture nothing is quieted: white text keeps 5:1 on the picture's brightest part only at full white */
 :global(.ob-list.is-hot) .graph {
-  --pg-quiet: rgb(236 237 240 / 0.74);
+  --pg-quiet: #fff;
   --pg-accent: #9d9dff;
   --pg-ground: #0e0e10;
 }
@@ -96,16 +97,19 @@
   outline-offset: 5px;
 }
 
-/* the step a practice belongs to: mono, over or under one of its practices; blue while one of them is open */
+/* the open practice's step, in blue over its name; in the phone column the steps name the groups and the open one is blue */
 .verb {
   position: absolute;
-  transform: translate(calc(var(--r) + 12px), calc(var(--side) * 28px - 50%));
+  transform: translate(calc(var(--r) + 12px), calc(-28px - 50%));
   font: 16px/1 var(--mono);
-  color: var(--pg-quiet);
+  color: var(--pg-accent);
   white-space: nowrap;
   pointer-events: none;
+  visibility: hidden;
 }
-.verb.isStep,
+.verb.isShown {
+  visibility: visible;
+}
 .stepName.isStep {
   color: var(--pg-accent);
 }

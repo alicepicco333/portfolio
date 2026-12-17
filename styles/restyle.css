@@ -130,7 +130,7 @@
 /* ---- the practice graph over the list (components/PracticeGraph): an open practice lights its projects' rows ---- */
 .ob-list.is-lit tbody tr:not(.is-of) td { color: rgb(var(--graphite)); }
 .ob-list.is-lit tr.is-of td.c-title a { color: rgb(var(--olive)); }
-.ob-list.is-hot.is-lit tbody tr:not(.is-of) td { color: rgb(236 237 240 / 0.74); }
+.ob-list.is-hot.is-lit tbody tr:not(.is-of) td { color: #fff; } /* over a picture, only full white keeps 5:1 */
 .ob-list.is-hot.is-lit tr.is-of td.c-title a { color: inherit; }
 .ob-moves .ob-list td, .ob-moves .ob-list td.c-title a { transition: color 160ms ease; }
 .ob-moves .ob-list td.c-title a { transition: color 160ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }

@@ -19,8 +19,6 @@ const [X0, X1, Y0, Y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Mat
 const pct = (v) => Math.round(v * 10000) / 100;
 // x, y in % of the field
 export const AT = Object.fromEntries(NODES.map((n) => [n.id, [pct((P[n.id][0] - X0) / (X1 - X0)), pct((P[n.id][1] - Y0) / (Y1 - Y0))]]));
-// each step's verb sits over (-1) or under (1) the label of one of its practices
-export const VERB_AT = MAP.clusters;
 export const LINKS = EDGES.map(([a, b]) => ({ a, b, key: `${a}-${b}` }));
 export const linked = (id) => new Set(EDGES.filter((e) => e.includes(id)).map((e) => (e[0] === id ? e[1] : e[0])));
 // a practice's point grows with the projects it carries

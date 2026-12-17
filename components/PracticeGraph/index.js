@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { nodeOf, labelOf } from "../Graph/data";
 import { useIsomorphicLayoutEffect } from "../../utils";
-import { AT, VERB_AT, LINKS, ORDER, STEPS, stepOf, linked, dotR, placeLeaves, colCentres, arcD } from "./geometry";
+import { AT, LINKS, ORDER, STEPS, stepOf, linked, dotR, placeLeaves, colCentres, arcD } from "./geometry";
 import s from "./graph.module.css";
 
 // The practices and the projects that hang off them, as in the first versions of the site, drawn in the restyle.
@@ -122,9 +122,9 @@ export default function PracticeGraph({ projects, short, active, onActive, hot, 
     };
     // what no name may cover, with m px of air over and under it and three times that to the sides, so a project's
     // name never reads as the end of a practice's name on the same line
-    const boxesAt = (m) => [...ORDER.flatMap((n) => [box(`d-${n}`, m, 3 * m), box(`l-${n}`, m, 3 * m)]), ...STEPS.map((c) => box(`v-${c.id}`, m, 3 * m))];
-    // what no line should run through: the other points, every name, the verbs
-    const lineBoxes = [...ORDER.flatMap((n) => (n === id ? [] : [box(`d-${n}`, 3)])), ...ORDER.map((n) => box(`l-${n}`, -3)), ...STEPS.map((c) => box(`v-${c.id}`, 2))];
+    const boxesAt = (m) => [...ORDER.flatMap((n) => [box(`d-${n}`, m, 3 * m), box(`l-${n}`, m, 3 * m)]), box(`v-${id}`, m, 3 * m)];
+    // what no line should run through: the other points, every name, the open practice's step
+    const lineBoxes = [...ORDER.flatMap((n) => (n === id ? [] : [box(`d-${n}`, 3)])), ...ORDER.map((n) => box(`l-${n}`, -3)), box(`v-${id}`, 2)];
     const links = LINKS.map((l) => ({ seg: [...at(l.a), ...at(l.b)], near: l.a === id || l.b === id }));
     const bounds = grow(rel(f.parentElement.getBoundingClientRect(), o), -2);
     const itemsAt = (max) =>
@@ -222,20 +222,19 @@ export default function PracticeGraph({ projects, short, active, onActive, hot, 
               />
             ))}
           </svg>
-          {STEPS.map((c) => {
-            const [id, side] = VERB_AT[c.id];
-            return (
-              <span
-                key={c.id}
-                ref={(el) => (els.current[`v-${c.id}`] = el)}
-                className={cx(s.verb, step === c.id && s.isStep)}
-                style={{ left: `${AT[id][0]}%`, top: `${AT[id][1]}%`, "--r": `${dotR(id)}px`, "--side": side }}
-                aria-hidden="true"
-              >
-                {c.label.toLowerCase()}
-              </span>
-            );
-          })}
+          {/* the step an open practice belongs to, over its name (at rest a step word over one practice read as that
+              practice's name, so the steps are named only here and in the phone column) */}
+          {ORDER.map((id) => (
+            <span
+              key={id}
+              ref={(el) => (els.current[`v-${id}`] = el)}
+              className={cx(s.verb, active === id && s.isShown)}
+              style={{ left: `${AT[id][0]}%`, top: `${AT[id][1]}%`, "--r": `${dotR(id)}px` }}
+              aria-hidden="true"
+            >
+              {stepOf(id).label.toLowerCase()}
+            </span>
+          ))}
           {ORDER.map((id) => {
             const open = active === id;
             return (
