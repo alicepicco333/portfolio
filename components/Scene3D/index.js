@@ -7,110 +7,12 @@ import Car from "./Car";
 import { Hit, useBake } from "./bake";
 import { useHydra } from "./hydra";
 import { DUSK as DUSK_HEX, amsterdam, isDark, roomAt, wallRGB } from "./time";
-import { Dust, HaltePhone, Knit, Name, Switch, Torch, VOTES, ease, faceGeo, roundRect, useTex } from "./Props";
+import { Dust, HaltePhone, Knit, Name, Switch, Torch, VOTES, ease, useTex } from "./Props";
+import { Respiro } from "./Breath";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
 const O = "/images/objects/";
-// a playlist of muted clips on one video texture; with motion off it holds one frame. It plays while the phone is
-// pointed at or something happens in the room; at rest it holds the frame it is on, so nothing is decoded or drawn
-const useClips = (clips, live, still, hot, api) => {
-  const invalidate = useThree((s) => s.invalidate);
-  const dom = useThree((s) => s.gl.domElement);
-  const [tex, setTex] = useState(null);
-  const held = useRef(hot);
-  const sync = useRef(() => {});
-  useEffect(() => {
-    held.current = hot;
-    sync.current();
-  }, [hot]);
-  useEffect(() => {
-    if (!live) {
-      const t = new THREE.TextureLoader().load(withBase(still), () => {
-        t.colorSpace = THREE.SRGBColorSpace;
-        setTex(t);
-        invalidate();
-      });
-      return () => t.dispose();
-    }
-    const v = document.createElement("video");
-    let i = 0;
-    Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: clips.length === 1, src: withBase(clips[0]) });
-    // like THREE.VideoTexture, but read only when the scene is drawn: that one wakes the page for every video frame
-    const t = new THREE.Texture(v);
-    let shown = -1;
-    t.isVideoTexture = true;
-    t.update = () => {
-      if (v.readyState >= 2 && v.currentTime !== shown) {
-        shown = v.currentTime;
-        t.needsUpdate = true;
-      }
-    };
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    t.generateMipmaps = false;
-    t.minFilter = THREE.LinearFilter;
-    // no decoding while the scene is off screen or at rest
-    let near = true;
-    const play = () => (near && (held.current || api.current.busy) ? v.play().catch(() => {}) : v.pause());
-    sync.current = play;
-    api.current.onBusy.add(play);
-    const next = () => {
-      i = (i + 1) % clips.length;
-      v.src = withBase(clips[i]);
-      play();
-    };
-    v.addEventListener(
-      "loadeddata",
-      () => {
-        setTex(t);
-        api.current.kick();
-      },
-      { once: true }
-    );
-    v.addEventListener("ended", next);
-    play();
-    const io = new IntersectionObserver(([e]) => {
-      near = e.isIntersecting;
-      play();
-    });
-    io.observe(dom);
-    return () => {
-      sync.current = () => {};
-      api.current.onBusy.delete(play);
-      io.disconnect();
-      v.pause();
-      v.removeAttribute("src");
-      v.load();
-      t.dispose();
-    };
-  }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
-  return tex;
-};
-
-const PHONE = "section medita breathe".split(" ").map((x) => `/images/objects/phone-${x}.mp4`);
-const Phone = ({ live, hot, api }) => {
-  const tex = useClips(PHONE, live, "/images/objects/phone-medita-poster.jpg", hot, api);
-  const g = useRef();
-  const H = 3.2;
-  const W = (H * 720) / 1556;
-  const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(W + 0.1, H + 0.1, 0.27), { depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06), [W]);
-  const screen = useMemo(() => faceGeo(roundRect(W, H, 0.23), W, H), [W]);
-  useFrame((_, dt) => {
-    g.current.rotation.y = ease(g.current.rotation.y, hot && live ? 0.32 : 0.12, dt);
-  });
-  return (
-    <group ref={g} position={[0, H / 2 + 0.08, 0]} rotation={[-0.08, 0.12, 0]}>
-      <mesh geometry={body} castShadow>
-        <meshStandardMaterial color="#2b292e" roughness={0.32} metalness={0.5} />
-      </mesh>
-      <mesh geometry={screen} position={[0, 0, 0.074]}>
-        <meshBasicMaterial key={tex ? tex.uuid : 0} map={tex} color={tex ? "#fff" : "#c44408"} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-};
-
 const Bronze = ({ live, hot }) => {
   const map = useTex(`${O}bronze.webp`);
   const relief = useLoader(THREE.TextureLoader, withBase(`${O}bronze-relief.png`));
@@ -266,7 +168,7 @@ const EVERY = [
   { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
   { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
-  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0, 0.35], B: Phone },
+  { id: "20", p: [-0.95, -0.5], r: 0.06, s: 0.72, foot: [0.15, 1.75], B: Respiro },
   { id: "17", p: [0.85, -0.5], r: -0.08, s: 0.84, foot: [0, 0.35], B: HaltePhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
   { id: "12", p: [-2.05, 2.1], r: 0.16, s: 0.48, foot: [0, 0.5], B: Memes },
@@ -407,7 +309,9 @@ const Thing = ({ t, live, hot, setHot, api }) => {
     const el = api.current.labels[t.id];
     if (el) {
       const w = api.current.yawNow;
-      v.set(o.position.x + t.foot[1] * Math.sin(w), t.up || 0, o.position.z + t.foot[1] * Math.cos(w)).project(camera);
+      // where the name stands on the table: foot is [to the right, towards you], as seen from the camera
+      const [fx, fz] = t.foot;
+      v.set(o.position.x + fx * Math.cos(w) + fz * Math.sin(w), t.up || 0, o.position.z - fx * Math.sin(w) + fz * Math.cos(w)).project(camera);
       // an open label is 280 wide: kept whole on the screen, also under the things at the edges
       const half = hot ? 150 : 0;
       const lx = Math.max(half, Math.min(size.width - half, ((v.x + 1) / 2) * size.width));
