@@ -152,7 +152,7 @@ const plate = (poly, F) => {
   const p = geo.attributes.position;
   const uv = geo.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - F[0]) / F[2], (p.getY(i) - F[1]) / F[3]);
-  const sink = 0.02;
+  const sink = 0.05;
   for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, p.getY(i) - sink));
   geo.computeVertexNormals();
   return geo;
@@ -186,6 +186,20 @@ const useMark = () =>
     return { front: plate(L, F), back: plate(R, F), tex, coin };
   }, []);
 
+// the screen is lit from inside and takes no shadow, so the mark brings its own: a soft one on the glass at its foot
+const shadeTex = () => {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d");
+  const r = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, "rgba(40,18,8,0.62)");
+  r.addColorStop(0.45, "rgba(40,18,8,0.32)");
+  r.addColorStop(1, "rgba(40,18,8,0)");
+  x.fillStyle = r;
+  x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+};
+
 // matte. Under the night torch a light colour would burn to white: past full brightness it keeps its hue instead.
 // lift scales the light it gets from the sky
 const matte = (opts) => {
@@ -217,11 +231,12 @@ export const Respiro = ({ live, hot, api }) => {
   const dot = useRef();
   const t = useRef(START);
   const [phone, screen] = useMemo(phoneGeo, []);
+  const shade = useMemo(shadeTex, []);
   useEffect(
     () => () => {
-      [front, back, coin, tex, phone, screen, ...mats].forEach((x) => x.dispose());
+      [front, back, coin, tex, shade, phone, screen, ...mats].forEach((x) => x.dispose());
     },
-    [front, back, coin, tex, mats, phone, screen]
+    [front, back, coin, tex, shade, mats, phone, screen]
   );
   useFrame((_, dt) => {
     if (live) t.current = (t.current + dt) % CYCLE;
@@ -242,6 +257,10 @@ export const Respiro = ({ live, hot, api }) => {
         <mesh geometry={front} material={mats[0]} position={[0, 0, Z]} castShadow receiveShadow />
         <mesh geometry={back} material={mats[1]} position={[0, 0, -Z]} castShadow receiveShadow />
         <mesh ref={dot} geometry={coin} material={mats[2]} position={[0, (DOT_AT - LIFT / 2) * MH, 0]} castShadow receiveShadow />
+        <mesh position={[0, 0.006, 0.07]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
+          <planeGeometry args={[0.95, 0.62]} />
+          <meshBasicMaterial map={shade} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
       </group>
       <group position={[0, PHONE_BACK, 0]} rotation={[-Math.PI / 2, 0, YAW]}>
         <mesh geometry={phone} castShadow receiveShadow>
