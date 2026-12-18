@@ -333,23 +333,30 @@ const useLoop = (src, live, hot, api) => {
   }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
   return tex;
 };
+// the phone on the table, one shape and one size for every app shown on one (at PHONE_S, as all phones stand here)
+const PHONE_H = 2.75;
+export const PHONE_S = 0.84;
+export const PHONE_FACE = 0.062; // how far the screen sits in front of the middle of the body
+export const PHONE_BACK = 0.085; // and the back behind it
+const PHONE_W = (PHONE_H * 390) / 844;
+export const phoneGeo = () => [
+  new THREE.ExtrudeGeometry(roundRect(PHONE_W + 0.1, PHONE_H + 0.1, 0.22), { depth: 0.09, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06),
+  faceGeo(roundRect(PHONE_W, PHONE_H, 0.18), PHONE_W, PHONE_H),
+];
 export const HaltePhone = ({ live, hot, api }) => {
   const still = useTex(LOOP_STILL);
   const clip = useLoop(LOOP, live, hot, api);
-  const H = 2.75;
-  const W = (H * 390) / 844;
   const g = useRef();
-  const body = useMemo(() => new THREE.ExtrudeGeometry(roundRect(W + 0.1, H + 0.1, 0.22), { depth: 0.09, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06), [W]);
-  const face = useMemo(() => faceGeo(roundRect(W, H, 0.18), W, H), [W]);
+  const [body, face] = useMemo(phoneGeo, []);
   useFrame((_, dt) => {
     g.current.rotation.y = ease(g.current.rotation.y, hot && live ? -0.3 : -0.12, dt);
   });
   return (
-    <group ref={g} position={[0, H / 2 + 0.08, 0]} rotation={[-0.1, -0.12, 0]}>
+    <group ref={g} position={[0, PHONE_H / 2 + 0.08, 0]} rotation={[-0.1, -0.12, 0]}>
       <mesh geometry={body} castShadow>
         <meshStandardMaterial color="#26252b" roughness={0.32} metalness={0.5} />
       </mesh>
-      <mesh geometry={face} position={[0, 0, 0.062]}>
+      <mesh geometry={face} position={[0, 0, PHONE_FACE]}>
         <meshBasicMaterial key={clip ? clip.uuid : 0} map={clip || still} toneMapped={false} />
       </mesh>
     </group>

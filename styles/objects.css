@@ -198,7 +198,9 @@
   .ob-say { font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.4; margin: 24px 0 0; }
   .ob-thing { min-height: 82svh; justify-content: center; gap: 28px; cursor: pointer; }
   .ob-stage .ob-thing .ob-body { width: 84%; }
-  .ob-k-switch .ob-body { width: 46% !important; } .ob-k-rijks .ob-body, .ob-k-bronze .ob-body { width: 52% !important; }
+  .ob-k-switch .ob-body { width: 46% !important; } .ob-k-bronze .ob-body { width: 52% !important; }
+  /* the two phones at one scale: the picture of Unobravo is 84% wide, its phone lying down is wider than one standing */
+  .ob-k-rijkshunt .ob-body { width: 67% !important; }
   .ob-thing .phone-body { height: 112cqw; }
   .ob-label { align-self: stretch; text-align: left; padding: 0; background: none; font-size: 11cqw; line-height: 0.95; letter-spacing: -0.05em; font-weight: 800; }
   .ob-thing:hover .ob-label { background: none; color: rgb(var(--olive)); }

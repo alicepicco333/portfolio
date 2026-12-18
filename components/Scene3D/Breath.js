@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
-import { ease, faceGeo, roundRect, useTex } from "./Props";
+import { PHONE_BACK, PHONE_FACE, ease, phoneGeo, useTex } from "./Props";
 
 // Unobravo: the redesign's breathing exercise, Respiro 4-7-8, as a thing on the table. The Medita mark (two petals
 // and a dot) as thin matte plates: it fills for 4 seconds, holds for 7, empties for 8, and the dot above it lifts as
-// it fills. The phone lies in front of it on the same exercise, in step with it.
+// it fills. It stands on the top edge of the phone, which lies on its back, the screen up and its foot towards you,
+// on the same exercise and in step with it. The phone is the table's phone, the same size as rijkshunt's.
 const IN = 4;
 const HOLD = 7;
 const OUT = 8;
@@ -54,9 +55,10 @@ const useBreathClip = (live, hot, api) => {
       }
     };
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    t.generateMipmaps = false;
-    t.minFilter = THREE.LinearFilter;
+    // seen at a low angle: without the smaller copies its lines break up
+    t.anisotropy = 8;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
     let near = true;
     let rate = 1;
     const play = () => (near && rate > 0 && (held.current || room.busy) ? v.play().catch(() => {}) : v.pause());
@@ -126,7 +128,7 @@ const SAND = "#ebcdb6";
 const LENS = "#d2683f";
 const DOT = "#ec7243";
 
-const MH = 1.16; // the petals' height on the table
+const MH = 1.2; // the petals' height: nearly as wide as the phone they stand on
 // each petal is a thin plate cut to its own outline, the left one standing in front of the right with a gap
 // between them, so both outlines show where they cross
 const PLATE = 0.08;
@@ -201,26 +203,20 @@ const matte = (opts) => {
   return m;
 };
 
-// the phone, put down flat in front of the mark
-const PH_H = 1.05;
-const PH_W = (PH_H * 720) / 1556;
+// the phone lies a little turned; the mark stands on its glass, over the status bar, so the exercise stays in view
+const YAW = 0.16;
+const FAR = 1.2; // from the middle of the phone, which is the middle of the whole thing, back to the mark
+const GLASS = PHONE_BACK + PHONE_FACE;
 
 export const Respiro = ({ live, hot, api }) => {
   const [clip, ctl] = useBreathClip(live, hot, api);
   const { front, back, tex, coin } = useMark();
   // front plate, back plate, dot
   const mats = useMemo(() => [matte({ map: tex }), matte({ color: SAND }), matte({ color: DOT })], [tex]);
-  const g = useRef();
   const body = useRef();
   const dot = useRef();
   const t = useRef(START);
-  const [phone, screen] = useMemo(
-    () => [
-      new THREE.ExtrudeGeometry(roundRect(PH_W + 0.07, PH_H + 0.07, 0.15), { depth: 0.07, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.045),
-      faceGeo(roundRect(PH_W, PH_H, 0.12), PH_W, PH_H),
-    ],
-    []
-  );
+  const [phone, screen] = useMemo(phoneGeo, []);
   useEffect(
     () => () => {
       [front, back, coin, tex, phone, screen, ...mats].forEach((x) => x.dispose());
@@ -236,22 +232,22 @@ export const Respiro = ({ live, hot, api }) => {
     dot.current.position.y = (DOT_AT - LIFT * (1 - k)) * MH;
     const lift = 1 + NIGHT_LIFT * api.current.nightNow;
     mats.forEach((m) => (m.userData.lift.value = lift));
-    // pointed at, it turns a little, and the two plates show
-    g.current.rotation.y = ease(g.current.rotation.y, hot && live ? 0.45 : 0, live ? dt : 1, 4);
+    // pointed at, the mark turns a little on the phone, and the two plates show
+    body.current.rotation.y = ease(body.current.rotation.y, hot && live ? 0.45 : 0, live ? dt : 1, 4);
     if (ctl.current) ctl.current.steer(c);
   });
   return (
-    <group ref={g}>
-      <group ref={body}>
+    <group>
+      <group ref={body} position={[-FAR * Math.sin(YAW), GLASS, -FAR]}>
         <mesh geometry={front} material={mats[0]} position={[0, 0, Z]} castShadow receiveShadow />
         <mesh geometry={back} material={mats[1]} position={[0, 0, -Z]} castShadow receiveShadow />
         <mesh ref={dot} geometry={coin} material={mats[2]} position={[0, (DOT_AT - LIFT / 2) * MH, 0]} castShadow receiveShadow />
       </group>
-      <group position={[0.1, 0.062, 0.84]} rotation={[-Math.PI / 2, 0, 0.22]}>
+      <group position={[0, PHONE_BACK, 0]} rotation={[-Math.PI / 2, 0, YAW]}>
         <mesh geometry={phone} castShadow receiveShadow>
           <meshStandardMaterial color="#2b292e" roughness={0.32} metalness={0.5} />
         </mesh>
-        <mesh geometry={screen} position={[0, 0, 0.047]}>
+        <mesh geometry={screen} position={[0, 0, PHONE_FACE]}>
           <meshBasicMaterial key={clip.uuid} map={clip} toneMapped={false} />
         </mesh>
       </group>
