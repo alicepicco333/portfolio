@@ -30,16 +30,19 @@ def at(t):
     return k
 
 
-# the finished logo: the stillest moment between its drawing and its move to the top
-small = {k: Image.open(SRC + k + ".jpg").convert("L").resize((200, 432)) for k, t in T if 0.6 < t < 1.6}
-keys = [(k, t) for k, t in T if k in small]
-ink = lambda k: sum(small[k].histogram()[:110])
-full = max(ink(k) for k, t in keys if t < 1.0)
-done = next(t for k, t in keys if ink(k) >= full * 0.995 and t > 0.7)
-moves = next(t for k, t in keys if t > done and (ImageChops.difference(small[k], small[at(done)]).point(lambda v: 255 if v > 24 else 0).getbbox()))
+# the finished logo: the last moment before its yellow block leaves for the top of the screen, every letter drawn
+def block(k):
+    im = Image.open(SRC + k + ".jpg").convert("RGB").resize((200, 432))
+    r, g, b = im.split()
+    return ImageChops.subtract(g, b).point(lambda v: 255 if v > 90 else 0).getbbox()
+
+
+keys = [(k, t) for k, t in T if 0.7 < t < 1.8]
+rest = block(keys[0][0])
+moves = next(t for k, t in keys if abs((block(k) or rest)[1] - rest[1]) > 0)
 start = moves - 0.02
 end = T[-1][1]
-print(f"logo finished at {done:.2f}s, moves at {moves:.2f}s, recording ends at {end:.2f}s")
+print(f"logo moves at {moves:.2f}s, recording ends at {end:.2f}s")
 
 shutil.rmtree(TMP, ignore_errors=True)
 os.makedirs(TMP)

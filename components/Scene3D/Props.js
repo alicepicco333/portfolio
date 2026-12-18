@@ -355,7 +355,7 @@ const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot,
     const on = hot && live;
     if (lying) {
       // it turns on its foot, so the near edge stays on the table
-      const up = ease(g.current.userData.up || 0, on ? 0.1 : 0, dt, 5);
+      const up = ease(g.current.userData.up || 0, on ? 0.03 : 0, dt, 5);
       g.current.userData.up = up;
       const half = PHONE_H / 2 + 0.075;
       g.current.rotation.x = -Math.PI / 2 + up;
