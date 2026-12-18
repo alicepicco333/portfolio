@@ -377,10 +377,10 @@ const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot,
 };
 // Rijksmuseum: rijkshunt, the group's app: join, pick a colour, the hint, phone down, found, the quiz, points, a tile
 export const HaltePhone = (p) => <AppPhone {...p} clip="/videos/17-phone-loop.mp4" still="/images/objects/rijkshunt-phone-poster.webp" turn={-0.12} />;
-// de Voertaal: the sentence of the day, nouns sorted into de and het, a question built in its slots
-export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.12} />;
-// Unobravo: the redesign's breathing exercise, Respiro 4-7-8
-export const BreathPhone = (p) => <AppPhone {...p} clip="/images/objects/phone-breathe.mp4" still="/images/objects/phone-breathe-poster.jpg" turn={0.45} lying />;
+// de Voertaal: the sentence of the day, nouns sorted into de and het, a question built in its slots; it lies on the table
+export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.45} lying />;
+// Unobravo: the redesign's breathing exercise, Respiro 4-7-8, standing next to rijkshunt
+export const BreathPhone = (p) => <AppPhone {...p} clip="/images/objects/phone-breathe.mp4" still="/images/objects/phone-breathe-poster.jpg" turn={0.12} />;
 
 // Collective Decision Making in Shared Spaces: one lamp and five switches, no two alike. Each is somebody's say: the lamp
 // gives as much light as there are switches on. They follow the light, so the slider under the scene moves them too.
