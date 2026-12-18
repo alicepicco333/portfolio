@@ -3838,6 +3838,7 @@
         "outcome": "A public web app with lessons from A1 to C1. It has not been tested with users yet.",
         "stack": "TypeScript, React, Vite, Netlify"
       },
+      "short": "Voertaal",
       "shows": "How the grammar of a sentence can be the visual system of an app, from the word list to the course map.",
       "rank": 3,
       "decisions": [
