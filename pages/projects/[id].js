@@ -36,6 +36,12 @@ export async function getStaticPaths() {
   return { paths, fallback: false };
 }
 
+// gallery entries are a path or { src, caption }
+const plates = (list) =>
+  (list || [])
+    .map((item) => (typeof item === "string" ? { src: item, caption: "" } : { caption: "", ...item }))
+    .filter((item) => imageExists(item.src));
+
 export async function getStaticProps({ params }) {
   // the same order as the home page: finished work by its curated rank, then work in progress, then the archive
   const finished = portfolioData.projects.filter((p) => ORDER.includes(p.category) && !["Work in Progress", "Archive"].includes(p.category));
@@ -51,10 +57,9 @@ export async function getStaticProps({ params }) {
     props: {
       project: {
         ...project,
-        // gallery entries are a path or { src, caption }
-        gridImages: (project.gridImages || [])
-          .map((item) => (typeof item === "string" ? { src: item, caption: "" } : { caption: "", ...item }))
-          .filter((item) => imageExists(item.src)),
+        gridImages: plates(project.gridImages),
+        // finished screens that lead the page, straight after the first picture; gridImages stay at the end
+        screens: plates(project.screens),
         highlightCaption: project.highlightCaption || "",
         highlightImage: highlight,
         introText: realText(project.introText) || project.description,
@@ -65,6 +70,16 @@ export async function getStaticProps({ params }) {
     },
   };
 }
+
+// one picture across the page, opening full size
+const Shot = ({ src, caption, title, n }) => (
+  <figure className="pj-wide">
+    <a href={withBase(src)} target="_blank" rel="noreferrer" aria-label={`Image ${n} full size (opens in a new tab)`}>
+      <img src={withBase(src)} alt={caption ? "" : `${title}, image ${n}`} loading="lazy" />
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);
 
 // the one row every part of a project page is built from: its name on the left, the text on the right
 const Row = ({ title, children }) => (
@@ -125,9 +140,16 @@ export default function ProjectPage({ project, next }) {
             ) : (
               <img src={withBase(p.highlightImage)} alt={p.highlightCaption || p.title} fetchpriority="high" />
             )}
-            {p.highlightCaption && <figcaption>{p.highlightCaption}</figcaption>}
+            {p.highlightCaption && (
+              <figcaption>
+                {p.highlightCaption}
+                {p.highlightLoop?.note && <span className="pj-row-note"> {p.highlightLoop.note}</span>}
+              </figcaption>
+            )}
           </figure>
         )}
+
+        {p.screens.map((im, k) => <Shot key={im.src} {...im} title={p.title} n={k + 1} />)}
 
         {p.summary?.brief && <Row title="The problem"><p>{p.summary.brief}</p></Row>}
         {p.summary?.method && <Row title={p.methodTitle || (p.collaborators?.length ? "What we did" : "What I did")}><p>{p.summary.method}</p></Row>}
@@ -182,14 +204,7 @@ export default function ProjectPage({ project, next }) {
           </>
         )}
         {plainGrid &&
-          p.gridImages.map(({ src, caption }, k) => (
-            <figure key={src} className="pj-wide">
-              <a href={withBase(src)} target="_blank" rel="noreferrer" aria-label={`Image ${k + 1} full size (opens in a new tab)`}>
-                <img src={withBase(src)} alt={caption ? "" : `${p.title}, image ${k + 1}`} loading="lazy" />
-              </a>
-              {caption && <figcaption>{caption}</figcaption>}
-            </figure>
-          ))}
+          p.gridImages.map((im, k) => <Shot key={im.src} {...im} title={p.title} n={p.screens.length + k + 1} />)}
 
         <Row title="Details">
           <dl className="pj-meta">

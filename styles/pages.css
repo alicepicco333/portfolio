@@ -59,6 +59,8 @@
 .pj-wide img { display: block; width: 100%; height: auto; }
 .pj main figcaption, .pj main figcaption span { font-size: 18px; line-height: 1.4; color: rgb(var(--ink)); }
 .pj-wide figcaption { margin-top: 12px; max-width: 44em; }
+/* the loop shows one phone below 600px (LoopImage), so the words about the others go too */
+@media (max-width: 599px) { .pj main .pj-row-note { display: none; } }
 .pj main .pj-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 32px; padding: var(--gap) var(--pad) 0; scroll-margin-top: 24px; align-items: start; }
 .pj main .pj-sec .pj-sec { padding: 0; grid-column: 1 / -1 !important; }
 .pj main section:not(.pj-sec):has(> .pj-sec.is-head) { padding: var(--gap) 0 0; max-width: none; } .pj main .pj-sec.is-head { padding-top: 0; }
