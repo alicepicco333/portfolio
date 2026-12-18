@@ -97,6 +97,8 @@
 @media (max-width: 899px) { .pj main .pj-body > p, .pj main .pj-sec > p { font-size: 20px; } .pj-sec > p { margin-top: 0; } }
 
 .pj-more { padding: var(--gap) 0 0; }
+/* a board of five screens is too small on a phone: there it keeps a readable size and scrolls sideways */
+@media (max-width: 745px) { .pj main a.is-board { overflow-x: auto; margin-right: calc(-1 * var(--pad)); } .pj main a.is-board img { width: 1080px; max-width: none; } }
 .pj-more > summary { margin: 0 var(--pad); width: max-content; max-width: calc(100% - 2 * var(--pad)); min-height: 48px; cursor: pointer; font-size: clamp(22px, 1.75vw, 28px); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .pj-more > summary:hover { color: rgb(var(--olive)); }
 .pj-slide:first-of-type { padding-top: var(--gap); }

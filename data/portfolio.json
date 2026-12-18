@@ -2219,12 +2219,7 @@
       "description": "A research-led redesign of Unobravo's website and app that makes starting online therapy easier to understand, compare and trust.",
       "line": "HCI course concept for an online therapy app, based on interviews and user tests",
       "introText": "Unobravo connects people with therapists over video call. Its website tried to be a marketing page, a guide and an onboarding flow at once, and the app offered no explanation of the service at all. I redesigned both, from interviews to a tested Figma prototype. A concept redesign made for an HCI course; not affiliated with Unobravo.",
-      "gridImages": [
-        "/images/projects/20-a.jpg",
-        "/images/projects/20-b.jpg",
-        "/images/projects/20-c.jpg",
-        "/images/projects/20-d.jpg"
-      ],
+      "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
@@ -2408,7 +2403,7 @@
             {
               "title": "Calm, not clinical",
               "text": "Soft colours and rounded shapes; neither hospital-like nor a playful wellness app.",
-              "design": "A restrained palette, one accent and gentle motion"
+              "design": "Cream backgrounds, rounded shapes and slow motion. The stronger colours came with the December 2026 refresh and have not been tested yet"
             }
           ]
         },
@@ -3165,7 +3160,7 @@
           {
             "src": "/images/projects/unobravo/flow-07-wellbeing.jpg",
             "alt": "Five screens for between sessions: Home with a suggested breathing break; the Meditate library of short practices chosen with the therapist; a guided 4-7-8 breathing exercise; the diary with a mood check-in; and a private progress view with sessions, practice minutes and average mood per week.",
-            "caption": "07 · Between sessions: short guided practices and a private view of progress, suggested by the therapist",
+            "caption": "07 · Between sessions: short guided practices suggested by the therapist, and a view of progress only the two of them can see",
             "strings": [
               [
                 "Medita",
@@ -3208,7 +3203,7 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section completed: each section adds a person, and the third completes the mark"
+            "caption": "Section 2 completed: a second person joins the first. After section 3 the two lean together into the Unobravo mark"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
@@ -3233,7 +3228,7 @@
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
-          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and ten illustrations. On cards and controls each colour has one job: orange is for actions, pink marks a selection, sand holds information, lime marks something positive or recommended, and forest green is a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
+          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and ten illustrations. On cards and controls, orange is for the main action, pink for selected and suggested items, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
           "primitives": [
             {
               "name": "cream",
@@ -3563,8 +3558,8 @@
           ],
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
-            "meta": "Petali: ten scenes built from the Unobravo mark",
-            "lead": "The logo is two people: two round heads over two leaning bodies. Every illustration starts from those shapes, flat, in orange, burgundy, coral, pink and forest green on a coloured panel, with a third colour where two bodies overlap. A few add one plain shape, such as a moon or a cloud. The questionnaire ends with the mark itself.",
+            "meta": "Ten scenes built from the Unobravo mark",
+            "lead": "The logo is two people: two round heads over two leaning bodies. Every illustration starts from those shapes, flat, in orange, burgundy, coral, pink and forest green on a coloured panel, with a third colour where two bodies overlap. A few add one plain shape, such as a moon or stepping stones. The questionnaire ends with the mark itself.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
@@ -3578,17 +3573,17 @@
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore1.svg",
-                "name": "Fiore 1",
+                "name": "Sezione 1",
                 "use": "Section 1 completed"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore2.svg",
-                "name": "Fiore 2",
+                "name": "Sezione 2",
                 "use": "Section 2 completed"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore3.svg",
-                "name": "Fiore 3",
+                "name": "Sezione 3",
                 "use": "Section 3 completed: the mark"
               },
               {
@@ -3684,9 +3679,9 @@
             }
           }
         },
-        "flowsLead": "86 screens across seven flows, built from one set of components, colour tokens and illustrations.",
+        "flowsLead": "86 screens across seven flows, built from one set of components, colour tokens and illustrations. Three of the flows are shown here; the prototype below has all of them.",
         "beforeAfterPairs": {
-          "lead": "The original app next to my redesign. Pick a screen to see what changed.",
+          "lead": "The original app next to my redesign. Pick a screen to see what changed. In the original screens, names, photos and personal answers are covered.",
           "pairs": [
             {
               "key": "welcome",
@@ -3707,7 +3702,7 @@
               "label": "Proposals",
               "issues": "I03, I06",
               "before": "One therapist per swipe: a large photo, a name and little else to compare.",
-              "after": "Three proposals side by side with approach, languages, first slot and price, plus why each was suggested."
+              "after": "Three proposals in one carousel, each with approach, languages, first slot and price. The profile explains why each was suggested."
             },
             {
               "key": "booking",
@@ -3768,7 +3763,7 @@
         "brief": "People hesitate to start online therapy: how the service works, matching, prices and privacy were hard to understand.",
         "role": "Solo: research, UX and UI design, prototyping and testing.",
         "method": "Interviews, expert review and think-aloud tests; three design iterations; a summative usability test.",
-        "outcome": "SUS rose from 75 to 91.25, with 100% task success and zero errors (4 participants).",
+        "outcome": "In the last test, on version 2 and before the visual refresh, the SUS score was 91.25, against 75 for the original app. All four participants completed every task.",
         "stack": "Figma, prototyping, SUS"
       },
       "shows": "Trust through transparency: research, three iterations and a measured gain in usability.",

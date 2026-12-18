@@ -43,7 +43,7 @@ function Lead({ children }) {
 function Figure({ src, alt, caption, strings, lang = "it", className = "" }) {
   return (
     <figure className={`flex flex-col gap-2 ${className}`}>
-      <a href={withBase(src)} target="_blank" rel="noreferrer" className="block overflow-hidden bg-paper">
+      <a href={withBase(src)} target="_blank" rel="noreferrer" className={`block overflow-hidden bg-paper ${strings ? "is-board" : ""}`}>
         <img src={withBase(src)} alt={alt} loading="lazy" className="h-auto w-full" />
       </a>
       {(caption || strings) && (
@@ -132,7 +132,7 @@ function PrototypeEmbed({ src, poster }) {
         <button type="button" onClick={() => setActive(true)} className="group block h-full w-full">
           {poster && <img src={withBase(poster)} alt="" className="h-full w-full object-cover" loading="lazy" />}
           <span className="fu-btn fu-btn-primary on-picture absolute bottom-6 left-6">
-            Load the interactive prototype ▶
+            Load the prototype ▶
           </span>
         </button>
       )}
@@ -405,7 +405,7 @@ export default function CaseStudy({ data }) {
     )],
     flows: ["design", flows.length > 0, "Final design", () => (
       <>
-        <Lead>{data.flowsLead || "86 screens across seven flows, built from 34 components and 34 design tokens."}</Lead>
+        <Lead>{data.flowsLead}</Lead>
         {data.flowsNote && <p className="fu-meta max-w-[68ch] text-fieldgrey">{data.flowsNote}</p>}
         {flows.filter((_, i) => !data.showFlows || data.showFlows.includes(i)).map((f) => (
           <Figure key={f.src} {...f} />
@@ -467,7 +467,7 @@ export default function CaseStudy({ data }) {
           <table className="w-full text-left text-[16px]">
             <thead>
               <tr className="border-b border-ink/30">
-                <th className="py-2 pr-4 font-medium text-fieldgrey">Task (final version)</th>
+                <th className="py-2 pr-4 font-medium text-fieldgrey">Task (version 2)</th>
                 <th className="py-2 pr-4 font-medium text-fieldgrey">Avg time</th>
                 <th className="py-2 pr-4 font-medium text-fieldgrey">Success</th>
                 <th className="py-2 font-medium text-fieldgrey">Errors</th>

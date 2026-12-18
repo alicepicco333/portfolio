@@ -248,7 +248,7 @@ function CastCard({ m, traits, protagonist, wide = false }) {
           <span className="text-[14px] leading-snug text-graphite">{m.job}</span>
         </div>
       </div>
-      <span className="fu-meta self-start border border-ink px-2 py-1">{m.segment}</span>
+      <span className="fu-meta self-start">{m.segment}</span>
       <blockquote className="text-[18px] leading-snug">“{m.quote}”</blockquote>
       <p className="text-[14px] leading-relaxed text-graphite">{m.summary}</p>
       </div>
@@ -365,7 +365,7 @@ function CastChart({ members, traits, notes, clusters }) {
           <p className="min-h-[44px] text-[14px] leading-snug text-graphite" aria-live="polite">
             {inCluster
               ? `${cluster}: ${inCluster.map((id) => members.find((m) => m.id === id).name.split(" ")[0]).join(", ")}.`
-              : "Hover a name to isolate its shape. The protagonist, Luca, is the outer edge the others fall inside."}
+              : "Hover a name to isolate its shape. Luca, the protagonist, has the top score on five of the six traits."}
           </p>
         </div>
         <div className="overflow-x-auto">
@@ -589,7 +589,7 @@ export function UrgencyExplorer({ data }) {
           <div className="flex flex-wrap gap-4 text-[14px] text-graphite">
             <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full bg-olive" /> Critical</span>
             <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full bg-ink" /> High</span>
-            <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full border-2 border-ink" /> Medium or low</span>
+            <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-3 rounded-full" style={{ boxShadow: "inset 0 0 0 2px rgb(var(--ink))" }} /> Medium or low</span>
             <span className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-4 bg-olive/20" /> Top-priority zone (both ≥ 3.5)</span>
           </div>
         </div>
@@ -760,7 +760,7 @@ export function DesignSystem({ data }) {
                   </span>
                 </span>
                 <span
-                  className="min-w-0 truncate text-[#1A1B1F] dark:text-ink"
+                  className="min-w-0 break-words text-[#1A1B1F] dark:text-ink"
                   style={{ fontFamily: `'${t.family}', sans-serif`, fontWeight: t.weight, letterSpacing: t.tracking, fontSize: t.size, lineHeight: `${t.line}px` }}
                 >
                   {t.sample}
