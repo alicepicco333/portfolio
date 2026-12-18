@@ -2736,7 +2736,7 @@
               "title": "Mediate, never test"
             }
           ],
-          "photoNote": "Portraits: Unsplash, chosen to match each persona."
+          "photoNote": "The personas are fictional and their portraits were generated with AI."
         },
         "issues": [
           {
@@ -3723,7 +3723,7 @@
           ],
           "path": "/images/projects/unobravo/before-after/"
         },
-        "flowsNote": "The screens are in Italian, the language of Unobravo’s users and of the interviews and tests. The key text on each screen is translated under it.",
+        "flowsNote": "The screens are in Italian, the language of Unobravo’s users and of the interviews and tests. The key text on each screen is translated under it. The therapists are fictional and their portraits were generated with AI.",
         "show": [
           "flows",
           "pairs",
