@@ -39,6 +39,7 @@ const canGL = () => {
 
 // The homepage: the projects as things on a surface (drag them, click to open), or as one sortable table.
 const O = "/images/objects/";
+const BREATHE = "/images/projects/unobravo/motion-breathe"; // dark all the way, so the list stays readable over it
 const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} className={cls} />;
 
 // x, y: centre, in % of the stage; w: width in % of the stage
@@ -211,7 +212,7 @@ const List = ({ projects, live }) => {
       {on && (
         <div className="ob-backdrop" aria-hidden="true">
           {on.id === "20" ? (
-            <div className="ob-clip"><PhoneMockup clip="/videos/20-phone-loop.mp4" poster={`${O}unobravo-phone-poster.webp`} playing={live} /></div>
+            <div className="ob-clip"><PhoneMockup clip={`${BREATHE}.mp4`} poster={`${BREATHE}-poster.webp`} playing={live} /></div>
           ) : (
             <img key={on.id} {...behind(on.id)} alt="" draggable={false} />
           )}
