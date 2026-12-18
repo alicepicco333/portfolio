@@ -1,0 +1,157 @@
+<!doctype html><meta charset="utf8">
+<!-- Unobravo on the homepage phone: one loop through the app, no faces. film.js steps window.at(t) and films it.
+     The screens are the Figma exports in screens/, cut into parts so that they can move on their own. -->
+<style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0}
+body{width:393px;height:852px;overflow:hidden;background:#FDF7E7;font-family:"DM Sans";color:#1C1A17;-webkit-font-smoothing:antialiased}
+#s,.scr,.lay{position:absolute;inset:0}
+#s{overflow:hidden}
+.scr{background:#FDF7E7;visibility:hidden}
+.p{position:absolute;background-size:393px 852px;background-repeat:no-repeat;will-change:transform}
+.row{position:absolute;left:24px;width:346px;height:51.5px;border-radius:16px;background:#fff;border:1px solid #DCCFB0}
+.row i{position:absolute;left:15px;top:13.5px;width:23px;height:23px;border:2px solid #1C1A17;border-radius:50%}
+.row span{position:absolute;left:49px;top:13px;font-size:16px;font-weight:500;line-height:23px;white-space:nowrap}
+.row b{position:absolute;inset:-1px;border-radius:16px;background:#FFC9BC;border:2px solid #1C1A17}
+.row u{position:absolute;left:15px;top:13.5px;width:23px;height:23px;border-radius:50%;background:#C84200}
+.row svg{position:absolute;left:0;top:0;width:23px;height:23px}
+.dot{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#1C1A17;opacity:0;pointer-events:none}
+</style>
+<div id="s"></div>
+<script>
+const S = document.getElementById("s");
+const el = (p, cls, css = {}) => { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, css); p.append(e); return e; };
+const part = (p, shot, x, y, w, h, css = {}) => el(p, "p", { left: x + "px", top: y + "px", width: w + "px", height: h + "px", backgroundImage: `url(screens/${shot}.png)`, backgroundPosition: `${-x}px ${-y}px`, ...css });
+const box = (p, x, y, w, h, bg, r = 0, css = {}) => el(p, "", { position: "absolute", left: x + "px", top: y + "px", width: w + "px", height: h + "px", background: bg, borderRadius: r + "px", ...css });
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const k = (t, a, d) => clamp((t - a) / d);
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const io = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+// a damped spring from 0 to 1: z is the damping, f the speed
+const spring = (t, a, f = 13, z = .62) => { const x = t - a; if (x <= 0) return 0; const w = f * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * f * x) * (Math.cos(w * x) + (z * f / w) * Math.sin(w * x)); };
+const tf = (e, x = 0, y = 0, s = 1, r = 0) => { e.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`; };
+const show = (e, v) => { e.style.visibility = v ? "visible" : "hidden"; };
+// pressed: down in 90 ms, back in 160
+const press = (t, a) => (t < a ? 0 : t < a + .09 ? (t - a) / .09 : 1 - clamp((t - a - .09) / .16));
+
+/* ── 1 · start of the questionnaire ── */
+const A = el(S, "scr"); const IN = "2.1.01";
+part(A, IN, 24, 60, 60, 40);
+const a0 = box(A, 24, 164, 346, 173.5, "#FFC9BC", 20, { overflow: "hidden" });
+const inA = (x, y, w, h, o) => { const e = part(a0, IN, x, y, w, h, { left: x - 24 + "px", top: y - 164 + "px", transformOrigin: o }); return e; };
+const aShadow = inA(44, 303, 120, 32, "50% 50%"), aOne = inA(40, 178, 116, 116, "50% 60%"), aMan = inA(192, 186, 178, 152, "50% 100%");
+const aText = [part(A, IN, 20, 344, 354, 38), part(A, IN, 20, 386, 354, 50), part(A, IN, 20, 440, 354, 38), part(A, IN, 20, 482, 354, 80), part(A, IN, 20, 576, 354, 132)];
+const aBtn = part(A, IN, 20, 764, 354, 60);
+
+/* ── 2 · a question ── */
+const B = el(S, "scr"); const QU = "2.1.02";
+part(B, QU, 24, 60, 60, 40); part(B, QU, 20, 122, 354, 26);
+box(B, 24, 152, 346, 8.5, "#F3EAD3", 5, { border: "1.5px solid #1C1A17" });
+const bBar = box(B, 24, 152, 70, 8.5, "#C84200", 5, { border: "1.5px solid #1C1A17" });
+part(B, QU, 20, 184, 354, 132);
+const CH = 3, bRows = ["Ansia o stress", "Tristezza o depressione", "Problemi relazionali", "Cambiamenti importanti nella vita", "Crescita personale"].map((t, i) => {
+  const r = el(B, "row", { top: 336.5 + i * 60.1 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 23 23" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12l3.2 3.2L16 8.6" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
+const bWhy = part(B, QU, 20, 648, 354, 52), bBtn = part(B, QU, 20, 764, 354, 60);
+const bSel = bRows[CH].querySelector("b"), bU = bRows[CH].querySelector("u"), bPath = bRows[CH].querySelector("path");
+
+/* ── 3 · book a day and a time ── */
+const C = el(S, "scr"); const CA = "5.04";
+part(C, CA, 24, 60, 60, 40); part(C, CA, 20, 122, 354, 70);
+const cSub = part(C, CA, 20, 194, 354, 26); part(C, CA, 20, 228, 354, 378);
+box(C, 127, 437, 52, 48, "#fff"); const cNum = el(C, "", { position: "absolute", left: "127px", top: "437px", width: "52px", height: "48px", font: '400 14px/47.5px "DM Sans"', textAlign: "center" }); cNum.textContent = "11";
+const cDay = part(C, CA, 127, 437, 52, 48, { clipPath: "ellipse(24.5px 23px at 50% 48%)", transformOrigin: "50% 50%" });
+const cLab = part(C, CA, 20, 616, 354, 28);
+const cT = [[22, 73], [99, 73], [175, 71], [249, 71]].map(([x, w]) => part(C, CA, x, 648, w, 50));
+const cFree = el(C, "", { position: "absolute", left: "101.3px", top: "651.5px", width: "67.8px", height: "43px", borderRadius: "8px", border: "1.5px solid #1C1A17", background: "#fff", font: '400 14px/40px "DM Sans"', textAlign: "center" }); cFree.textContent = "14.00";
+const cBtn = part(C, CA, 20, 764, 354, 60);
+
+/* ── 4 · appointments, 5 · meditate: two tabs of one bar ── */
+const D = el(S, "scr"); const AP = "6.02", ME = "6.16";
+const d1 = el(D, "lay"), d2 = el(D, "lay");
+const dT = part(d1, AP, 20, 56, 354, 40), dL = part(d1, AP, 20, 114, 354, 34);
+const dCard = box(d1, 24, 154.5, 346, 152, "#2C3F17", 20, { overflow: "hidden" });
+const inD = (x, y, w, h, o) => part(dCard, AP, x, y, w, h, { left: x - 24 + "px", top: y - 154.5 + "px", transformOrigin: o });
+const dPet = inD(258, 154.5, 112, 98, "100% 0%"), dTx = inD(30, 172, 222, 118), dFree = inD(254, 254, 112, 36, "100% 50%");
+const dCal = [part(d1, AP, 20, 328, 354, 34), part(d1, AP, 20, 364, 354, 380)];
+box(dCal[1], 108, 208, 50, 48, "#fff"); const dNum = el(dCal[1], "", { position: "absolute", left: "108px", top: "208px", width: "50px", height: "48px", font: '400 14px/49px "DM Sans"', textAlign: "center" }); dNum.textContent = "11";
+const dDay = part(dCal[1], AP, 128, 572, 50, 50, { left: "108px", top: "208px", clipPath: "circle(22.4px at 25px 25px)" });
+const eTop = part(d2, ME, 20, 56, 354, 92);
+const eCard = el(d2, "lay", { transformOrigin: "50% 40%" }); part(eCard, ME, 22, 154, 350, 363, { clipPath: "inset(2px round 22px)" });
+const eBtn = part(eCard, ME, 40, 444, 314, 58, { clipPath: "inset(0 round 28px)" });
+const eL = [part(d2, ME, 20, 524, 354, 50), part(d2, ME, 20, 582, 354, 80), part(d2, ME, 20, 666, 354, 80)];
+const bar = el(D, "lay"); const bar1 = part(bar, AP, 14, 758, 368, 72), bar2 = part(bar, ME, 14, 758, 368, 72);
+// at rest: Agenda comes from the Medita screen and the other way round; the active pill is a window on both active icons
+const rest1 = part(bar, ME, 96, 768, 66, 36), rest2 = part(bar, AP, 166, 768, 66, 36);
+const act = el(bar, "lay", {}); box(act, 96, 770, 140, 36, "#C84200"); part(act, AP, 117, 777, 25, 21); part(act, ME, 187, 777, 25, 21);
+const rim = box(bar, 0, 773, 48, 29.4, "transparent", 15, { border: "2px solid #1C1A17" });
+
+/* the status bar and the home bar of the light screens */
+const bars = el(S, "lay"); part(bars, AP, 0, 0, 393, 54); part(bars, AP, 110, 834, 173, 14);
+
+/* ── 0 · the breathing exercise, from its own clip ── */
+const F = el(S, "lay", { overflow: "hidden", background: "#641414" }); const fImg = document.createElement("img"); Object.assign(fImg.style, { position: "absolute", inset: 0, width: "393px", height: "852px", objectFit: "cover" }); F.append(fImg);
+const dots = [0, 1].map(() => el(S, "dot"));
+
+const T = { down: 5.62, aTap: 7.75, b: 7.95, row: 9.7, bTap: 10.75, c: 10.95, day: 12.3, time: 13.4, cTap: 14.3, d: 14.5, tab: 16.65, go: 18.75, f: 18.95, end: 19.8 };
+const TAPS = [[5.4, 196, 794, 1], [T.aTap, 196, 793], [T.row, 180, 543], [T.bTap, 196, 793], [T.day, 153, 461], [T.time, 135, 673], [T.cTap, 196, 793], [T.tab, 199.5, 787], [T.go, 197, 473, 1]];
+window.END = T.end;
+const load = (i) => new Promise((ok) => { const s = `frames/${String(i).padStart(3, "0")}.png`; if (fImg.getAttribute("src") === s) return ok(); fImg.onload = () => fImg.decode().then(ok, ok); fImg.src = s; });
+
+window.at = async (t) => {
+  const last = window.LAST || 179;
+  await load(t < T.f ? Math.min(last, Math.round(t * 30)) + 1 : 1);
+  // 0: the sheet goes down
+  const dn = io(k(t, T.down, .6));
+  show(F, t < T.down + .6 || t >= T.f);
+  F.style.clipPath = "none"; F.style.opacity = 1; F.style.borderRadius = dn ? "34px" : 0; tf(F, 0, t < T.f ? dn * 860 : 0); tf(fImg); fImg.style.opacity = 1;
+
+  // 1
+  const pu = io(k(t, T.b, .52)); show(A, t >= T.down && t < T.b + .52); tf(A, -118 * pu, 0, .965 + .035 * dn);
+  tf(aMan, 0, 160 * (1 - spring(t, T.down + .2, 10, .7))); const one = spring(t, T.down + .42, 13, .5); tf(aOne, 0, -14 * (1 - one), Math.max(.001, one), -24 * (1 - one));
+  aShadow.style.transform = `scaleX(${spring(t, T.down + .46, 13, .6)})`;
+  aText.forEach((e, i) => { const q = out(k(t, T.down + .12 + i * .07, .45)); tf(e, 0, 18 * (1 - q)); e.style.opacity = q; });
+  tf(aBtn, 0, 2 * press(t, T.aTap), 1 - .025 * press(t, T.aTap));
+
+  // 2
+  const pc = io(k(t, T.c, .52)); show(B, t >= T.b && t < T.c + .52); tf(B, 393 * (1 - pu) - 118 * pc);
+  bBar.style.width = 8.5 + (70 - 8.5) * out(k(t, T.b + .45, .6)) + "px";
+  bRows.forEach((e, i) => { const q = spring(t, T.b + .16 + i * .06, 12, .85); const pr = i === CH ? press(t, T.row) : 0; tf(e, 46 * (1 - q), 0, 1 - .03 * pr); });
+  const sel = t >= T.row + .08; bSel.style.opacity = out(k(t, T.row + .06, .16)); const u = spring(t, T.row + .1, 18, .5); bU.style.transform = `scale(${sel ? Math.max(0, u) : 0})`; bPath.setAttribute("stroke-dashoffset", 1 - out(k(t, T.row + .2, .22)));
+  tf(bBtn, 0, 2 * press(t, T.bTap), 1 - .025 * press(t, T.bTap)); bWhy.style.opacity = out(k(t, T.b + .5, .4));
+
+  // 3
+  const pd = out(k(t, T.d, .45)); show(C, t >= T.c && t < T.d + .45); tf(C, 393 * (1 - pc), 0, 1 - .03 * pd);
+  const day = spring(t, T.day + .06, 16, .5); tf(cDay, 0, 0, Math.max(.001, day)); cDay.style.opacity = t > T.day + .06 ? 1 : 0;
+  const sb = out(k(t, T.day + .15, .3)); cSub.style.opacity = sb; tf(cSub, 0, 8 * (1 - sb)); cLab.style.opacity = sb;
+  cT.forEach((e, i) => { const q = spring(t, T.day + .22 + i * .07, 14, .62), o = clamp(q * 1.6); const pr = i === 1 ? press(t, T.time) : 0; tf(e, 0, 22 * (1 - q), 1 - .06 * pr); e.style.opacity = o; if (i === 1) { if (t < T.time + .08) e.style.opacity = 0; tf(cFree, 0, 22 * (1 - q), 1 - .06 * pr); cFree.style.opacity = t < T.time + .08 ? o : 0; } });
+  cBtn.style.opacity = .38 + .62 * out(k(t, T.time + .1, .25)); tf(cBtn, 0, 2 * press(t, T.cTap), 1 - .025 * press(t, T.cTap));
+
+  // 4
+  show(D, t >= T.d); D.style.opacity = t < T.d + .45 ? k(t, T.d, .22) : 1; tf(D, 0, 0);
+  const tb = T.tab + .1, go = io(k(t, tb, .42)); show(d1, t >= T.d && t < tb + .34); d1.style.opacity = 1 - k(t, tb, .26); tf(d1, -46 * go);
+  [dT, dL].forEach((e, i) => { const q = out(k(t, T.d + .2 + i * .06, .4)); tf(e, 0, 20 * (1 - q)); e.style.opacity = q; });
+  const cd = spring(t, T.d + .14, 11, .66); tf(dCard, 0, 70 * (1 - cd), .9 + .1 * cd); dCard.style.opacity = clamp(cd * 2);
+  const pt = spring(t, T.d + .4, 9, .5); tf(dPet, 0, 0, Math.max(.001, pt), 40 * (1 - pt)); const fr = spring(t, T.d + .62, 15, .5); tf(dFree, 0, 0, Math.max(.001, fr));
+  dCal.forEach((e, i) => { const q = spring(t, T.d + .24 + i * .06, 11, .8); tf(e, 0, 60 * (1 - q)); e.style.opacity = clamp(q * 1.6); });
+  const dd = spring(t, T.d + .85, 15, .5); tf(dDay, 0, 0, Math.max(.001, dd)); dDay.style.opacity = t > T.d + .85 ? 1 : 0;
+  const br = spring(t, T.d + .2, 11, .75); tf(bar, 0, 110 * (1 - br));
+
+  // the tabs: the pill slides, its edge leads
+  const a = spring(t, tb, 15, .72), b = spring(t, tb + .05, 13, .72), L = 105.4 + 70.1 * b, R = 153.4 + 70.1 * a;
+  act.style.clipPath = `inset(773px ${393 - Math.max(R, L + 30)}px ${852 - 802.4}px ${L}px round 15px)`; rim.style.left = L + "px"; rim.style.width = Math.max(R, L + 30) - L + "px"; bar2.style.opacity = go;
+
+  // 5
+  show(d2, t >= tb); const inn = (i) => spring(t, tb + .08 + i * .06, 12, .78);
+  [eTop, eCard, ...eL].forEach((e, i) => { const q = inn(i); tf(e, 52 * (1 - q), 0, e === eCard ? .96 + .04 * q : 1); e.style.opacity = clamp(q * 1.8); });
+  tf(eBtn, 0, 2 * press(t, T.go), 1 - .03 * press(t, T.go));
+  show(bars, t >= T.down);
+
+  // 6: the card opens into the exercise
+  if (t >= T.f) {
+    const q = io(k(t, T.f, .68)), m = (x, y) => x + (y - x) * q; F.style.borderRadius = 0;
+    F.style.clipPath = `inset(${m(156, 0)}px ${m(23, 0)}px ${m(337, 0)}px ${m(24, 0)}px round ${m(20, 0)}px)`; F.style.opacity = out(k(t, T.f, .2)); fImg.style.transformOrigin = "50% 44.6%"; tf(fImg, 0, -128 * (1 - q), .6 + .4 * q); fImg.style.opacity = 1;
+  }
+  // a finger
+  let n = 0; for (const [at, x, y, w] of TAPS) { const q = (t - at + .1) / .42; if (q < 0 || q > 1 || n > 1) continue; const e = dots[n++]; e.style.left = x + "px"; e.style.top = y + "px"; e.style.background = w ? "#FDF7E7" : "#1C1A17"; e.style.opacity = .24 * (q < .25 ? q / .25 : 1 - (q - .25) / .75); e.style.transform = `scale(${.55 + .6 * out(q)})`; } for (; n < 2; n++) dots[n].style.opacity = 0;
+};
+</script>

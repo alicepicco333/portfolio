@@ -1,0 +1,3 @@
+#!/bin/sh
+# after film.js: the clip and the still for the phone on the homepage table
+cd "$(dirname "$0")/../.." && W=.tmp-perf/unobravo/loop && ffmpeg -v error -y -framerate 30 -i $W/out/%04d.jpg -an -vf "scale=780:1688:flags=lanczos+accurate_rnd:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -crf 24 -tune animation -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart public/videos/20-phone-loop.mp4 && py -I -c "from PIL import Image; Image.open('$W/out/0000.jpg').convert('RGB').resize((780,1688),Image.LANCZOS).save('public/images/objects/unobravo-phone-poster.webp',quality=86,method=6)"

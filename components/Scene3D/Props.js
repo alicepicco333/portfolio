@@ -269,7 +269,8 @@ const TULIP =
   "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
 
 // The three phones on the table, each with a recording of its app in use, the app's own press states and screen changes
-// included. The clips play while the room is awake or the phone is pointed at and stop off screen; with motion off a
+// included. The clips play while the room is awake and one round longer (Pace), or while the phone is pointed at, and stop
+// off screen; with motion off a
 // phone shows its still, the clip's first frame.
 const useLoop = (src, live, hot, api) => {
   const dom = useThree((s) => s.gl.domElement);
@@ -301,7 +302,7 @@ const useLoop = (src, live, hot, api) => {
     t.generateMipmaps = true;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     let near = true;
-    const play = () => (near && (held.current || room.busy) ? v.play().catch(() => {}) : v.pause());
+    const play = () => (near && (held.current || room.busy || room.round) ? v.play().catch(() => {}) : v.pause());
     room.onBusy.add(play);
     ctl.current = play;
     v.addEventListener(
@@ -379,8 +380,8 @@ const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot,
 export const HaltePhone = (p) => <AppPhone {...p} clip="/videos/17-phone-loop.mp4" still="/images/objects/rijkshunt-phone-poster.webp" turn={-0.12} />;
 // de Voertaal: the sentence of the day, nouns sorted into de and het, a question built in its slots; it lies on the table
 export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.45} lying />;
-// Unobravo: the redesign's breathing exercise, Respiro 4-7-8, standing next to rijkshunt
-export const BreathPhone = (p) => <AppPhone {...p} clip="/images/objects/phone-breathe.mp4" still="/images/objects/phone-breathe-poster.jpg" turn={0.12} />;
+// Unobravo: the breathing exercise, a question, a booking, the meditation tab; no faces (design/unobravo/film.js)
+export const UnobravoPhone = (p) => <AppPhone {...p} clip="/videos/20-phone-loop.mp4" still="/images/objects/unobravo-phone-poster.webp" turn={0.12} />;
 
 // Collective Decision Making in Shared Spaces: one lamp and five switches, no two alike. Each is somebody's say: the lamp
 // gives as much light as there are switches on. They follow the light, so the slider under the scene moves them too.

@@ -7,7 +7,7 @@ import Car from "./Car";
 import { Hit, useBake } from "./bake";
 import { useHydra } from "./hydra";
 import { DUSK as DUSK_HEX, amsterdam, isDark, roomAt, wallRGB } from "./time";
-import { BreathPhone, Dust, HaltePhone, Knit, Name, PHONE_S, Switch, Torch, VOTES, VoertaalPhone, ease, useTex } from "./Props";
+import { Dust, HaltePhone, Knit, Name, PHONE_S, Switch, Torch, UnobravoPhone, VOTES, VoertaalPhone, ease, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -169,7 +169,7 @@ const EVERY = [
   { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
   { id: "23", p: [0, 1.32], r: 0, s: PHONE_S, foot: [0.08, 1.28], B: VoertaalPhone },
   { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
-  { id: "20", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: BreathPhone },
+  { id: "20", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: UnobravoPhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
   { id: "12", p: [-2.16, 2.1], r: 0.16, s: 0.47, foot: [0, 0.5], B: Memes },
   { id: "18", p: [2.66, 1.8], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
@@ -497,7 +497,9 @@ const Rig = ({ live, api, going }) => {
 };
 
 // How often the scene is drawn: about 60 times a second while something happens, about 30 while a thing is pointed at
-// (the screen, the phones, the switches move then), never at rest and never off screen: the last picture stays.
+// (the screen, the phones, the switches move then) and for one round of the phones' clips after the last thing that
+// happened, then not at all, and never off screen: the last picture stays.
+const ROUND = 24500; // the longest clip
 // Shadows are redrawn only while something moves. If the computer cannot keep up, the picture gets coarser.
 const Pace = ({ api, live, seen, held, setDpr }) => {
   const { invalidate, gl } = useThree();
@@ -511,9 +513,10 @@ const Pace = ({ api, live, seen, held, setDpr }) => {
     let last = 0;
     const a = api.current;
     // the screen and the phone play only while the room is busy or they are pointed at
-    const busy = (on) => {
-      if (a.busy === on) return;
+    const busy = (on, round = on) => {
+      if (a.busy === on && a.round === round) return;
       a.busy = on;
+      a.round = round;
       a.onBusy.forEach((f) => f());
     };
     const wake = () => {
@@ -534,11 +537,12 @@ const Pace = ({ api, live, seen, held, setDpr }) => {
     const tick = (now) => {
       raf = 0;
       const on = now < until.current || a.grab || a.orbit || Math.abs(a.night - a.nightNow) > 0.004;
-      busy(on);
+      const round = now < until.current + ROUND;
+      busy(on, round);
       const gap = now - last;
       if (on) raf = requestAnimationFrame(tick);
       // pointed at: a slow timer, so the browser is not woken for every screen refresh
-      else if (hold.current)
+      else if (hold.current || round)
         timer = setTimeout(() => {
           timer = 0;
           raf = requestAnimationFrame(tick);
