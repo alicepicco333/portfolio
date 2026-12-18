@@ -809,7 +809,7 @@ export function DesignSystem({ data }) {
               <li key={it.name} className="flex flex-col gap-3 bg-paper p-3">
                 <img
                   src={withBase(it.src)}
-                  alt={`${it.name} illustration`}
+                  alt={it.alt || `${it.name} illustration`}
                   loading="lazy"
                   width={320}
                   height={160}

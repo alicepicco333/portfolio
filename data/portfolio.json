@@ -3193,7 +3193,7 @@
           {
             "src": "/images/projects/unobravo/motion-splash.mp4",
             "poster": "/images/projects/unobravo/motion-splash-poster.webp",
-            "caption": "Splash: portraits pop in one by one, then the message and actions rise"
+            "caption": "Splash: three portraits pop in over a large flower, then the message and actions rise"
           },
           {
             "src": "/images/projects/unobravo/motion-breathe.mp4",
@@ -3203,7 +3203,7 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 2 completed: a second person joins the first. After section 3 the two lean together into the Unobravo mark"
+            "caption": "Section 2 completed: two flowers for two finished sections. There is one after section 1 and three after section 3"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
@@ -3228,7 +3228,7 @@
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
-          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and ten illustrations. On cards and controls, orange is for the main action, pink for selected and suggested items, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
+          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and eleven illustrations. On cards and controls, orange is for the main action, pink for selected and suggested items, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
           "primitives": [
             {
               "name": "cream",
@@ -3558,58 +3558,74 @@
           ],
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
-            "meta": "Ten scenes built from the Unobravo mark",
-            "lead": "The logo is two people: two round heads over two leaning bodies. Every illustration starts from those shapes, flat, in orange, burgundy, coral, pink and forest green on a coloured panel, with a third colour where two bodies overlap. A few add one plain shape, such as a moon or stepping stones. The questionnaire ends with the mark itself.",
+            "meta": "Eleven drawings made from one petal",
+            "lead": "Every illustration is built from one shape, the petal of the breathing exercise: flowers and plants, plus a few objects such as two cups, a watering can and a moon. They are flat, in orange, burgundy, coral, pink, lime and forest green. The sections of the questionnaire open with a plant that keeps growing and end with one, two and three flowers. The two people of the Unobravo logo appear only in the logo, because that shape works only at a small size.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
                 "name": "Benvenuto",
-                "use": "Welcome, login, empty Home"
+                "use": "Discover Unobravo, account, empty Home",
+                "alt": "Three different flowers side by side on a pink panel"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/sentiero.svg",
                 "name": "Passi",
-                "use": "Questionnaire intros, no results"
-              },
-              {
-                "src": "/images/projects/unobravo/illustrations/fiore1.svg",
-                "name": "Sezione 1",
-                "use": "Section 1 completed"
-              },
-              {
-                "src": "/images/projects/unobravo/illustrations/fiore2.svg",
-                "name": "Sezione 2",
-                "use": "Section 2 completed"
-              },
-              {
-                "src": "/images/projects/unobravo/illustrations/fiore3.svg",
-                "name": "Sezione 3",
-                "use": "Section 3 completed: the mark"
-              },
-              {
-                "src": "/images/projects/unobravo/illustrations/tazze.svg",
-                "name": "Ascolto",
-                "use": "Portal, pricing"
-              },
-              {
-                "src": "/images/projects/unobravo/illustrations/cura.svg",
-                "name": "Cura",
-                "use": "Payment completed"
+                "use": "Full questionnaire, no results",
+                "alt": "Stepping stones that lead to a flower"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/respiro.svg",
                 "name": "Respiro",
-                "use": "Meditation and breathing"
+                "use": "Short questionnaire, Meditate",
+                "alt": "Half of the breathing flower, open like a fan"
               },
               {
-                "src": "/images/projects/unobravo/illustrations/notte.svg",
-                "name": "Notte",
-                "use": "Sleep practices, offline"
+                "src": "/images/projects/unobravo/illustrations/fiore1.svg",
+                "name": "Sezione 1",
+                "use": "Section 1 completed",
+                "alt": "One flower"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/fiore2.svg",
+                "name": "Sezione 2",
+                "use": "Section 2 completed",
+                "alt": "Two flowers"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/fiore3.svg",
+                "name": "Sezione 3",
+                "use": "Section 3 completed",
+                "alt": "Three flowers"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/scelta.svg",
+                "name": "Scelta",
+                "use": "Therapist portal",
+                "alt": "Four flowers on cards, one of them picked"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/tazze.svg",
+                "name": "Ascolto",
+                "use": "Prices, free first meeting",
+                "alt": "Two steaming cups, each with a flower on it"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/cura.svg",
+                "name": "Cura",
+                "use": "Payment completed",
+                "alt": "A watering can over a sprout"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/crescita.svg",
                 "name": "Crescita",
-                "use": "Progress"
+                "use": "Progress",
+                "alt": "A flower in four stages, from sprout to open flower"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/notte.svg",
+                "name": "Notte",
+                "use": "Offline",
+                "alt": "A closed flower under the moon"
               }
             ]
           },
