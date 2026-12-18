@@ -40,9 +40,12 @@ def block(k):
 keys = [(k, t) for k, t in T if 0.7 < t < 1.8]
 rest = block(keys[0][0])
 moves = next(t for k, t in keys if abs((block(k) or rest)[1] - rest[1]) > 0)
-start = moves - 0.02
+# the line under the logo fades before the block leaves, so: the last frame with all of its black
+dark = {k: sum(Image.open(SRC + k + ".jpg").convert("L").resize((400, 865)).histogram()[:70]) for k, t in keys if t < moves}
+most = max(dark.values())
+start = max(t for k, t in keys if t < moves and dark[k] >= most * 0.985)
 end = T[-1][1]
-print(f"logo moves at {moves:.2f}s, recording ends at {end:.2f}s")
+print(f"logo complete until {start:.2f}s, moves at {moves:.2f}s, recording ends at {end:.2f}s")
 
 shutil.rmtree(TMP, ignore_errors=True)
 os.makedirs(TMP)
