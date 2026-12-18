@@ -225,7 +225,7 @@
 /* nothing below 18px */
 .ob-page { font-size: 20px; }
 .br-head a, .br-head button { font-size: 22px; font-weight: 500; }
-.sc-labels a { font-size: 18px; font-weight: 600; } .sc-labels small { font-size: 18px; width: 270px; }
+.sc-labels a { font-size: 18px; font-weight: 600; } .sc-labels small { font-size: 18px; width: 250px; } .sc-labels a.is-on { padding: 6px 12px 8px; margin: -3px -5px; }
 .sc-labels li { max-width: 280px; } .sc-labels em, .ob-label em { font: 18px "Inter Tight", sans-serif; }
 .sc-stage .sc-labels a:not(.is-on) { background: rgb(var(--sc-bg) / 0.82); }
 .sc-say, .sc-light, .sc-reset, .ob-say { font-size: 20px; } .sc-turn button { font-size: 30px; }

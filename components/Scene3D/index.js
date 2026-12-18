@@ -169,10 +169,10 @@ const EVERY = [
   { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
   { id: "20", p: [0, 1.32], r: 0, s: PHONE_S, foot: [0.08, 1.28], B: BreathPhone },
   { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
-  { id: "23", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.08, 0.3], B: VoertaalPhone },
+  { id: "23", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: VoertaalPhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
   { id: "12", p: [-2.16, 2.1], r: 0.16, s: 0.47, foot: [0, 0.5], B: Memes },
-  { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
+  { id: "18", p: [2.66, 1.8], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones

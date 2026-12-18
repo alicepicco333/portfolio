@@ -19,8 +19,8 @@ for(let t=0;t<9;t++){await p.go("/oefenen/dehet");let het=0,last="";for(let i=0;
 const up=(p,v)=>p.evaluate((v)=>{for(const e of [document.querySelector("main"),document.scrollingElement])e.scrollTop=v;},v);
 for(let t=0;t<9;t++){await p.goto(B+"/oefenen/zinsbouw");await p.waitForTimeout(1500);if(/Who are you/.test(await p.evaluate(()=>document.querySelector("main").innerText)))break;}
 const tap=async(n)=>{await p.getByRole("button",{name:n,exact:true}).last().click();await p.waitForTimeout(400);};
-await tap("Wie");await p.mouse.move(2,2);await up(p,0);await p.waitForTimeout(300);await p.screenshot({path:R+"zin1.png"});
-await tap("ben");await tap("jij");await tap("Check");await p.waitForTimeout(900);await p.mouse.move(2,2);await up(p,0);await p.waitForTimeout(300);await p.screenshot({path:R+"zin2.png"});
+await tap("Wie");await p.mouse.move(2,2);await up(p,36);await p.waitForTimeout(300);await p.screenshot({path:R+"zin1.png"});
+await tap("ben");await tap("jij");await tap("Check");await p.waitForTimeout(900);await p.mouse.move(2,2);await up(p,36);await p.waitForTimeout(300);await p.screenshot({path:R+"zin2.png"});
 p=await mk(1440,900,1.6667);await p.goto(B+"/");await p.waitForTimeout(1500);
 console.log(await p.evaluate(()=>{const m=document.querySelector("main");const a=[...m.querySelectorAll("a,button,li,span")].filter(e=>/^A1\s*Basis$/.test(e.textContent.trim())).sort((x,y)=>x.textContent.length-y.textContent.length)[0];const d=a.getBoundingClientRect().top-34;document.scrollingElement.scrollTop+=d;m.scrollTop+=0;return [a.tagName,d,a.getBoundingClientRect().top];}));
 await p.waitForTimeout(400);await p.screenshot({path:R+"wide1.png"});const bars=await p.evaluate(()=>{const seen=new Set();return [...document.querySelectorAll(".level-print")].map(l=>[...l.querySelectorAll(".print")].map(r=>[...r.querySelectorAll(".print-w")].map(w=>[(w.className.match(/wt-(\w+)/)||[])[1],+getComputedStyle(w).flexGrow,w.className.includes("is-clause")?2:w.className.includes("is-start")?1:0]))).filter(l=>{const k=JSON.stringify(l);if(seen.has(k))return false;seen.add(k);return l.length;});});
