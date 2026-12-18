@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path id="petal" d="M0 -19.0 C 9.3 -19.0 15.0 -5.7 15.0 5.7 C 15.0 15.2 8.7 19.0 0 19.0 C -8.7 19.0 -15.0 15.2 -15.0 5.7 C -15.0 -5.7 -9.3 -19.0 0 -19.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(70.0 140.0) rotate(0.0)"/><path id="petal" d="M0 -31.0 C 11.2 -31.0 18.0 -9.3 18.0 9.3 C 18.0 24.8 10.4 31.0 0 31.0 C -10.4 31.0 -18.0 24.8 -18.0 9.3 C -18.0 -9.3 -11.2 -31.0 0 -31.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(120.0 128.0) rotate(0.0)"/><path id="petal" d="M0 -43.0 C 13.0 -43.0 21.0 -12.9 21.0 12.9 C 21.0 34.4 12.2 43.0 0 43.0 C -12.2 43.0 -21.0 34.4 -21.0 12.9 C -21.0 -12.9 -13.0 -43.0 0 -43.0 Z" fill="#E9C4A8" style="mix-blend-mode:multiply" transform="translate(174.0 116.0) rotate(0.0)"/><path id="body" d="M0 -46.0 C 22.2 -46.0 35.9 -13.8 35.9 13.8 C 35.9 36.8 20.8 46.0 0 46.0 C -20.8 46.0 -35.9 36.8 -35.9 13.8 C -35.9 -13.8 -22.2 -46.0 0 -46.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(236.0 112.0) rotate(0.0)"/><circle id="head" cx="236.0" cy="40.2" r="15.6" fill="#E06B3E"/></svg>
+<svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#c)">
+<rect width="320" height="160" rx="24" fill="#C9F288"/>
+<g transform="translate(0 32)">
+<path d="M38 82C52.88 82 62 107.2 62 128.8C62 146.8 51.92 154 38 154C24.08 154 14 146.8 14 128.8C14 107.2 23.12 82 38 82Z" fill="#2C3F17"/>
+<path d="M94 62C111.36 62 122 100.5 122 133.5C122 161 110.24 172 94 172C77.76 172 66 161 66 133.5C66 100.5 76.64 62 94 62Z" fill="#2C3F17"/>
+<path d="M156 38C174.6 38 186 90.5 186 135.5C186 173 173.4 188 156 188C138.6 188 126 173 126 135.5C126 90.5 137.4 38 156 38Z" fill="#641414"/>
+<path d="M248 43C287.68 43 312 102.5 312 153.5C312 196 285.12 213 248 213C210.88 213 184 196 184 153.5C184 102.5 208.32 43 248 43Z" fill="#FF5A24"/>
+<circle cx="248" cy="29" r="18" fill="#FF5A24"/>
+</g>
+</g>
+<defs>
+<clipPath id="c">
+<rect width="320" height="160" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

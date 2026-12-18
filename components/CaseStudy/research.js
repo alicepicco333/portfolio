@@ -687,7 +687,7 @@ export function BeforeAfterPairs({ data }) {
 
 /* ───────────────────────── Design system ───────────────────────── */
 
-const UNOBRAVO_FONTS = `@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 500;font-display:swap;src:url(${withBase("/fonts/unobravo-dm-sans-latin-ext.woff2")}) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 500;font-display:swap;src:url(${withBase("/fonts/unobravo-dm-sans-latin.woff2")}) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url(${withBase("/fonts/unobravo-fraunces-latin-ext.woff2")}) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"Fraunces";font-style:normal;font-weight:600;font-display:swap;src:url(${withBase("/fonts/unobravo-fraunces-latin.woff2")}) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}`;
+const UNOBRAVO_FONTS = `@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 500;font-display:swap;src:url(${withBase("/fonts/unobravo-dm-sans-latin-ext.woff2")}) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 500;font-display:swap;src:url(${withBase("/fonts/unobravo-dm-sans-latin.woff2")}) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600 800;font-display:swap;src:url(${withBase("/fonts/unobravo-bricolage-latin-ext.woff2")}) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600 800;font-display:swap;src:url(${withBase("/fonts/unobravo-bricolage-latin.woff2")}) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}`;
 
 const hexOf = (primitives, name) => primitives.find((p) => p.name === name)?.hex;
 
@@ -703,8 +703,8 @@ export function DesignSystem({ data }) {
 
       {primitives.length > 0 && (
         <div className="flex flex-col gap-4">
-          <SubHead meta={`${primitives.length} primitives → ${semantic.reduce((n, g) => n + g.tokens.length, 0)} semantic tokens`}>Colour</SubHead>
-          <ul className="grid grid-cols-5 gap-2 laptop:grid-cols-10">
+          <SubHead meta={data.colourMeta}>Colour</SubHead>
+          <ul className="grid grid-cols-4 gap-2 laptop:grid-cols-10">
             {primitives.map((p) => (
               <li key={p.name} className="flex flex-col gap-1">
                 <span className="block aspect-[4/3] w-full border border-ink/10" style={{ background: p.hex }} />
@@ -734,7 +734,7 @@ export function DesignSystem({ data }) {
           {pairs.length > 0 && (
             <ul className="grid grid-cols-2 gap-2 tablet:grid-cols-3 laptop:grid-cols-6" aria-label="Contrast of text and background pairs">
               {pairs.map((p) => (
-                <li key={p.label} className="flex flex-col gap-2 p-3" style={{ background: p.bg, color: p.fg, fontFamily: "'DM Sans', sans-serif" }}>
+                <li key={p.label} className="is-sample flex flex-col gap-2 p-3" style={{ background: p.bg, color: p.fg, fontFamily: "'DM Sans', sans-serif" }}>
                   <span className="text-[28px] font-medium leading-none">Aa</span>
                   <span className="text-[12px] leading-tight">{p.label}</span>
                   <span className="text-[14px] font-medium">
@@ -761,7 +761,7 @@ export function DesignSystem({ data }) {
                 </span>
                 <span
                   className="min-w-0 truncate text-[#1A1B1F] dark:text-ink"
-                  style={{ fontFamily: `'${t.family}', ${t.family === "Fraunces" ? "serif" : "sans-serif"}`, fontWeight: t.weight, fontSize: t.size, lineHeight: `${t.line}px` }}
+                  style={{ fontFamily: `'${t.family}', sans-serif`, fontWeight: t.weight, letterSpacing: t.tracking, fontSize: t.size, lineHeight: `${t.line}px` }}
                 >
                   {t.sample}
                 </span>
@@ -807,16 +807,14 @@ export function DesignSystem({ data }) {
           <ul className="grid gap-4 tablet:grid-cols-2 laptop:grid-cols-3">
             {illustrations.items.map((it) => (
               <li key={it.name} className="flex flex-col gap-3 bg-paper p-3">
-                <div className="rounded-[20px] bg-[#FAF6F2] px-4 py-5">
-                  <img
-                    src={withBase(it.src)}
-                    alt={`${it.name} illustration`}
-                    loading="lazy"
-                    width={320}
-                    height={160}
-                    className="block aspect-[2/1] h-auto w-full object-contain"
-                  />
-                </div>
+                <img
+                  src={withBase(it.src)}
+                  alt={`${it.name} illustration`}
+                  loading="lazy"
+                  width={320}
+                  height={160}
+                  className="block aspect-[2/1] h-auto w-full object-contain"
+                />
                 <span className="flex items-baseline justify-between gap-3 px-1 pb-1">
                   <span className="text-[16px] font-semibold">{it.name}</span>
                   <span className="text-right text-[14px] text-graphite">{it.use}</span>

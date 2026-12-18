@@ -30,6 +30,8 @@
   .br-page main img.border, .br-page main img[class*="border-"], .br-page main .border-ink:not(input):not(textarea):not(button):not(select) { border-color: transparent; }
   .br-page main .fu-btn { background: none; color: inherit; border: 0; padding: 0; margin-right: 24px; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; font-size: 22px; }
   .br-page main .fu-btn:hover { background: none; color: rgb(var(--olive)); }
+  .br-page main .fu-btn.on-picture { background: rgb(var(--bone)); color: rgb(var(--ink)); padding: 14px 20px; margin: 0; } /* the picture under it can be dark */
+  .br-page main button:hover > .fu-btn.on-picture { background: rgb(var(--ink)); color: rgb(var(--bone)); }
   .br-page main input, .br-page main textarea, .br-page main select { font-size: 22px; background: none; border: 0; border-bottom: 2px solid rgb(var(--ink)); padding-inline: 0; border-radius: 0; }
   .br-page main input:focus, .br-page main textarea:focus { outline: 3px solid rgb(var(--olive)); outline-offset: 4px; }
 }
@@ -72,6 +74,7 @@
 .pj-body > :is(figure, :has(img), :has(video), :has(iframe)) { grid-column: 1 / -1; }
 .pj main .pj-body > p, .pj main .pj-sec > p { font-size: clamp(22px, 1.75vw, 28px); line-height: 1.38; max-width: 34em; margin: 0; border: 0; padding: 0; color: inherit; }
 .pj main .pj-body p, .pj main .pj-body li span, .pj main .pj-body dd { color: rgb(var(--ink)); }
+.pj main .pj-body li.is-sample span { color: inherit; } /* contrast samples keep their own colours */
 .pj-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
 .pj-list h3, .pj main .pj-body h3 { margin: 0 0 8px; font-size: clamp(22px, 1.75vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; max-width: 30em; }
 .pj-list p, .pj main .pj-card p { font-size: 20px; line-height: 1.45; max-width: 38em; margin: 0; }

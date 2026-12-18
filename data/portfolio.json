@@ -2228,7 +2228,7 @@
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
-      "imageSrc": "/images/projects/20.jpg",
+      "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
       "category": "Research and Design",
       "tags": [
@@ -2963,10 +2963,16 @@
             "text": "Added change and delete appointment, clearer therapy progress, and routes to the therapist profile."
           },
           {
-            "name": "Version 2 · final",
+            "name": "Version 2",
             "date": "8 March 2026",
             "evaluation": "Summative test · SUS 91.25",
             "text": "Three proposals with match explanations, filters to compare profiles, change therapist from the first screen, quick actions."
+          },
+          {
+            "name": "Visual refresh",
+            "date": "December 2026",
+            "evaluation": "Not tested yet",
+            "text": "New colours, type, illustrations and portraits, closer to Unobravo’s own website. The structure and the text of the screens did not change."
           }
         ],
         "flows": [
@@ -3197,17 +3203,17 @@
           {
             "src": "/images/projects/unobravo/motion-breathe.mp4",
             "poster": "/images/projects/unobravo/motion-breathe-poster.webp",
-            "caption": "Guided breathing: the circle expands, holds and releases while the cue changes"
+            "caption": "Guided breathing: a flower of six petals opens, holds and closes while the cue changes"
           },
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section completed: the next petal blooms in, and after the third section the Unobravo mark is whole"
+            "caption": "Section completed: each section adds a person, and the third completes the mark"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
             "poster": "/images/projects/unobravo/motion-medita-poster.webp",
-            "caption": "Living illustrations: the figures sway, heads bob and the breath rises on a slow three-second loop"
+            "caption": "Meditate: the title comes first, then the suggested practice, the filters and the list"
           },
           {
             "src": "/images/projects/unobravo/motion-booked.mp4",
@@ -3222,110 +3228,118 @@
         ],
         "prototype": {
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
-          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=5-2&starting-point-node-id=5-2&scaling=scale-down&content-scaling=fixed&embed-host=share",
-          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=5-2&starting-point-node-id=5-2&scaling=scale-down&content-scaling=fixed",
+          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=149-6523&starting-point-node-id=149-6523&scaling=scale-down&content-scaling=fixed&embed-host=share",
+          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=149-6523&starting-point-node-id=149-6523&scaling=scale-down&content-scaling=fixed",
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
-          "text": "Behind the screens is a small design system: 46 variables, 14 text styles, 34 components, 47 icons and ten illustrations. Fifteen primitives feed seventeen semantic tokens, and every fill has exactly one job: coral is the only action colour, a coral tint marks selection, clay holds information, sage means something went well, and crimson is kept for errors. Icons are drawn in warm clay and ink, like the text around them, and only turn coral when active. Screens sit on flat paper, with no gradient.",
+          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and ten illustrations. On cards and controls each colour has one job: orange is for actions, pink marks a selection, sand holds information, lime marks something positive or recommended, and forest green is a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
           "primitives": [
             {
-              "name": "coral/100",
-              "hex": "#FBE6DC"
+              "name": "cream",
+              "hex": "#FDF7E7"
             },
             {
-              "name": "coral/300",
-              "hex": "#F4A582"
-            },
-            {
-              "name": "coral/500",
-              "hex": "#E06B3E"
-            },
-            {
-              "name": "coral/700",
-              "hex": "#B83D0C"
-            },
-            {
-              "name": "sage/100",
-              "hex": "#E4EEE7"
-            },
-            {
-              "name": "sage/700",
-              "hex": "#46705A"
-            },
-            {
-              "name": "crimson/600",
-              "hex": "#A11D33"
-            },
-            {
-              "name": "neutral/0",
+              "name": "white",
               "hex": "#FFFFFF"
             },
             {
-              "name": "neutral/50",
-              "hex": "#FAF6F2"
+              "name": "sand",
+              "hex": "#F3EAD3"
             },
             {
-              "name": "neutral/100",
-              "hex": "#F1E8E0"
+              "name": "sand-line",
+              "hex": "#DCCFB0"
             },
             {
-              "name": "neutral/200",
-              "hex": "#EDE3DB"
+              "name": "ink",
+              "hex": "#1C1A17"
             },
             {
-              "name": "neutral/300",
-              "hex": "#E4D6CA"
+              "name": "ink-soft",
+              "hex": "#5A534A"
             },
             {
-              "name": "neutral/500",
-              "hex": "#8E7F76"
+              "name": "orange",
+              "hex": "#C84200"
             },
             {
-              "name": "neutral/600",
-              "hex": "#5C4A40"
+              "name": "hot",
+              "hex": "#FF5A24"
             },
             {
-              "name": "neutral/900",
-              "hex": "#2B211C"
+              "name": "coral",
+              "hex": "#FF8A66"
+            },
+            {
+              "name": "pink",
+              "hex": "#FFC9BC"
+            },
+            {
+              "name": "pink-light",
+              "hex": "#FFE4DC"
+            },
+            {
+              "name": "burgundy",
+              "hex": "#641414"
+            },
+            {
+              "name": "forest",
+              "hex": "#2C3F17"
+            },
+            {
+              "name": "lime",
+              "hex": "#C9F288"
+            },
+            {
+              "name": "error",
+              "hex": "#B3122B"
+            },
+            {
+              "name": "burgundy-soft",
+              "hex": "#842020"
+            },
+            {
+              "name": "line",
+              "hex": "#D8CCB0"
             }
           ],
           "pairs": [
             {
-              "fg": "#2B211C",
-              "bg": "#FAF6F2",
+              "fg": "#1C1A17",
+              "bg": "#FDF7E7",
               "label": "fg/primary on bg/page",
-              "ratio": 14.6
+              "ratio": 16.2
             },
             {
-              "fg": "#5C4A40",
-              "bg": "#FAF6F2",
+              "fg": "#5A534A",
+              "bg": "#FDF7E7",
               "label": "fg/secondary on bg/page",
-              "ratio": 7.8
+              "ratio": 7.0
             },
             {
               "fg": "#FFFFFF",
-              "bg": "#B83D0C",
+              "bg": "#C84200",
               "label": "fg/on-brand on bg/brand",
-              "ratio": 5.7
+              "ratio": 4.9
             },
             {
-              "fg": "#B83D0C",
-              "bg": "#FBE6DC",
-              "label": "fg/brand on bg/selected",
-              "ratio": 4.7
+              "fg": "#1C1A17",
+              "bg": "#FFC9BC",
+              "label": "fg/primary on bg/selected",
+              "ratio": 11.8
             },
             {
-              "fg": "#46705A",
-              "bg": "#E4EEE7",
+              "fg": "#2C3F17",
+              "bg": "#C9F288",
               "label": "fg/positive on bg/positive",
-              "ratio": 4.7
+              "ratio": 9.0
             },
             {
-              "fg": "#A11D33",
-              "bg": "#FAF6F2",
-              "label": "fg/error on bg/page",
-              "ratio": 7.1
+              "fg": "#FDF7E7",
+              "bg": "#641414",
+              "label": "on/dark on panel/calm",
+              "ratio": 11.8
             }
           ],
           "semantic": [
@@ -3334,86 +3348,85 @@
               "tokens": [
                 [
                   "bg/page",
-                  "neutral/50"
+                  "cream"
                 ],
                 [
                   "bg/card",
-                  "neutral/0"
+                  "white"
                 ],
                 [
                   "bg/brand",
-                  "coral/700"
+                  "orange"
                 ],
                 [
                   "bg/selected",
-                  "coral/100"
+                  "pink"
                 ],
                 [
                   "bg/info",
-                  "neutral/100"
+                  "sand"
                 ],
                 [
                   "bg/positive",
-                  "sage/100"
-                ],
-                [
-                  "bg/brand-muted",
-                  "coral/300"
+                  "lime"
                 ]
               ]
             },
             {
-              "group": "Text & icons",
+              "group": "Text",
               "tokens": [
                 [
                   "fg/primary",
-                  "neutral/900"
+                  "ink"
                 ],
                 [
                   "fg/secondary",
-                  "neutral/600"
+                  "ink-soft"
                 ],
                 [
                   "fg/brand",
-                  "coral/700"
+                  "orange"
                 ],
                 [
                   "fg/on-brand",
-                  "neutral/0"
+                  "white"
                 ],
                 [
                   "fg/positive",
-                  "sage/700"
+                  "forest"
                 ],
                 [
                   "fg/error",
-                  "crimson/600"
+                  "error"
                 ]
               ]
             },
             {
-              "group": "Border",
+              "group": "Panels and borders",
               "tokens": [
                 [
+                  "panel/booked",
+                  "forest"
+                ],
+                [
+                  "panel/calm",
+                  "burgundy"
+                ],
+                [
+                  "panel/section-1",
+                  "pink"
+                ],
+                [
+                  "panel/section-2",
+                  "lime"
+                ],
+                [
                   "border/strong",
-                  "neutral/500"
+                  "ink"
                 ],
                 [
                   "border/subtle",
-                  "neutral/200"
-                ]
-              ]
-            },
-            {
-              "group": "Icons",
-              "tokens": [
-                [
-                  "icon/base",
-                  "neutral/300"
-                ],
-                [
-                  "icon/detail",
-                  "neutral/600"
+                  "sand-line"
                 ]
               ]
             }
@@ -3421,26 +3434,29 @@
           "type": [
             {
               "name": "Display/Large",
-              "family": "Fraunces",
-              "weight": 600,
+              "family": "Bricolage Grotesque",
+              "weight": 800,
               "size": 40,
-              "line": 48,
+              "line": 44,
+              "tracking": "-0.02em",
               "sample": "È un bene che tu sia qui"
             },
             {
               "name": "Heading/M",
-              "family": "Fraunces",
-              "weight": 600,
+              "family": "Bricolage Grotesque",
+              "weight": 800,
               "size": 28,
-              "line": 36,
+              "line": 32,
+              "tracking": "-0.02em",
               "sample": "Le tue proposte"
             },
             {
               "name": "Title",
-              "family": "DM Sans",
-              "weight": 500,
+              "family": "Bricolage Grotesque",
+              "weight": 700,
               "size": 20,
-              "line": 28,
+              "line": 26,
+              "tracking": "-0.01em",
               "sample": "Colloquio conoscitivo"
             },
             {
@@ -3512,14 +3528,14 @@
             {
               "src": "/images/projects/unobravo/system/tile-controls.png",
               "title": "Controls",
-              "caption": "Buttons, tone-coded badges, tags, chips and text field",
+              "caption": "Buttons, badges, tags, chips and text field",
               "w": 712,
               "h": 698
             },
             {
               "src": "/images/projects/unobravo/system/tile-nav-icons.png",
               "title": "Navigation icons",
-              "caption": "Clay and ink at rest, a white icon on the coral pill when active",
+              "caption": "Pink and ink at rest, white on the orange pill when active",
               "w": 848,
               "h": 324
             },
@@ -3540,15 +3556,15 @@
             {
               "src": "/images/projects/unobravo/system/tile-navigation.png",
               "title": "Navigation",
-              "caption": "Header, search and the warm floating tab bar with soft icons",
+              "caption": "Header, search and the outlined tab bar",
               "w": 786,
               "h": 450
             }
           ],
-          "typeMeta": "Fraunces for display and headings, DM Sans for everything else",
+          "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
             "meta": "Petali: ten scenes built from the Unobravo mark",
-            "lead": "The logo is two people: two round heads over two leaning bodies, a shade darker where they overlap. Every illustration is made from those parts only: soft rounded bodies in apricot and sand, heads, and the gentle overprint where they meet. Coral is kept for small accents. No suns, plants or mugs: each scene is a small arrangement of people, and the questionnaire ends with the mark itself assembling.",
+            "lead": "The logo is two people: two round heads over two leaning bodies. Every illustration starts from those shapes, flat, in orange, burgundy, coral, pink and forest green on a coloured panel, with a third colour where two bodies overlap. A few add one plain shape, such as a moon or a cloud. The questionnaire ends with the mark itself.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
@@ -3601,10 +3617,11 @@
                 "use": "Progress"
               }
             ]
-          }
+          },
+          "colourMeta": "Base colours, and the tokens that use them"
         },
         "results": {
-          "text": "Four participants completed every task on the final version, working alone while recording their screen, with no errors. Scores also became more consistent as the design matured (variance fell from 58.33 to 29.69). Participants singled out the “why this therapist” explanation as what made the matching feel trustworthy.",
+          "text": "Four participants completed every task on version 2, working alone while recording their screen, with no errors. Scores also became more consistent as the design matured (variance fell from 58.33 to 29.69). Participants singled out the “why this therapist” explanation as what made the matching feel trustworthy. This test came before the visual refresh of December 2026.",
           "sus": [
             {
               "label": "Original product",
@@ -3615,7 +3632,7 @@
               "value": 91.67
             },
             {
-              "label": "Final version",
+              "label": "Version 2",
               "value": 91.25
             }
           ],
@@ -3667,7 +3684,7 @@
             }
           }
         },
-        "flowsLead": "86 screens across seven flows, built from 34 components, 34 design tokens and a small set of calm illustrations.",
+        "flowsLead": "86 screens across seven flows, built from one set of components, colour tokens and illustrations.",
         "beforeAfterPairs": {
           "lead": "The original app next to my redesign. Pick a screen to see what changed.",
           "pairs": [
@@ -3676,7 +3693,7 @@
               "label": "Welcome",
               "issues": "I01, I02",
               "before": "The first screen: a decorative landscape, a language picker and two buttons, with no idea yet of what the service is.",
-              "after": "One welcome with real therapists and two clear paths: learn how it works, or start."
+              "after": "One welcome that shows the therapists and offers two clear paths: learn how it works, or start."
             },
             {
               "key": "question",

@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path id="body" d="M0 -47.0 C 22.7 -47.0 36.7 -14.1 36.7 14.1 C 36.7 37.6 21.3 47.0 0 47.0 C -21.3 47.0 -36.7 37.6 -36.7 14.1 C -36.7 -14.1 -22.7 -47.0 0 -47.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(146.0 109.0) rotate(-16.0)"/><circle id="head" cx="125.8" cy="38.5" r="16.0" fill="#F4A582"/></svg>
+<svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#c)">
+<rect width="320" height="160" rx="24" fill="#FFC9BC"/>
+<path d="M160 66C224.48 66 264 150 264 222C264 282 220.32 306 160 306C99.68 306 56 282 56 222C56 150 95.52 66 160 66Z" fill="#641414"/>
+<circle cx="160" cy="41" r="29" fill="#641414"/>
+</g>
+<defs>
+<clipPath id="c">
+<rect width="320" height="160" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

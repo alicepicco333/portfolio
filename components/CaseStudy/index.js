@@ -131,7 +131,7 @@ function PrototypeEmbed({ src, poster }) {
       ) : (
         <button type="button" onClick={() => setActive(true)} className="group block h-full w-full">
           {poster && <img src={withBase(poster)} alt="" className="h-full w-full object-cover" loading="lazy" />}
-          <span className="fu-btn fu-btn-primary absolute bottom-6 left-6 group-hover:bg-olive dark:group-hover:text-white">
+          <span className="fu-btn fu-btn-primary on-picture absolute bottom-6 left-6">
             Load the interactive prototype ▶
           </span>
         </button>
@@ -382,7 +382,7 @@ export default function CaseStudy({ data }) {
       </div>
     )],
     iterations: ["research", iterations.length > 0, "Iterations", () => (
-      <ol className="grid gap-4 tablet:grid-cols-3">
+      <ol className={`grid gap-4 ${iterations.length === 4 ? "tablet:grid-cols-2 laptop:grid-cols-4" : "tablet:grid-cols-3"}`}>
         {iterations.map((it) => (
           <li key={it.name} className="flex flex-col gap-2">
             <span className="fu-meta text-fieldgrey">{it.date}</span>
@@ -415,7 +415,7 @@ export default function CaseStudy({ data }) {
     pairs: ["design", beforeAfterPairs, "Before & after", () => <BeforeAfterPairs data={beforeAfterPairs} />],
     motion: ["design", motion.length > 0, "Motion", () => (
       <>
-        <Lead>Calm motion: figures sway slowly, the breathing circle guides you, and finishing a section makes a petal bloom.</Lead>
+        <Lead>Calm motion: a flower paces the breathing, finished sections add up to the logo, and screens appear one part at a time.</Lead>
         <div className={`grid gap-8 tablet:grid-cols-2 ${motion.length === 4 && !data.showMotion ? "laptop:grid-cols-4" : "laptop:grid-cols-3"}`}>
           {motion.filter((_, i) => !data.showMotion || data.showMotion.includes(i)).map((m) => (
             <PhoneVideo key={m.src} {...m} />

@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path id="body" d="M0 -44.0 C 21.3 -44.0 34.3 -13.2 34.3 13.2 C 34.3 35.2 19.9 44.0 0 44.0 C -19.9 44.0 -34.3 35.2 -34.3 13.2 C -34.3 -13.2 -21.3 -44.0 0 -44.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(112.0 112.0) rotate(14.0)"/><circle id="head" cx="128.6" cy="45.4" r="15.0" fill="#F4A582"/><path id="body" d="M0 -44.0 C 21.3 -44.0 34.3 -13.2 34.3 13.2 C 34.3 35.2 19.9 44.0 0 44.0 C -19.9 44.0 -34.3 35.2 -34.3 13.2 C -34.3 -13.2 -21.3 -44.0 0 -44.0 Z" fill="#E9C4A8" style="mix-blend-mode:multiply" transform="translate(208.0 112.0) rotate(-14.0)"/><circle id="head" cx="191.4" cy="45.4" r="15.0" fill="#E9C4A8"/><circle id="thought" cx="160.0" cy="70.0" r="8.0" fill="#E06B3E"/></svg>
+<svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#c)">
+<rect width="320" height="160" rx="24" fill="#C9F288"/>
+<path d="M80 58C128.36 58 158 135 158 201C158 256 125.24 278 80 278C34.76 278 2 256 2 201C2 135 31.64 58 80 58Z" fill="#641414"/>
+<circle cx="80" cy="37" r="25" fill="#641414"/>
+<path d="M240 58C288.36 58 318 135 318 201C318 256 285.24 278 240 278C194.76 278 162 256 162 201C162 135 191.64 58 240 58Z" fill="#FF5A24"/>
+<circle cx="240" cy="37" r="25" fill="#FF5A24"/>
+<circle cx="160" cy="52" r="13" fill="#2C3F17"/>
+</g>
+<defs>
+<clipPath id="c">
+<rect width="320" height="160" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

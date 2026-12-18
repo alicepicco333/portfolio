@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160"><path id="body" d="M0 -47.0 C 22.7 -47.0 36.7 -14.1 36.7 14.1 C 36.7 37.6 21.3 47.0 0 47.0 C -21.3 47.0 -36.7 37.6 -36.7 14.1 C -36.7 -14.1 -22.7 -47.0 0 -47.0 Z" fill="#F4A582" style="mix-blend-mode:multiply" transform="translate(146.0 109.0) rotate(-16.0)"/><circle id="head" cx="125.8" cy="38.5" r="16.0" fill="#F4A582"/><path id="body2" d="M0 -47.0 C 22.6 -47.0 36.5 -14.1 36.5 14.1 C 36.5 37.6 21.2 47.0 0 47.0 C -21.2 47.0 -36.5 37.6 -36.5 14.1 C -36.5 -14.1 -22.6 -47.0 0 -47.0 Z" fill="#E9C4A8" style="mix-blend-mode:multiply" transform="translate(176.0 109.0) rotate(16.0)"/></svg>
+<svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#c)">
+<rect width="320" height="160" rx="24" fill="#C9F288"/>
+<path d="M126 60C172.5 60 201 137 201 203C201 258 169.5 280 126 280C82.5 280 51 258 51 203C51 137 79.5 60 126 60Z" fill="#FF5A24"/>
+<path d="M226 60C272.5 60 301 137 301 203C301 258 269.5 280 226 280C182.5 280 151 258 151 203C151 137 179.5 60 226 60Z" fill="#641414"/>
+<path d="M176 97.1719C192.05 125.58 201 166.017 201 203C201 233.031 191.608 253.222 176 265.367C160.392 253.222 151 233.031 151 203C151 166.017 159.95 125.58 176 97.1719Z" fill="#FF8A66"/>
+<circle cx="126" cy="38" r="26" fill="#FF5A24"/>
+<circle cx="226" cy="38" r="26" fill="#641414"/>
+</g>
+<defs>
+<clipPath id="c">
+<rect width="320" height="160" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
