@@ -93,7 +93,7 @@
       },
       "shows": "How visitors read and move through a contested collection: the depth they choose, routes they can follow, and every claim beside its sources.",
       "cardImage": "/images/projects/0-card-v6.jpg",
-      "rank": 3,
+      "rank": 4,
       "accentHC": "#75210c",
       "cardWebp": "/images/projects/0-card-v6-800.webp",
       "decisions": [
@@ -495,7 +495,7 @@
       },
       "shows": "A client commission taken from Figma to a working bilingual site, built around how visitors browse a label’s collection and its history.",
       "cardImage": "/images/projects/11-card-v3.jpg",
-      "rank": 4,
+      "rank": 5,
       "accentHC": "#111111",
       "cardWebp": "/images/projects/11-card-v3-800.webp",
       "homeCard": "/images/hero/card-11.webp",
@@ -573,7 +573,7 @@
       },
       "shows": "A messy cultural archive made queryable, with the limits of its automatic classification stated.",
       "cardImage": "/images/projects/12-card-v4.jpg",
-      "rank": 5,
+      "rank": 6,
       "accentHC": "#3a3733",
       "cardWebp": "/images/projects/12-card-v4-800.webp",
       "caseStudy": {
@@ -1011,7 +1011,7 @@
       "short": "else_if and 5PIC3 live",
       "shows": "Audio-reactive visuals written live, solo and in a duo, with the code projected for the audience to read.",
       "cardImage": "/images/projects/14-card-v3.jpg",
-      "rank": 6,
+      "rank": 7,
       "cardWebp": "/images/projects/14-card-v3-800.webp",
       "homeCard": "/images/hero/card-14.webp",
       "embed": "https://odysee.com/$/embed/@alicepicco:0/5pic3_livingFull:d",
@@ -3779,6 +3779,82 @@
           "choice": "Replace the app’s sidebar with a tab bar and a dashboard.",
           "why": "Navigation was hidden in the sidebar, and there was nowhere to see the next appointment or the therapy so far.",
           "result": "Comparing and changing therapist, a task every user failed on the original app, took about 30 seconds."
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "title": "de voertaal",
+      "description": "A free Dutch course for work, from zero to C1, that teaches each grammar rule before its exercises and draws sentences as blocks coloured by grammar.",
+      "line": "Dutch course web app, zero to C1, where words are blocks coloured by grammar",
+      "introText": "de voertaal is a free web app that teaches Dutch from zero to C1, for working in a Dutch-speaking company. I designed it for myself in December 2026. There is no account: progress is saved on the device, the app can be installed on a phone, and the lessons open offline.",
+      "screens": [
+        {
+          "src": "/images/projects/23-s1.jpg",
+          "caption": "The same colours in a unit goal, a grammar rule and the word list: verbs are yellow, de-words blue."
+        },
+        {
+          "src": "/images/projects/23-s2.jpg",
+          "caption": "Two of the games: sorting nouns into de and het, which also works with the arrow keys, and putting the pieces of a sentence into its slots."
+        },
+        {
+          "src": "/images/projects/23-s3.jpg",
+          "caption": "The course on a wide screen. Each row of blocks on the course map is the sentence of one unit."
+        }
+      ],
+      "gridImages": [],
+      "middleText": "Every unit has a sentence of its own, drawn as blocks. Colour only ever means grammar: verbs are yellow, de-words blue, het-words red, adjectives green, adverbs purple and small words grey. Word order appears as labelled slots, such as question word, verb, middle, other verbs and after. Each grammar rule is taught before its exercises, then come words, a text to listen to before reading, a video clip, writing, speaking and a test. The clips come from Dutch TV, film and memes, embedded from official channels, and there is no mascot. Tap a Dutch word to save it, and it returns later as a review card. Synthetic voices read the sentences aloud. A separate section is about getting a job and doing it in Dutch.",
+      "highlightImage": "/images/projects/23-hl.jpg",
+      "highlightLoop": {
+        "src": "/videos/23-app-loop.mp4",
+        "width": 2000,
+        "height": 1384,
+        "note": "Next to it, the course map and the unit on the job interview.",
+        "narrow": {
+          "src": "/videos/23-phone-loop.mp4",
+          "still": "/images/projects/23-phone.jpg",
+          "width": 780,
+          "height": 1688,
+          "radius": "11.3% / 5.2%"
+        }
+      },
+      "highlightCaption": "The app on a phone: the sentence of the day in coloured blocks, nouns sorted into de and het, then the question “Wie ben jij?” built in its slots.",
+      "conclusionText": "",
+      "imageSrc": "/images/projects/23-hl.jpg",
+      "url": "https://voertaal.netlify.app/",
+      "category": "Design",
+      "tags": [
+        "Interaction Design",
+        "Web Development"
+      ],
+      "date": "2026-12-14",
+      "dateLabel": "Dec 2026",
+      "context": "Self-started project",
+      "collaborators": [],
+      "summary": {
+        "brief": "I wanted working Dutch, enough to be hired by a Dutch company, from a course that explains the grammar before it asks for it.",
+        "role": "Solo. I set the brief, the teaching order and the design rules, and built the app with Claude Code, an AI coding agent, which also drafted the lessons.",
+        "method": "Units that teach each grammar rule before its exercises, one colour system used only for grammar, labelled slots for word order, and games and review cards for practice.",
+        "outcome": "A public web app that covers every level from zero to C1. It has not been tested with users yet.",
+        "stack": "TypeScript, React, Vite, Netlify"
+      },
+      "shows": "How the grammar of a sentence can be the visual system of an app, from the word list to the course map.",
+      "rank": 3,
+      "decisions": [
+        {
+          "choice": "Keep colour for grammar only.",
+          "why": "The sentence is the visual system, so a colour has to mean the same thing in a rule, a word list and a game.",
+          "result": "The course map is drawn from the units' own sentences, one row of blocks for each."
+        },
+        {
+          "choice": "Show word order as labelled slots.",
+          "why": "A Dutch verb has a fixed place. In a question it comes first, or right after the question word.",
+          "result": "In the sentence-building game you put the pieces into the same slots."
+        },
+        {
+          "choice": "Give work its own section.",
+          "why": "I wanted enough Dutch to be hired by a Dutch company.",
+          "result": "The Werk section covers the vacancy, the letter, the interview, the meeting and the phone."
         }
       ]
     },

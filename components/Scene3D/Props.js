@@ -268,12 +268,9 @@ export const Knit = ({ live, hot }) => {
 const TULIP =
   "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
 
-// Rijksmuseum: rijkshunt, the group's app, on a phone: a recording of the player app in use (join, pick a colour, the
-// hint, phone down, found, the quiz, points, a mystery tile, home again), with its own press states and screen changes.
-// Like the other clips on the table it plays while the room is awake or the phone is pointed at and stops off screen;
-// with motion off the phone shows the first frame, the home screen.
-const LOOP = "/videos/17-phone-loop.mp4";
-const LOOP_STILL = "/images/objects/rijkshunt-phone-poster.webp";
+// The three phones on the table, each with a recording of its app in use, the app's own press states and screen changes
+// included. The clips play while the room is awake or the phone is pointed at and stop off screen; with motion off a
+// phone shows its still, the clip's first frame.
 const useLoop = (src, live, hot, api) => {
   const dom = useThree((s) => s.gl.domElement);
   const [tex, setTex] = useState(null);
@@ -299,9 +296,10 @@ const useLoop = (src, live, hot, api) => {
       }
     };
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    t.generateMipmaps = false;
-    t.minFilter = THREE.LinearFilter;
+    // the smaller copies keep its lines whole at a low angle
+    t.anisotropy = 8;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
     let near = true;
     const play = () => (near && (held.current || room.busy) ? v.play().catch(() => {}) : v.pause());
     room.onBusy.add(play);
@@ -333,35 +331,56 @@ const useLoop = (src, live, hot, api) => {
   }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
   return tex;
 };
-// the phone on the table, one shape and one size for every app shown on one (at PHONE_S, as all phones stand here)
-const PHONE_H = 2.75;
+// One shape and one size for all of them: they stand here at PHONE_S, so no phone is bigger than another.
 export const PHONE_S = 0.84;
-export const PHONE_FACE = 0.062; // how far the screen sits in front of the middle of the body
-export const PHONE_BACK = 0.085; // and the back behind it
+const PHONE_H = 2.75;
 const PHONE_W = (PHONE_H * 390) / 844;
-export const phoneGeo = () => [
-  new THREE.ExtrudeGeometry(roundRect(PHONE_W + 0.1, PHONE_H + 0.1, 0.22), { depth: 0.09, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06),
-  faceGeo(roundRect(PHONE_W, PHONE_H, 0.18), PHONE_W, PHONE_H),
-];
-export const HaltePhone = ({ live, hot, api }) => {
-  const still = useTex(LOOP_STILL);
-  const clip = useLoop(LOOP, live, hot, api);
+const PHONE_FACE = 0.062; // how far the screen sits in front of the middle of the body
+const PHONE_BACK = 0.085; // and the back behind it
+// standing: a little turned to the middle of the table, and more when it is pointed at.
+// lying: on its back, the screen up and its foot towards you; pointed at, its top end lifts to show the screen
+const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot, api }) => {
+  const still = useTex(first);
+  const clip = useLoop(src, live, hot, api);
   const g = useRef();
-  const [body, face] = useMemo(phoneGeo, []);
+  const [body, face] = useMemo(
+    () => [
+      new THREE.ExtrudeGeometry(roundRect(PHONE_W + 0.1, PHONE_H + 0.1, 0.22), { depth: 0.09, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 4, curveSegments: 14 }).translate(0, 0, -0.06),
+      faceGeo(roundRect(PHONE_W, PHONE_H, 0.18), PHONE_W, PHONE_H),
+    ],
+    []
+  );
+  useEffect(() => () => [body, face].forEach((x) => x.dispose()), [body, face]);
   useFrame((_, dt) => {
-    g.current.rotation.y = ease(g.current.rotation.y, hot && live ? -0.3 : -0.12, dt);
+    const on = hot && live;
+    if (lying) {
+      // it turns on its foot, so the near edge stays on the table
+      const up = ease(g.current.userData.up || 0, on ? 0.1 : 0, dt, 5);
+      g.current.userData.up = up;
+      const half = PHONE_H / 2 + 0.075;
+      g.current.rotation.x = -Math.PI / 2 + up;
+      g.current.position.set(0, PHONE_BACK * Math.cos(up) + half * Math.sin(up), half * (1 - Math.cos(up)));
+    } else g.current.rotation.y = ease(g.current.rotation.y, on ? turn * 2.5 : turn, dt);
   });
   return (
-    <group ref={g} position={[0, PHONE_H / 2 + 0.08, 0]} rotation={[-0.1, -0.12, 0]}>
-      <mesh geometry={body} castShadow>
-        <meshStandardMaterial color="#26252b" roughness={0.32} metalness={0.5} />
-      </mesh>
-      <mesh geometry={face} position={[0, 0, PHONE_FACE]}>
-        <meshBasicMaterial key={clip ? clip.uuid : 0} map={clip || still} toneMapped={false} />
-      </mesh>
+    <group rotation={[0, lying ? turn : 0, 0]}>
+      <group ref={g} position={lying ? [0, PHONE_BACK, 0] : [0, PHONE_H / 2 + 0.08, 0]} rotation={lying ? [-Math.PI / 2, 0, 0] : [-0.1, turn, 0]}>
+        <mesh geometry={body} castShadow receiveShadow={lying}>
+          <meshStandardMaterial color="#26252b" roughness={0.32} metalness={0.5} />
+        </mesh>
+        <mesh geometry={face} position={[0, 0, PHONE_FACE]}>
+          <meshBasicMaterial key={clip ? clip.uuid : 0} map={clip || still} toneMapped={false} />
+        </mesh>
+      </group>
     </group>
   );
 };
+// Rijksmuseum: rijkshunt, the group's app: join, pick a colour, the hint, phone down, found, the quiz, points, a tile
+export const HaltePhone = (p) => <AppPhone {...p} clip="/videos/17-phone-loop.mp4" still="/images/objects/rijkshunt-phone-poster.webp" turn={-0.12} />;
+// de voertaal: the sentence of the day, nouns sorted into de and het, a question built in its slots
+export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.12} />;
+// Unobravo: the redesign's breathing exercise, Respiro 4-7-8
+export const BreathPhone = (p) => <AppPhone {...p} clip="/images/objects/phone-breathe.mp4" still="/images/objects/phone-breathe-poster.jpg" turn={0.14} lying />;
 
 // Collective Decision Making in Shared Spaces: one lamp and five switches, no two alike. Each is somebody's say: the lamp
 // gives as much light as there are switches on. They follow the light, so the slider under the scene moves them too.

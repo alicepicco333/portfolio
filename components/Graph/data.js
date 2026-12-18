@@ -13,10 +13,10 @@ export const NODES = [
   { id: "arch", label: "Digital archives", p: [-0.95, 0.55, -0.5], work: ["13", "0", "1", "21"], tools: ["Cataloging", "METS and EAD3", "Digitization"] },
   { id: "onto", label: "Ontologies", p: [-0.55, 0.8, -0.75], work: ["12", "2"], tools: ["OWL", "RDF", "SPARQL", "Wikidata"] },
   { id: "hci", label: "HCI", p: [0.15, -0.55, 0.35], work: ["18", "20", "17", "22"], tools: ["Usability testing", "SUS", "Critical data studies"] },
-  { id: "ux", label: "UX design", p: [0.55, -0.8, 0.15], work: ["20", "11", "0"], tools: ["Figma", "Prototyping", "Information architecture"] },
-  { id: "ixd", label: "Interaction design", p: [0.35, -0.05, 0.75], work: ["18", "20", "0", "22"], tools: ["Multimodal interaction", "Arduino"] },
+  { id: "ux", label: "UX design", p: [0.55, -0.8, 0.15], work: ["20", "23", "11", "0"], tools: ["Figma", "Prototyping", "Information architecture"] },
+  { id: "ixd", label: "Interaction design", p: [0.35, -0.05, 0.75], work: ["18", "20", "23", "0", "22"], tools: ["Multimodal interaction", "Arduino"] },
   { id: "dv", label: "Data visualization", p: [0.05, 0.2, -0.35], work: ["12", "3", "15"], tools: ["D3.js", "Web scraping", "CLIP"] },
-  { id: "vis", label: "Visual design", p: [0.85, -0.35, -0.25], work: ["11", "0", "20"], tools: ["Typography", "Visual identity"] },
+  { id: "vis", label: "Visual design", p: [0.85, -0.35, -0.25], work: ["11", "23", "0", "20"], tools: ["Typography", "Visual identity"] },
   { id: "spec", label: "Speculative design", p: [0.7, 0.2, 0.55], work: ["18"], tools: ["Worldbuilding", "Personas", "Design fiction"] },
   { id: "live", label: "Live coding", p: [0.45, 0.95, -0.3], work: ["14", "5", "10"], tools: ["Hydra", "Audio-reactive visuals", "Projection"] },
 ];

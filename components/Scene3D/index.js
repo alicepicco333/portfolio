@@ -7,8 +7,7 @@ import Car from "./Car";
 import { Hit, useBake } from "./bake";
 import { useHydra } from "./hydra";
 import { DUSK as DUSK_HEX, amsterdam, isDark, roomAt, wallRGB } from "./time";
-import { Dust, HaltePhone, Knit, PHONE_S, Name, Switch, Torch, VOTES, ease, useTex } from "./Props";
-import { Respiro } from "./Breath";
+import { BreathPhone, Dust, HaltePhone, Knit, Name, PHONE_S, Switch, Torch, VOTES, VoertaalPhone, ease, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -168,8 +167,9 @@ const EVERY = [
   { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
   { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
-  { id: "20", p: [-0.72, 0], r: 0.06, s: PHONE_S, foot: [0.02, 1.3], B: Respiro },
-  { id: "17", p: [0.85, -0.5], r: -0.08, s: PHONE_S, foot: [0.1, 0.35], B: HaltePhone },
+  { id: "20", p: [0, 1.32], r: 0, s: PHONE_S, foot: [0.08, 1.28], B: BreathPhone },
+  { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
+  { id: "23", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.08, 0.3], B: VoertaalPhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
   { id: "12", p: [-2.16, 2.1], r: 0.16, s: 0.47, foot: [0, 0.5], B: Memes },
   { id: "18", p: [2.5, 1.6], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
