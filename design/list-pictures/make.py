@@ -78,7 +78,7 @@ def graph():
 
 
 def mystery():
-    """RijksHunt: the mystery painting as the app draws it (player board, December 2026): a white card with an ink outline
+    """rijkshunt: the mystery painting as the app draws it (player board, December 2026): a white card with an ink outline
     on the team purple, nine rounded tiles in the painting's proportions, four found, the last one ringed in yellow
     inside an ink outline. No words. A close-up: the card is drawn large and cut by the frame, the newest tile at the right
     of centre (under the team and status columns), so it reads as a detail of the game and never as a grey panel behind
