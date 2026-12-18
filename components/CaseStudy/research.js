@@ -301,7 +301,7 @@ function CastChart({ members, traits, notes, clusters }) {
       fill: hover === m.id,
     }));
   return (
-    <div className="grid gap-6 bg-paper p-5 tablet:p-8 laptop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 bg-paper p-5 tablet:p-8 laptop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div className="flex flex-col gap-3">
         <Radar
           traits={traits}
@@ -310,7 +310,7 @@ function CastChart({ members, traits, notes, clusters }) {
           series={series}
           className="mx-auto max-w-[460px]"
         />
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-[14px] text-graphite">
+        <dl className="grid grid-cols-1 gap-x-4 tablet:grid-cols-2 gap-y-1 text-[14px] text-graphite">
           {traits.map((t) => (
             <div key={t} className="flex gap-1">
               <dt className="font-semibold text-ink">{t}:</dt>
