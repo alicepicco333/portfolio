@@ -3204,7 +3204,7 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 2 completed: two flowers for two finished sections. Section 3 adds a third"
+            "caption": "Section 2 completed: a second flower opens next to the first. Section 3 adds a third"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
@@ -3224,8 +3224,8 @@
         ],
         "prototype": {
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
-          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=149-6523&starting-point-node-id=149-6523&scaling=scale-down&content-scaling=fixed&embed-host=share",
-          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=149-6523&starting-point-node-id=149-6523&scaling=scale-down&content-scaling=fixed",
+          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=203-5262&starting-point-node-id=203-5262&scaling=scale-down&content-scaling=fixed&embed-host=share",
+          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=203-5262&starting-point-node-id=203-5262&scaling=scale-down&content-scaling=fixed",
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
@@ -3608,7 +3608,7 @@
                 "src": "/images/projects/unobravo/illustrations/tazze.svg",
                 "name": "Ascolto",
                 "use": "Prices, free first meeting",
-                "alt": "Two steaming cups, each with a flower on it"
+                "alt": "Two steaming cups side by side"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/cura.svg",

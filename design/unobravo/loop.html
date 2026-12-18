@@ -10,11 +10,11 @@ body{width:393px;height:852px;overflow:hidden;background:#FDF7E7;font-family:"DM
 .scr{background:#FDF7E7;visibility:hidden}
 .p{position:absolute;background-size:393px 852px;background-repeat:no-repeat;will-change:transform}
 .row{position:absolute;left:24px;width:346px;height:51.5px;border-radius:16px;background:#fff;border:1px solid #DCCFB0}
-.row i{position:absolute;left:15px;top:13.5px;width:23px;height:23px;border:2px solid #1C1A17;border-radius:50%}
+.row i{position:absolute;left:15px;top:13.5px;width:22px;height:22px;border:1.5px solid #1C1A17;border-radius:6px}
 .row span{position:absolute;left:49px;top:13px;font-size:16px;font-weight:500;line-height:23px;white-space:nowrap}
 .row b{position:absolute;inset:-1px;border-radius:16px;background:#FFC9BC;border:2px solid #1C1A17}
-.row u{position:absolute;left:15px;top:13.5px;width:23px;height:23px;border-radius:50%;background:#C84200}
-.row svg{position:absolute;left:0;top:0;width:23px;height:23px}
+.row u{position:absolute;left:15px;top:13.5px;width:22px;height:22px;border-radius:6px;background:#C84200}
+.row svg{position:absolute;left:0;top:0;width:22px;height:22px}
 .dot{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#1C1A17;opacity:0;pointer-events:none}
 </style>
 <div id="s"></div>
@@ -54,7 +54,7 @@ box(B, 24, 152, 346, 8.5, "#F3EAD3", 5, { border: "1.5px solid #1C1A17" });
 const bBar = box(B, 24, 152, 70, 8.5, "#C84200", 5, { border: "1.5px solid #1C1A17" });
 part(B, QU, 20, 184, 354, 132);
 const CH = 3, bRows = ["Ansia o stress", "Tristezza o depressione", "Problemi relazionali", "Cambiamenti importanti nella vita", "Crescita personale"].map((t, i) => {
-  const r = el(B, "row", { top: 336.5 + i * 60.1 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 23 23" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12l3.2 3.2L16 8.6" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
+  const r = el(B, "row", { top: 336.5 + i * 60.1 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.1 11.1L9.6 14.8L16.1 7.2" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
 const bWhy = part(B, QU, 20, 648, 354, 52), bBtn = part(B, QU, 20, 764, 354, 60);
 const bSel = bRows[CH].querySelector("b"), bU = bRows[CH].querySelector("u"), bPath = bRows[CH].querySelector("path");
 
