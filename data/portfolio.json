@@ -2222,6 +2222,7 @@
       "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
+      "highlightAlt": "Three phones in front of two large flat flowers: the welcome screen, a proposed therapist, and Home with the next appointment",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
@@ -2378,7 +2379,7 @@
             {
               "title": "Help comes late, and in a hurry",
               "text": "Almost everyone waits until things feel overwhelming, so the first visit happens under urgency and fatigue.",
-              "design": "A crisis banner on every questionnaire screen and a short guided path"
+              "design": "Emergency numbers before the first question, and a short guided path"
             },
             {
               "title": "Too much choice",
@@ -2967,7 +2968,7 @@
             "name": "Visual refresh",
             "date": "December 2026",
             "evaluation": "Not tested yet",
-            "text": "New colours, type, illustrations and portraits, closer to Unobravo’s own website. The structure and the text of the screens did not change."
+            "text": "New colours, type, illustrations and portraits. The structure of the screens did not change."
           }
         ],
         "flows": [
@@ -3005,7 +3006,7 @@
           {
             "src": "/images/projects/unobravo/flow-02-questionnaire.jpg",
             "alt": "Five questionnaire screens: the intro to section 1 with the estimated time and an emergency box; a multiple-choice question about what brings the user to therapy; a question about which area of life is most affected; a support screen with buttons to call 112 or a helpline; and a summary of all answers, each section editable.",
-            "caption": "02 · Matching questionnaire: one question at a time, visible progress, support always at hand",
+            "caption": "02 · Matching questionnaire: one question at a time, visible progress, emergency numbers before the first question",
             "strings": [
               [
                 "Sezione 1 · Domande personali",
@@ -3203,12 +3204,12 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 2 completed: two flowers for two finished sections. There is one after section 1 and three after section 3"
+            "caption": "Section 2 completed: two flowers for two finished sections. Section 3 adds a third"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
             "poster": "/images/projects/unobravo/motion-medita-poster.webp",
-            "caption": "Meditate: the title comes first, then the suggested practice, the filters and the list"
+            "caption": "Meditate: the petals of the suggested practice open, then its card becomes the exercise"
           },
           {
             "src": "/images/projects/unobravo/motion-booked.mp4",
@@ -3558,8 +3559,8 @@
           ],
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
-            "meta": "Eleven drawings made from one petal",
-            "lead": "Every illustration is built from one shape, the petal of the breathing exercise: flowers and plants, plus a few objects such as two cups, a watering can and a moon. They are flat, in orange, burgundy, coral, pink, lime and forest green. The sections of the questionnaire open with a plant that keeps growing and end with one, two and three flowers. The two people of the Unobravo logo appear only in the logo, because that shape works only at a small size.",
+            "meta": "Eleven drawings that start from one petal",
+            "lead": "The illustrations start from one shape, the petal of the breathing exercise. Turned and repeated, it makes flowers, leaves and drops. A few plain objects, such as two cups and a moon, stand next to them. Each section of the questionnaire opens with a plant that has grown further and ends with one more flower.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
@@ -3710,8 +3711,8 @@
               "key": "question",
               "label": "Questionnaire",
               "issues": "I02, I08",
-              "before": "A long checklist under a decorative landscape, a faint back link and a disabled next button.",
-              "after": "Section progress, one question at a time, and emergency support one tap away on every screen."
+              "before": "A long checklist over a decorative landscape, and a progress bar that does not say how many questions are left.",
+              "after": "Section progress and one question at a time. The emergency numbers come before the first question."
             },
             {
               "key": "proposals",
@@ -3725,7 +3726,7 @@
               "label": "Booking",
               "issues": "I04",
               "before": "A week strip with no sign of availability; unavailable preferences give no feedback.",
-              "after": "A month view with the chosen day and time, repeated in the button that confirms it."
+              "after": "A month view with the free times of the chosen day under it."
             },
             {
               "key": "home",

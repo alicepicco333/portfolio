@@ -114,6 +114,7 @@ function PhoneVideo({ src, poster, caption }) {
           playsInline
           controls={!motion}
           preload="none"
+          aria-label={caption}
         />
       </div>
       <figcaption className="fu-meta max-w-[260px] text-center text-fieldgrey">{caption}</figcaption>

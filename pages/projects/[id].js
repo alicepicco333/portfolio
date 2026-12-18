@@ -61,6 +61,7 @@ export async function getStaticProps({ params }) {
         // finished screens that lead the page, straight after the first picture; gridImages stay at the end
         screens: plates(project.screens),
         highlightCaption: project.highlightCaption || "",
+        highlightAlt: project.highlightAlt || "",
         highlightImage: highlight,
         introText: realText(project.introText) || project.description,
         middleText: realText(project.middleText),
@@ -138,7 +139,7 @@ export default function ProjectPage({ project, next }) {
             {p.highlightLoop ? (
               <LoopImage src={p.highlightImage} loop={p.highlightLoop} alt={p.highlightCaption || p.title} />
             ) : (
-              <img src={withBase(p.highlightImage)} alt={p.highlightCaption || p.title} fetchpriority="high" />
+              <img src={withBase(p.highlightImage)} alt={p.highlightAlt || p.highlightCaption || p.title} fetchpriority="high" />
             )}
             {p.highlightCaption && (
               <figcaption>

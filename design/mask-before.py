@@ -43,4 +43,7 @@ def chat(im):
     bars(im, [(104, 47, 186, 62)], F); bars(im, [(95, 145, 175, 159)], F)
     bars(im, [(79, 408, 222, 420), (79, 424, 178, 436), (79, 462, 206, 474), (79, 478, 240, 490), (79, 494, 152, 506), (79, 532, 218, 544), (79, 548, 112, 557)], (255, 196, 168), (74, 258))
 
-for k, f in (("proposals", proposals), ("booking", booking), ("home", home), ("chat", chat)): run(k, f)
+def question(im):
+    bars(im, [(46, 447, 264, 458), (46, 463, 98, 474)], (158, 199, 184), (43, 269))
+
+for k, f in (("question", question), ("proposals", proposals), ("booking", booking), ("home", home), ("chat", chat)): run(k, f)

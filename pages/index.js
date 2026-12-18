@@ -38,7 +38,6 @@ const canGL = () => {
 };
 
 // The homepage: the projects as things on a surface (drag them, click to open), or as one sortable table.
-const PHONE = "section medita breathe".split(" ").map((x) => `/images/objects/phone-${x}.mp4`);
 const O = "/images/objects/";
 const img = (f, cls = "") => <img src={withBase(f)} alt="" draggable={false} className={cls} />;
 
@@ -55,10 +54,7 @@ const THINGS = [
   { id: "22", x: 27, y: 30, w: 12, pic: "switch" },
 ];
 
-const Body = ({ t, live }) => {
-  if (t.phone) return <PhoneMockup clips={PHONE} playing={live} />;
-  return img(`${O}flat-${t.pic}.webp`);
-};
+const Body = ({ t }) => img(`${O}flat-${t.pic}.webp`);
 
 const short = (p) => p.short || p.title.split(" live at ")[0].replace(" - @THEVOID", "");
 
@@ -135,7 +131,7 @@ const Surface = ({ projects, live }) => {
             onFocus={() => router.prefetch(`/projects/${t.id}`)}
           >
             <span className="ob-body">
-              <Body t={t} live={live} />
+              <Body t={t} />
             </span>
             <span className="ob-label">
               {t.name || short(p)}
@@ -215,7 +211,7 @@ const List = ({ projects, live }) => {
       {on && (
         <div className="ob-backdrop" aria-hidden="true">
           {on.id === "20" ? (
-            <div className="ob-clip"><PhoneMockup clips={PHONE.slice(-1)} playing={live} /></div>
+            <div className="ob-clip"><PhoneMockup clip="/videos/20-phone-loop.mp4" poster={`${O}unobravo-phone-poster.webp`} playing={live} /></div>
           ) : (
             <img key={on.id} {...behind(on.id)} alt="" draggable={false} />
           )}
