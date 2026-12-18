@@ -3799,17 +3799,17 @@
         },
         {
           "src": "/images/projects/23-s3.jpg",
-          "caption": "The course on a wide screen. Each row of blocks on the course map is the sentence of one unit."
+          "caption": "The course on a wide screen: the route from A1 to C1 on top, and for each unit its sentence as a row of blocks."
         }
       ],
       "gridImages": [],
-      "middleText": "A unit follows one order: the grammar rule, its exercises, the words, a text to listen to before reading, a video clip, writing, speaking and a test. The clips are embedded from official channels. Tap a Dutch word to save it, and it returns later as a review card. Synthetic voices read the sentences aloud.",
+      "middleText": "In the logo, the yellow block is a verb in second place, where Dutch puts it in a statement. The same block is the pointer on the route from A1 to C1. A unit follows one order: the grammar rule, its exercises, the words, a text to listen to before reading, a video clip, writing, speaking and a test. The clips are embedded from official channels. Tap a Dutch word to save it, and it returns later as a review card. Synthetic voices read the sentences aloud.",
       "highlightImage": "/images/projects/23-hl.jpg",
       "highlightLoop": {
         "src": "/videos/23-app-loop.mp4",
         "width": 2000,
         "height": 1384,
-        "note": "Next to it, the course map and the unit on the job interview.",
+        "note": "Next to it, the choice of level and the unit on the job interview.",
         "narrow": {
           "src": "/videos/23-phone-loop.mp4",
           "still": "/images/projects/23-phone.jpg",
@@ -3818,7 +3818,7 @@
           "radius": "11.3% / 5.2%"
         }
       },
-      "highlightCaption": "The app on a phone, opening on the sentence of the day in coloured blocks. The recording goes on to sort nouns into de and het and to build the question “Wie ben jij?” in its slots.",
+      "highlightCaption": "The app on a phone, opening on its logo. The recording goes on to choose the B1 level, read the sentence of the unit on vacancies, sort nouns into de and het and build the question “Wie ben jij?” in its slots.",
       "conclusionText": "",
       "imageSrc": "/images/projects/23-hl.jpg",
       "url": "https://voertaal.netlify.app/",

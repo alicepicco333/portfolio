@@ -2,12 +2,13 @@
 
     py design/voertaal/make.py <raw folder>
 
-The ground is the blue of the app's own name: "de voertaal" is a de-word, and de-words are blue in the app.
+The ground is the yellow of the app's logo: its block is a verb in second place, and verbs are yellow in the app.
 The picture behind the homepage's list is the course map itself (course-map.json, read off the app): one row of
 blocks for each unit's sentence, here on the app's near-black.
 """
 import json
 import os
+import subprocess
 import sys
 from PIL import Image, ImageDraw
 
@@ -17,6 +18,7 @@ ROOT = os.path.join(HERE, "..", "..")
 PROJ = os.path.join(ROOT, "public", "images", "projects")
 LIST = os.path.join(ROOT, "public", "images", "list")
 BLUE, INK = (156, 203, 255), (21, 22, 19)
+GROUND = (255, 210, 63)
 WORDS = {"verb": (255, 210, 63), "de": BLUE, "het": (255, 159, 133), "adj": (180, 224, 138), "adv": (214, 195, 255), "small": (226, 228, 224)}
 
 
@@ -27,9 +29,9 @@ def mask(size, r):
 
 
 def sheet(size, names, w, gap, ratio, r):
-    """screens side by side, centred on the blue"""
+    """screens side by side, centred on the ground"""
     W, H = size
-    im = Image.new("RGB", size, BLUE)
+    im = Image.new("RGB", size, GROUND)
     h = round(w / ratio)
     x = (W - w * len(names) - gap * (len(names) - 1)) // 2
     y = (H - h) // 2
@@ -66,13 +68,20 @@ def course():
 
 
 NARROW, PHONE = 320 / 692, 390 / 844
-save(sheet((2600, 1800), ["home", "map", "b104"], 722, 98, NARROW, 82), "23-hl.jpg")
+save(sheet((2600, 1800), ["home", "start", "b104"], 722, 98, NARROW, 82), "23-hl.jpg")
 save(sheet((2400, 1688), ["goal", "rule", "words"], 680, 88, PHONE, 78), "23-s1.jpg")
 save(sheet((2400, 1688), ["dehet", "zin1", "zin2"], 680, 88, PHONE, 78), "23-s2.jpg")
 save(sheet((2400, 1560), ["wide1"], 2180, 0, 1440 / 900, 26), "23-s3.jpg")
 c = course()
 c.save(os.path.join(LIST, "23.webp"), "WEBP", quality=80, method=6)
 c.resize((1600, 1000), Image.LANCZOS).save(os.path.join(LIST, "23-1600.webp"), "WEBP", quality=80, method=6)
-# the lead loop's ground: the same sheet at 2000 wide, the first phone left open for the recording
-sheet((2000, 1384), ["home", "map", "b104"], 555, 75, NARROW, 63).save(os.path.join(RAW, "lead-ground.png"))
+# the lead loop: the same sheet at 2000 wide, the recording playing on its first phone
+sheet((2000, 1384), ["home", "start", "b104"], 555, 75, NARROW, 63).save(os.path.join(RAW, "lead-ground.png"))
 mask((555, 1200), 63).save(os.path.join(RAW, "lead-mask.png"))
+VID = os.path.join(ROOT, "public", "videos")
+PLAY = os.path.join(VID, "23-phone-loop.mp4")
+long = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", PLAY], capture_output=True, text=True, check=True).stdout.strip()
+still = lambda n: ["-loop", "1", "-framerate", "30", "-i", os.path.join(RAW, n)]
+lay = "[1:v]scale=555:1200:flags=lanczos,setsar=1,format=gbrp[p];[2:v]format=gray[m];[p][m]alphamerge[pm];[0:v][pm]overlay=92:92,format=yuv420p"
+subprocess.run(["ffmpeg", "-v", "error", "-y", *still("lead-ground.png"), "-i", PLAY, *still("lead-mask.png"), "-filter_complex", lay, "-t", long, "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "25", "-movflags", "+faststart", "-an", os.path.join(VID, "23-app-loop.mp4")], check=True)
+print("23-app-loop.mp4", long, "s", os.path.getsize(os.path.join(VID, "23-app-loop.mp4")) // 1024, "KB")
