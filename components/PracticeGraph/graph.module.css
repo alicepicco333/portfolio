@@ -88,7 +88,7 @@
 .isActive .label {
   background: var(--pg-fill);
   color: #fff;
-  text-shadow: none;
+  text-shadow: var(--block-glow, none);
 }
 .isActive .count {
   color: rgb(255 255 255 / 0.85);

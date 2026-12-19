@@ -111,6 +111,10 @@
 .ob-moves .ob-list td.c-title a { display: inline-flex; }
 /* labels on the table: a halo in the wall colour where an object passes behind them */
 .sc-labels a, .sc-labels button { text-shadow: 0 0 3px rgb(var(--sc-bg)), 0 0 8px rgb(var(--sc-bg)); }
+/* white text on a blue block glows the same by day and by night, on the table and in the list's graph */
+.ob-page { --block-glow: 0 0 3px #d5d6db, 0 0 8px #d5d6db; }
+html[data-contrast="high"] .ob-page { --block-glow: none; }
+.sc-labels a.is-on, .sc-labels a:hover, .sc-labels button.is-on { text-shadow: var(--block-glow); }
 /* the list on a phone stays an index: title, then year and status */
 @media (max-width: 899px) {
   .ob-list tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
