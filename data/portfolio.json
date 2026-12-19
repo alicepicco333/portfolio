@@ -2222,7 +2222,7 @@
       "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
-      "highlightAlt": "Three phones on a large flower: the welcome screen, a proposed therapist, and Home with the next appointment. The five petals carry a heart, a sun, a briefcase, a house and a star",
+      "highlightAlt": "Three phones on a large flower with five petals in five colours: the welcome screen, a proposed therapist, and Home with the next appointment",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
@@ -3552,7 +3552,7 @@
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
             "meta": "Twelve drawings",
-            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour, place and symbol. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower without the symbols.",
+            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is next to it. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
@@ -3576,7 +3576,7 @@
                 "src": "/images/projects/unobravo/illustrations/fiore1.svg",
                 "name": "Sezione 1",
                 "use": "Section 1 completed",
-                "alt": "A flower with five petals, each with a symbol: heart, sun, briefcase, house and star"
+                "alt": "A flower with five petals in five colours"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore2.svg",
