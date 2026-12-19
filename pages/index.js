@@ -319,7 +319,7 @@ const Objects = ({ projects, about }) => {
   return (
     <div id="top" className={`ob-page is-${shown} min-h-screen bg-bone text-ink `}>
       <script dangerouslySetInnerHTML={{ __html: VIEW_FIRST }} />
-      <Seo title="Alice Picco, HCI researcher & designer" description={`HCI researcher and designer in Amsterdam. ${about.lead}`} />
+      <Seo title="Alice Picco, HCI researcher & designer" description={about.lead} />
       <Header view={shown} pick={pick} />
       <main id="main-content" tabIndex={-1} className={live ? "ob-live" : ""}>
         <h1 className="sr-only">Alice Picco, HCI researcher and designer</h1>
