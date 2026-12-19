@@ -1,0 +1,19 @@
+<svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#c)">
+<rect width="320" height="160" rx="24" fill="#FFC9BC"/>
+<g><rect x="206" y="28" width="76" height="104" rx="22" fill="#641414"/>
+<ellipse cx="244" cy="70" rx="13" ry="13" fill="#FFC9BC"/>
+<path d="M238 76H250L255 102H233Z" fill="#FFC9BC"/>
+</g>
+<g><ellipse cx="66" cy="80" rx="25" ry="25" fill="none" stroke="#FF5A24" stroke-width="14"/>
+<rect x="90" y="73" width="90" height="14" rx="4" fill="#FF5A24"/>
+<rect x="146" y="84" width="12" height="20" rx="3" fill="#FF5A24"/>
+<rect x="166" y="84" width="12" height="15" rx="3" fill="#FF5A24"/>
+</g>
+</g>
+<defs>
+<clipPath id="c">
+<rect width="320" height="160" rx="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
