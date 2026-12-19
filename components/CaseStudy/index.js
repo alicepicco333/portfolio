@@ -416,7 +416,7 @@ export default function CaseStudy({ data }) {
     pairs: ["design", beforeAfterPairs, "Before & after", () => <BeforeAfterPairs data={beforeAfterPairs} />],
     motion: ["design", motion.length > 0, "Motion", () => (
       <>
-        <Lead>Calm motion: a flower paces the breathing, every finished section adds one more, and screens appear one part at a time.</Lead>
+        <Lead>Calm motion: a flower paces the breathing, each section of the questionnaire ends with its own small animation, and screens appear one part at a time.</Lead>
         <div className={`grid gap-8 tablet:grid-cols-2 ${motion.length === 4 && !data.showMotion ? "laptop:grid-cols-4" : "laptop:grid-cols-3"}`}>
           {motion.filter((_, i) => !data.showMotion || data.showMotion.includes(i)).map((m) => (
             <PhoneVideo key={m.src} {...m} />

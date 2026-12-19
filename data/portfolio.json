@@ -2222,7 +2222,7 @@
       "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
-      "highlightAlt": "Three phones in front of two large flat flowers: the welcome screen, a proposed therapist, and Home with the next appointment",
+      "highlightAlt": "Three phones on a large flower: the welcome screen, a proposed therapist, and Home with the next appointment. The five petals carry a heart, a sun, a briefcase, a house and a star",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
@@ -3005,7 +3005,7 @@
           },
           {
             "src": "/images/projects/unobravo/flow-02-questionnaire.jpg",
-            "alt": "Five questionnaire screens: the intro to section 1 with the estimated time and an emergency box; a multiple-choice question about what brings the user to therapy; a question about which area of life is most affected; a support screen with buttons to call 112 or a helpline; and a summary of all answers, each section editable.",
+            "alt": "Five questionnaire screens: the intro to section 1 with the estimated time and an emergency box; a multiple-choice question about what brings the user to therapy; a question about which area of life is most affected, with a petal next to each answer; a support screen with buttons to call 112 or a helpline; and a summary of all answers, each section editable.",
             "caption": "02 · Matching questionnaire: one question at a time, visible progress, emergency numbers before the first question",
             "strings": [
               [
@@ -3068,7 +3068,7 @@
           {
             "src": "/images/projects/unobravo/flow-04-booking.jpg",
             "alt": "Five booking screens: three proposed therapists in a carousel, each with first slot, languages, experience and price; why this therapist was proposed, based on the questionnaire answers; a calendar to book the introductory session; the booking confirmation; and the payment summary with card, PayPal or Apple Pay.",
-            "caption": "04 · Proposals and booking: three explained proposals, booking in two taps, clear payment",
+            "caption": "04 · Proposals and booking: three explained proposals, free times under the calendar, clear payment",
             "strings": [
               [
                 "Le tue proposte",
@@ -3137,7 +3137,7 @@
                 "The session starts in 5 minutes"
               ],
               [
-                "Tre respiri lenti per arrivare calmo",
+                "Tre respiri lenti per arrivare con calma",
                 "Three slow breaths to arrive calm"
               ],
               [
@@ -3160,7 +3160,7 @@
           },
           {
             "src": "/images/projects/unobravo/flow-07-wellbeing.jpg",
-            "alt": "Five screens for between sessions: Home with a suggested breathing break; the Meditate library of short practices chosen with the therapist; a guided 4-7-8 breathing exercise; the diary with a mood check-in; and a private progress view with sessions, practice minutes and average mood per week.",
+            "alt": "Five screens for between sessions: Home with a suggested breathing break; the Meditate library of short practices chosen with the therapist; a guided 4-7-8 breathing exercise; the diary with a mood check-in; and a private progress view with the areas of life in the diary notes, sessions, practice minutes and average mood per week.",
             "caption": "07 · Between sessions: short guided practices suggested by the therapist, and a view of progress only the two of them can see",
             "strings": [
               [
@@ -3194,17 +3194,17 @@
           {
             "src": "/images/projects/unobravo/motion-splash.mp4",
             "poster": "/images/projects/unobravo/motion-splash-poster.webp",
-            "caption": "Splash: three portraits pop in over a large flower, then the message and actions rise"
+            "caption": "Splash: three portraits pop in over a flower with five petals, then the message and actions rise"
           },
           {
             "src": "/images/projects/unobravo/motion-breathe.mp4",
             "poster": "/images/projects/unobravo/motion-breathe-poster.webp",
-            "caption": "Guided breathing: a flower of six petals opens, holds and closes while the cue changes"
+            "caption": "Guided breathing: a flower of five petals opens, holds and closes while the cue changes"
           },
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 2 completed: a second flower opens next to the first. Section 3 adds a third"
+            "caption": "Section 1 completed: five petals open one at a time, one for each area of life in the questionnaire, then the section gets its tick"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
@@ -3224,12 +3224,12 @@
         ],
         "prototype": {
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
-          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=203-5262&starting-point-node-id=203-5262&scaling=scale-down&content-scaling=fixed&embed-host=share",
-          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=203-5262&starting-point-node-id=203-5262&scaling=scale-down&content-scaling=fixed",
+          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=211-12716&starting-point-node-id=211-12716&scaling=scale-down&content-scaling=fixed&embed-host=share",
+          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=211-12716&starting-point-node-id=211-12716&scaling=scale-down&content-scaling=fixed",
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
-          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and eleven illustrations. On cards and controls, orange is for the main action, pink for selected and suggested items, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
+          "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and twelve illustrations. An outline marks something you can touch: black on light screens, white on orange and burgundy. Panels that only hold content have none. On cards and controls, orange is for the main action, pink for selected and suggested items and for the emergency numbers, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
           "primitives": [
             {
               "name": "cream",
@@ -3409,14 +3409,6 @@
                   "burgundy"
                 ],
                 [
-                  "panel/section-1",
-                  "pink"
-                ],
-                [
-                  "panel/section-2",
-                  "lime"
-                ],
-                [
                   "border/strong",
                   "ink"
                 ],
@@ -3538,76 +3530,76 @@
             {
               "src": "/images/projects/unobravo/system/tile-support.png",
               "title": "Chat and support",
-              "caption": "Chat bubbles, crisis banner and therapist row",
+              "caption": "Chat bubbles and the panel with emergency numbers",
               "w": 690,
               "h": 756
             },
             {
               "src": "/images/projects/unobravo/system/tile-questionnaire.png",
               "title": "Questionnaire",
-              "caption": "Progress header and answer options",
+              "caption": "Progress bar and two answers, each with the petal of its area of life",
               "w": 690,
               "h": 488
             },
             {
               "src": "/images/projects/unobravo/system/tile-navigation.png",
               "title": "Navigation",
-              "caption": "Header, search and the outlined tab bar",
+              "caption": "Header, search and tab bar",
               "w": 786,
               "h": 450
             }
           ],
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
-            "meta": "Eleven drawings that start from one petal",
-            "lead": "The illustrations start from one shape, the petal of the breathing exercise. Turned and repeated, it makes flowers, leaves and drops. A few plain objects, such as two cups and a moon, stand next to them. Each section of the questionnaire opens with a plant that has grown further and ends with one more flower.",
+            "meta": "Twelve drawings",
+            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour, place and symbol. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower without the symbols.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
                 "name": "Benvenuto",
-                "use": "Discover Unobravo, account, empty Home",
-                "alt": "Three different flowers side by side on a pink panel"
+                "use": "Discover Unobravo",
+                "alt": "Two speech bubbles, one with a question mark"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/sentiero.svg",
                 "name": "Passi",
-                "use": "Full questionnaire, no results",
-                "alt": "Stepping stones that lead to a flower"
+                "use": "Full questionnaire",
+                "alt": "Stepping stones in three colours that lead to an open door"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/respiro.svg",
                 "name": "Respiro",
-                "use": "Short questionnaire, Meditate",
-                "alt": "Half of the breathing flower, open like a fan"
+                "use": "Meditate",
+                "alt": "The upper half of the breathing flower, with five petals in five colours"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore1.svg",
                 "name": "Sezione 1",
                 "use": "Section 1 completed",
-                "alt": "One flower"
+                "alt": "A flower with five petals, each with a symbol: heart, sun, briefcase, house and star"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore2.svg",
                 "name": "Sezione 2",
                 "use": "Section 2 completed",
-                "alt": "Two flowers"
+                "alt": "A compass"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore3.svg",
                 "name": "Sezione 3",
                 "use": "Section 3 completed",
-                "alt": "Three flowers"
+                "alt": "Two armchairs next to each other"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/scelta.svg",
                 "name": "Scelta",
                 "use": "Therapist portal",
-                "alt": "Four flowers on cards, one of them picked"
+                "alt": "Three therapist cards, one of them under a magnifying glass"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/tazze.svg",
                 "name": "Ascolto",
-                "use": "Prices, free first meeting",
+                "use": "Prices",
                 "alt": "Two steaming cups side by side"
               },
               {
@@ -3620,13 +3612,19 @@
                 "src": "/images/projects/unobravo/illustrations/crescita.svg",
                 "name": "Crescita",
                 "use": "Progress",
-                "alt": "A flower in four stages, from sprout to open flower"
+                "alt": "The flower with petals of different sizes, one for each area of life"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/notte.svg",
-                "name": "Notte",
+                "name": "Connessione",
                 "use": "Offline",
-                "alt": "A closed flower under the moon"
+                "alt": "A plug and a socket that are not connected"
+              },
+              {
+                "src": "/images/projects/unobravo/illustrations/chiave.svg",
+                "name": "Chiave",
+                "use": "Account",
+                "alt": "A key and a lock"
               }
             ]
           },
@@ -4227,10 +4225,10 @@
     ]
   },
   "about": {
-    "lead": "I study how people live with technology, and use what I learn to design systems they can understand, question and trust.",
+    "lead": "I study how people live with technology, then design systems they can understand and question.",
     "paragraphs": [
-      "I start with people, not with the interface. Trained in cultural anthropology, I watch how people actually use a system before deciding what they need, then check it with interviews, think-aloud sessions and usability tests. Then I put the material in order, so that an archive, a collection or a dataset stays findable and can be queried.",
-      "After that I shape it into flows, prototypes and working code, and test them with users. I show where information comes from and how far to trust a result. I design for people who are often left out, such as neurodiverse learners and older adults new to digital services. I also write code live for an audience, to make images and sound."
+      "I studied cultural anthropology, so I usually begin by watching how people use something and talking to them about it. What I learn goes into flows and prototypes, which I then test with users. If there is a lot of data or documents behind a project, I also put those in order, so that people can find things and see where the information comes from.",
+      "Much of my work is in the cultural sector. I write the metadata for an archive of lesbian and feminist activism in Bologna, and I designed and built the website of an Amsterdam fashion label. I prototype in Figma, in code and sometimes with an Arduino. As else_if I perform live visuals, and the audience can read the code on the screen while I write it."
     ],
     "practice": [
       {

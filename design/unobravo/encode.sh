@@ -4,3 +4,6 @@ cd "$(dirname "$0")/../.." && W=.tmp-perf/unobravo/loop && ffmpeg -v error -y -f
 
 # Meditate: from the tab to the open exercise, then a hold
 P=public/images/projects/unobravo/motion-medita && ffmpeg -v error -y -framerate 30 -start_number 494 -i $W/out/%04d.jpg -an -vf "scale=720:1556:flags=lanczos+accurate_rnd:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,tpad=stop_mode=clone:stop_duration=1.5,format=yuv420p" -c:v libx264 -preset veryslow -crf 22 -tune animation -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart $P.mp4 && py -I -c "from PIL import Image; Image.open('$W/out/0555.jpg').convert('RGB').resize((720,1556),Image.LANCZOS).save('$P-poster.webp',quality=86,method=6)"
+
+# Guided breathing: one breath, with the timer running
+P=public/images/projects/unobravo/motion-breathe && ffmpeg -v error -y -framerate 30 -i $W/breathe/%04d.jpg -an -vf "scale=720:1556:flags=lanczos+accurate_rnd:in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -crf 20 -tune animation -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart $P.mp4 && py -I -c "from PIL import Image; Image.open('$W/breathe/0000.jpg').convert('RGB').resize((720,1556),Image.LANCZOS).save('$P-poster.webp',quality=86,method=6)"

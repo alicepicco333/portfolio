@@ -9,11 +9,11 @@ body{width:393px;height:852px;overflow:hidden;background:#FDF7E7;font-family:"DM
 #s{overflow:hidden}
 .scr{background:#FDF7E7;visibility:hidden}
 .p{position:absolute;background-size:393px 852px;background-repeat:no-repeat;will-change:transform}
-.row{position:absolute;left:24px;width:346px;height:51.5px;border-radius:16px;background:#fff;border:1px solid #DCCFB0}
-.row i{position:absolute;left:15px;top:13.5px;width:22px;height:22px;border:1.5px solid #1C1A17;border-radius:6px}
-.row span{position:absolute;left:49px;top:13px;font-size:16px;font-weight:500;line-height:23px;white-space:nowrap}
-.row b{position:absolute;inset:-1px;border-radius:16px;background:#FFC9BC;border:2px solid #1C1A17}
-.row u{position:absolute;left:15px;top:13.5px;width:22px;height:22px;border-radius:6px;background:#C84200}
+.row{position:absolute;left:24px;width:345px;height:52px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #1C1A17}
+.row i{position:absolute;left:16px;top:15px;width:22px;height:22px;background:#B8AA88;border-radius:6px}
+.row span{position:absolute;left:50px;top:14.5px;font-size:16px;font-weight:500;line-height:23px;white-space:nowrap}
+.row b{position:absolute;inset:0;border-radius:16px;background:#FFC9BC;box-shadow:inset 0 0 0 1.5px #1C1A17}
+.row u{position:absolute;left:16px;top:15px;width:22px;height:22px;border-radius:6px;background:#C84200}
 .row svg{position:absolute;left:0;top:0;width:22px;height:22px}
 .dot{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#1C1A17;opacity:0;pointer-events:none}
 </style>
@@ -37,24 +37,22 @@ const press = (t, a) => (t < a ? 0 : t < a + .09 ? (t - a) / .09 : 1 - clamp((t 
 /* ── 1 · start of the questionnaire ── */
 const A = el(S, "scr"); const IN = "2.1.01";
 part(A, IN, 24, 60, 60, 40);
-const a0 = box(A, 24, 164, 345, 172.5, "#FFC9BC", 24, { overflow: "hidden" });
-const inA = (x, y, w, h, o) => { const e = part(a0, IN, x, y, w, h, { left: x - 24 + "px", top: y - 164 + "px", transformOrigin: o }); return e; };
-a0.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="pannello" width="320" height="160" fill="#FFC9BC"/><g id="pianta"><rect id="stelo" x="212" y="78" width="8" height="62" rx="0" fill="#2C3F17"/><path id="foglia-1" d="M216 88C203.12 90.47 184.65 85.34 172.88 74.74C161.11 64.14 159.83 51.74 166.95 43.84C174.07 35.93 186.53 35.9 198.3 46.5C210.08 57.1 217.11 74.93 216 88Z" fill="#2C3F17"/><path id="foglia-2" d="M216 88C214.89 74.93 221.92 57.1 233.7 46.5C245.47 35.9 257.93 35.93 265.05 43.84C272.17 51.74 270.89 64.14 259.12 74.74C247.35 85.34 228.88 90.47 216 88Z" fill="#2C3F17"/></g><g id="terra"><path d="M0 128C70 116 250 116 320 128V160H0Z" fill="#641414"/></g></svg>`; a0.firstChild.style.display = "block";
+const a0 = box(A, 24, 164, 345, 172.5, "#641414", 24, { overflow: "hidden" });
+a0.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="a-pannello" width="320" height="160" fill="#641414"/><g id="a-relazioni"><path d="M222 71C211.59 65.72 203.08 54.28 203.08 43.72C203.08 33.16 211.4 27 222 27C232.6 27 240.92 33.16 240.92 43.72C240.92 54.28 232.41 65.72 222 71Z" fill="#FFC9BC"/><g transform="translate(211.5 34.1) scale(0.875)"><path d="M12 20.4C5.4 15.8 2.8 12.4 2.8 8.9C2.8 6 5 4 7.6 4C9.4 4 11 5 12 6.6C13 5 14.6 4 16.4 4C19 4 21.2 6 21.2 8.9C21.2 12.4 18.6 15.8 12 20.4Z" fill="#1C1A17"/></g></g><g id="a-salute"><path d="M236.27 81.36C238.08 69.83 246.33 58.2 256.37 54.94C266.41 51.67 274.84 57.69 278.12 67.76C281.39 77.84 278.1 87.66 268.06 90.92C258.02 94.19 244.51 89.63 236.27 81.36Z" fill="#C9F288"/><g transform="translate(250.87 62.71) scale(0.875)"><ellipse cx="12" cy="12" rx="5" ry="5" fill="#1C1A17"/><path d="M12 4L12 2.1" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M17.66 6.34L19 5" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12L21.9 12" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M17.66 17.66L19 19" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M12 20L12 21.9" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M6.34 17.66L5 19" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M4 12L2.1 12" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/><path d="M6.34 6.34L5 5" stroke="#1C1A17" stroke-width="2.5" stroke-linecap="round"/></g></g><g id="a-lavoro"><path d="M230.82 98.14C242.34 96.3 255.95 100.55 262.16 109.09C268.37 117.63 265.25 127.51 256.68 133.74C248.11 139.96 237.76 139.87 231.55 131.33C225.34 122.79 225.5 108.53 230.82 98.14Z" fill="#FF5A24"/><g transform="translate(235.83 108.99) scale(0.875)"><path d="M9 8V6.2C9 5 9.8 4.2 11 4.2H13C14.2 4.2 15 5 15 6.2V8" stroke="#1C1A17" stroke-width="2" fill="none"/><rect x="3" y="8" width="18" height="12" rx="2.6" fill="#1C1A17"/></g></g><g id="a-famiglia"><path d="M213.18 98.14C218.5 108.53 218.66 122.79 212.45 131.33C206.24 139.87 195.89 139.96 187.32 133.74C178.75 127.51 175.63 117.63 181.84 109.09C188.05 100.55 201.66 96.3 213.18 98.14Z" fill="#FF8A66"/><g transform="translate(187.17 108.99) scale(0.875)"><path d="M12 4L20.5 11.2H18.4V19.6H5.6V11.2H3.5Z" fill="#1C1A17" stroke="#1C1A17" stroke-width="1.6" stroke-linejoin="round"/></g></g><g id="a-autostima"><path d="M207.73 81.36C199.49 89.63 185.98 94.19 175.94 90.92C165.9 87.66 162.61 77.84 165.88 67.76C169.16 57.69 177.59 51.67 187.63 54.94C197.67 58.2 205.92 69.83 207.73 81.36Z" fill="#E4C98A"/><g transform="translate(172.13 62.71) scale(0.875)"><path d="M12 3.6L14.5 9L20.4 9.7L16 13.7L17.2 19.5L12 16.6L6.8 19.5L8 13.7L3.6 9.7L9.5 9Z" fill="#1C1A17" stroke="#1C1A17" stroke-width="1.4" stroke-linejoin="round"/></g></g><g id="a-numero" transform="translate(12.99 12.99) scale(0.92754)"><path d="M52.0183 6.29558C74.4183 -1.54442 103.538 9.65558 111.378 37.6556C118.098 63.4156 106.898 91.4156 83.3783 104.856C56.4983 118.296 19.5383 110.456 8.33829 83.5756C-2.86171 55.5756 19.5383 16.3756 52.0183 6.29558Z" fill="#FF5A24"/><path d="M52.208 80V48.536H45.656V38.528C47.72 38.528 49.448 38.168 50.84 37.448C52.232 36.68 53.168 35.024 53.648 32.48H63.872V80H52.208Z" fill="#1C1A17"/></g></svg>`; a0.firstChild.style.display = "block";
 const $ = (id) => document.getElementById(id); const grow = (e, x, y, v, r = 0) => e.setAttribute("transform", `translate(${x} ${y}) rotate(${r}) scale(${Math.max(.001, v)}) translate(${-x} ${-y})`);
-const aOne = inA(36, 176, 116, 116, "50% 60%"); aOne.style.clipPath = "circle(57px at 58px 58px)";
-// the ground lies over the badge when it bounces
-const aGround = a0.firstChild.cloneNode(false); Object.assign(aGround.style, { position: "absolute", left: 0, top: 0 }); aGround.append($("terra")); a0.append(aGround);
+const NUM = $("a-numero").getAttribute("transform");
+const AREAS = ["relazioni", "salute", "lavoro", "famiglia", "autostima"]; // clockwise from the top, as everywhere in the app
 const aText = [part(A, IN, 20, 344, 354, 38), part(A, IN, 20, 386, 354, 50), part(A, IN, 20, 440, 354, 38), part(A, IN, 20, 482, 354, 80), part(A, IN, 20, 576, 354, 132)];
 const aBtn = part(A, IN, 20, 764, 354, 60);
 
 /* ── 2 · a question ── */
 const B = el(S, "scr"); const QU = "2.1.02";
 part(B, QU, 24, 60, 60, 40); part(B, QU, 20, 122, 354, 26);
-box(B, 24, 152, 346, 8.5, "#F3EAD3", 5, { border: "1.5px solid #1C1A17" });
-const bBar = box(B, 24, 152, 70, 8.5, "#C84200", 5, { border: "1.5px solid #1C1A17" });
+box(B, 24, 152, 345, 8, "#DCCFB0", 4);
+const bBar = box(B, 24, 152, 69, 8, "#C84200", 4);
 part(B, QU, 20, 184, 354, 132);
-const CH = 3, bRows = ["Ansia o stress", "Tristezza o depressione", "Problemi relazionali", "Cambiamenti importanti nella vita", "Crescita personale"].map((t, i) => {
-  const r = el(B, "row", { top: 336.5 + i * 60.1 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.1 11.1L9.6 14.8L16.1 7.2" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
+const CH = 0, bRows = ["Ansia o stress", "Tristezza o depressione", "Problemi relazionali", "Cambiamenti importanti nella vita", "Crescita personale"].map((t, i) => {
+  const r = el(B, "row", { top: 336 + i * 60 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.1 11.1L9.6 14.8L16.1 7.2" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
 const bWhy = part(B, QU, 20, 648, 354, 52), bBtn = part(B, QU, 20, 764, 354, 60);
 const bSel = bRows[CH].querySelector("b"), bU = bRows[CH].querySelector("u"), bPath = bRows[CH].querySelector("path");
 
@@ -62,11 +60,11 @@ const bSel = bRows[CH].querySelector("b"), bU = bRows[CH].querySelector("u"), bP
 const C = el(S, "scr"); const CA = "5.04";
 part(C, CA, 24, 60, 60, 40); part(C, CA, 20, 122, 354, 70);
 const cSub = part(C, CA, 20, 194, 354, 26); part(C, CA, 20, 228, 354, 378);
-box(C, 127, 437, 52, 48, "#fff"); const cNum = el(C, "", { position: "absolute", left: "127px", top: "437px", width: "52px", height: "48px", font: '400 14px/47.5px "DM Sans"', textAlign: "center" }); cNum.textContent = "11";
-const cDay = part(C, CA, 127, 437, 52, 48, { clipPath: "ellipse(24.5px 23px at 50% 48%)", transformOrigin: "50% 50%" });
+box(C, 127, 437, 52, 48, "#F3EAD3"); const cNum = el(C, "", { position: "absolute", left: "127px", top: "437px", width: "52px", height: "48px", font: '400 14px/47.5px "DM Sans"', textAlign: "center" }); cNum.textContent = "11";
+const cDay = part(C, CA, 127, 437, 52, 48, { clipPath: "ellipse(24.6px 22.9px at 25.25px 23px)", transformOrigin: "25.25px 23px" });
 const cLab = part(C, CA, 20, 616, 354, 28);
 const cT = [[22, 73], [99, 73], [175, 71], [249, 71]].map(([x, w]) => part(C, CA, x, 648, w, 50));
-const cFree = el(C, "", { position: "absolute", left: "101.3px", top: "651.5px", width: "67.8px", height: "43px", borderRadius: "8px", border: "1.5px solid #1C1A17", background: "#fff", font: '400 14px/40px "DM Sans"', textAlign: "center" }); cFree.textContent = "14.00";
+const cFree = el(C, "", { position: "absolute", left: "101.3px", top: "651.5px", width: "67.8px", height: "43px", borderRadius: "8px", boxShadow: "inset 0 0 0 1.5px #1C1A17", background: "#fff", font: '400 14px/43px "DM Sans"', textAlign: "center" }); cFree.textContent = "14.00";
 const cBtn = part(C, CA, 20, 764, 354, 60);
 
 /* ── 4 · appointments, 5 · meditate: two tabs of one bar ── */
@@ -75,34 +73,40 @@ const d1 = el(D, "lay"), d2 = el(D, "lay");
 const dT = part(d1, AP, 20, 56, 354, 40), dL = part(d1, AP, 20, 114, 354, 34);
 const dCard = box(d1, 24, 154, 345, 152, "#2C3F17", 24, { overflow: "hidden" });
 const inD = (x, y, w, h, o) => part(dCard, AP, x, y, w, h, { left: x - 24 + "px", top: y - 154 + "px", transformOrigin: o });
-const dPet = inD(258, 154, 111, 98, "100% 0%"), dTx = inD(30, 172, 222, 118), dFree = inD(254, 254, 112, 36, "100% 50%");
+const dPet = inD(315, 168, 40, 40, "50% 50%"), dTx = inD(30, 172, 222, 118), dFree = inD(254, 254, 112, 36, "100% 50%");
 const dCal = [part(d1, AP, 20, 328, 354, 34), part(d1, AP, 20, 364, 354, 380)];
-box(dCal[1], 108, 208, 50, 48, "#fff"); const dNum = el(dCal[1], "", { position: "absolute", left: "108px", top: "208px", width: "50px", height: "48px", font: '400 14px/49px "DM Sans"', textAlign: "center" }); dNum.textContent = "11";
-const dDay = part(dCal[1], AP, 128, 572, 50, 50, { left: "108px", top: "208px", clipPath: "circle(22.4px at 25px 25px)" });
+box(dCal[1], 108, 208, 48, 48, "#F3EAD3"); const dNum = el(dCal[1], "", { position: "absolute", left: "108px", top: "208px", width: "50px", height: "48px", font: '400 14px/49px "DM Sans"', textAlign: "center" }); dNum.textContent = "11";
+const dDay = part(dCal[1], AP, 128, 572, 50, 50, { left: "108px", top: "208px", clipPath: "circle(23.2px at 23.75px 24px)", transformOrigin: "23.75px 24px" });
 const eTop = part(d2, ME, 20, 56, 354, 92);
 const eCard = el(d2, "lay", { transformOrigin: "50% 40%" }); box(eCard, 24, 156, 345, 200, "#641414", 24); part(eCard, ME, 24, 329, 345, 187, { clipPath: "inset(0 0 1px 0 round 0 0 23px 23px)" });
-const eFlo = el(eCard, "", { position: "absolute", left: "24px", top: "156px", width: "345px", height: "172.5px", overflow: "hidden", borderRadius: "24px 24px 0 0" }); eFlo.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="pannello" width="320" height="160" fill="#842020"/><g id="fiore"><path id="petalo-1" d="M160 166C137.87 182.06 99.15 188.5 68.56 178.56C37.98 168.62 25.6 146 32.56 124.59C39.52 103.18 62.82 92.16 93.41 102.09C123.99 112.03 151.54 140 160 166Z" fill="#FF5A24"/><path id="petalo-2" d="M160 166C132.66 165.99 97.55 148.43 78.64 122.42C59.74 96.4 63.02 70.82 81.24 57.59C99.45 44.36 124.79 49.14 143.69 75.16C162.59 101.18 168.44 140 160 166Z" fill="#FF8A66"/><path id="petalo-3" d="M160 166C137.89 149.92 119.8 115.08 119.8 82.92C119.8 50.76 137.49 32 160 32C182.51 32 200.2 50.76 200.2 82.92C200.2 115.08 182.11 149.92 160 166Z" fill="#FFC9BC"/><path id="petalo-4" d="M160 166C151.56 140 157.41 101.18 176.31 75.16C195.21 49.14 220.55 44.36 238.76 57.59C256.98 70.82 260.26 96.4 241.36 122.42C222.45 148.43 187.34 165.99 160 166Z" fill="#FF8A66"/><path id="petalo-5" d="M160 166C168.46 140 196.01 112.03 226.59 102.09C257.18 92.16 280.48 103.18 287.44 124.59C294.4 146 282.02 168.62 251.44 178.56C220.85 188.5 182.13 182.06 160 166Z" fill="#FF5A24"/><ellipse id="centro" cx="160" cy="166" rx="45.56" ry="45.56" fill="#FDF7E7"/></g></svg>`; eFlo.firstChild.style.display = "block";
+const eFlo = el(eCard, "", { position: "absolute", left: "24px", top: "156px", width: "345px", height: "172.5px", overflow: "hidden", borderRadius: "24px 24px 0 0" }); eFlo.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="m-pannello" width="320" height="160" fill="#842020"/><g id="m-famiglia"><path d="M160 166C137.91 181.95 99.21 188.31 68.63 178.37C38.04 168.43 25.64 145.9 32.56 124.59C39.48 103.29 62.76 92.35 93.35 102.28C123.93 112.22 151.51 140.11 160 166Z" fill="#FF8A66"/></g><g id="m-autostima"><path d="M160 166C132.75 165.92 97.71 148.32 78.81 122.3C59.9 96.28 63.11 70.76 81.24 57.59C99.36 44.43 124.62 49.26 143.53 75.28C162.43 101.29 168.35 140.06 160 166Z" fill="#E4C98A"/></g><g id="m-relazioni"><path d="M160 166C138 149.92 120 115.08 120 82.92C120 50.76 137.6 32 160 32C182.4 32 200 50.76 200 82.92C200 115.08 182 149.92 160 166Z" fill="#FFC9BC"/></g><g id="m-salute"><path d="M160 166C151.65 140.06 157.57 101.29 176.47 75.28C195.38 49.26 220.64 44.43 238.76 57.59C256.89 70.76 260.1 96.28 241.19 122.3C222.29 148.32 187.25 165.92 160 166Z" fill="#C9F288"/></g><g id="m-lavoro"><path d="M160 166C168.49 140.11 196.07 112.22 226.65 102.28C257.24 92.35 280.52 103.29 287.44 124.59C294.36 145.9 281.96 168.43 251.37 178.37C220.79 188.31 182.09 181.95 160 166Z" fill="#FF5A24"/></g><ellipse id="m-centro" cx="160" cy="166" rx="44" ry="44" fill="#FDF7E7"/></svg>`; eFlo.firstChild.style.display = "block";
 box(eCard, 38, 442, 318, 62, "#641414"); const eBtn = part(eCard, ME, 40, 444, 314, 58, { clipPath: "inset(0 round 28px)" });
 const eL = [part(d2, ME, 20, 524, 354, 50), part(d2, ME, 20, 582, 354, 80), part(d2, ME, 20, 666, 354, 80)];
 const bar = el(D, "lay"); const bar1 = part(bar, AP, 14, 758, 368, 72), bar2 = part(bar, ME, 14, 758, 368, 72);
 // at rest: Agenda comes from the Medita screen and the other way round; the active pill is a window on both active icons
 const rest1 = part(bar, ME, 96, 768, 66, 36), rest2 = part(bar, AP, 166, 768, 66, 36);
 const act = el(bar, "lay", {}); box(act, 96, 770, 140, 36, "#C84200"); part(act, AP, 117, 777, 25, 21); part(act, ME, 187, 777, 25, 21);
-const rim = box(bar, 0, 773, 48, 29.4, "transparent", 15, { border: "2px solid #1C1A17" });
 
 /* the status bar and the home bar of the light screens */
 const bars = el(S, "lay"); part(bars, AP, 0, 0, 393, 54); box(bars, 129.5, 839.0, 134.0, 5.0, "#1C1A17", 3);
 
 /* ── 0 · the breathing exercise, from its own clip ── */
-const F = el(S, "lay", { overflow: "hidden", background: "#641414" }); const fImg = document.createElement("img"); Object.assign(fImg.style, { position: "absolute", inset: 0, width: "393px", height: "852px", objectFit: "cover" }); F.append(fImg);
+const F = el(S, "lay", { overflow: "hidden", background: "#641414" }); const fImg = document.createElement("img"); Object.assign(fImg.style, { position: "absolute", inset: 0, width: "393px", height: "852px", objectFit: "cover" });
+// the picture and, over it, a timer that runs (it stands still in the Figma clip)
+const fW = el(F, "lay"); fW.append(fImg); box(fW, 10, 548, 373, 44, "#611411"); box(fW, 24, 556, 345, 8, "#8F534F", 4); const fBar = box(fW, 24, 556, 8, 8, "#FDF7E7", 4);
+const label = { color: "#FDF7E7", font: '400 12px/20px "DM Sans"' }, fSec = box(fW, 24, 568, 70, 20, "transparent", 0, label); box(fW, 299, 568, 70, 20, "transparent", 0, { ...label, textAlign: "right" }).textContent = "5:00";
+const timer = (s) => { fBar.style.width = Math.max(8, (345 * s) / 300) + "px"; fSec.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; };
 // its status bar stays where it is while the sheet goes down: covered on the sheet, kept on a still copy
 const fCover = box(F, 0, 0, 393, 54, "#641414"); const still = el(S, "", { position: "absolute", left: 0, top: 0, width: "393px", height: "54px", overflow: "hidden" }); const sImg = fImg.cloneNode(); sImg.style.width = "393px"; sImg.style.height = "852px"; still.append(sImg);
 const dots = [0, 1].map(() => el(S, "dot"));
 
 const T = { down: 5.62, aTap: 7.75, b: 7.95, row: 9.7, bTap: 10.75, c: 10.95, day: 12.3, time: 13.4, cTap: 14.3, d: 14.5, tab: 16.65, go: 18.75, f: 18.95, end: 19.8 };
-const TAPS = [[5.4, 196, 794, 1], [T.aTap, 196, 793, 2], [T.row, 180, 543], [T.bTap, 196, 793, 2], [T.day, 153, 461], [T.time, 135, 673], [T.cTap, 196, 793, 2], [T.tab, 199.5, 787], [T.go, 197, 473, 2]];
+const TAPS = [[T.aTap, 196, 793, 2], [T.row, 180, 362], [T.bTap, 196, 793, 2], [T.day, 153, 461], [T.time, 135, 673], [T.cTap, 196, 793, 2], [T.tab, 199.5, 787], [T.go, 197, 473, 2]];
 window.END = T.end;
 const load = (i) => new Promise((ok) => { const s = `frames/${String(i).padStart(3, "0")}.png`; if (fImg.getAttribute("src") === s) return ok(); fImg.onload = () => fImg.decode().then(ok, ok); fImg.src = s; if (i > 1) sImg.src = s; });
+
+// the breathing clip of the case study: one breath, somewhere in the middle of the exercise
+window.breathe = async (t) => { await load(Math.min(window.LAST || 179, Math.round(t * 30)) + 1); [...S.children].forEach((e) => show(e, e === F)); show(fCover, false); tf(F); tf(fW); timer(130 + t); };
 
 window.at = async (t) => {
   const last = window.LAST || 179;
@@ -110,19 +114,20 @@ window.at = async (t) => {
   // 0: the sheet goes down
   const dn = io(k(t, T.down, .6));
   show(F, t < T.down + .6 || t >= T.f);
-  F.style.clipPath = "none"; F.style.opacity = 1; F.style.borderRadius = dn ? "34px" : 0; tf(F, 0, t < T.f ? dn * 860 : 0); const go0 = t > T.down && t < T.f; show(fCover, go0 && F.style.visibility !== "hidden"); show(still, go0 && dn * 860 < 54); sImg.style.clipPath = `inset(${dn * 860}px 0 0 0 round 34px)`; tf(fImg); fImg.style.opacity = 1;
+  F.style.clipPath = "none"; F.style.opacity = 1; F.style.borderRadius = dn ? "34px" : 0; tf(F, 0, t < T.f ? dn * 860 : 0); const go0 = t > T.down && t < T.f; show(fCover, go0 && F.style.visibility !== "hidden"); show(still, go0 && dn * 860 < 54); sImg.style.clipPath = `inset(${dn * 860}px 0 0 0 round 34px)`; tf(fW);
+  timer(t >= T.f ? t - T.f : t + T.end - T.f);
 
   // 1
   const pu = io(k(t, T.b, .52)); show(A, t >= T.down && t < T.b + .52); tf(A, -118 * pu, 0, .965 + .035 * dn);
-$("stelo").setAttribute("transform", `translate(0 ${66 * (1 - spring(t, T.down + .2, 9, .8))})`);
-  [1, 2].forEach((n) => { const q = spring(t, T.down + .5 + n * .07, 10, .5), up = 66 * (1 - spring(t, T.down + .2, 9, .8)); const g = $("foglia-" + n); g.setAttribute("transform", `translate(216 ${88 + up}) rotate(${(n === 1 ? 46 : -46) * (1 - q)}) scale(${Math.max(.001, q)}) translate(-216 -88)`); });
-  const one = spring(t, T.down + .42, 13, .5); tf(aOne, 0, -14 * (1 - one), Math.max(.001, one), -24 * (1 - one));
+  // the five petals open one after the other, out of the middle of the flower
+  AREAS.forEach((n, i) => { const q = spring(t, T.down + .46 + i * .1, 11, .55); grow($("a-" + n), 222, 86, q, -40 * (1 - q)); });
+  const one = spring(t, T.down + .26, 13, .5); $("a-numero").setAttribute("transform", `translate(67 ${67 - 12 * (1 - one)}) rotate(${-24 * (1 - one)}) scale(${Math.max(.001, one)}) translate(-67 -67) ${NUM}`);
   aText.forEach((e, i) => { const q = out(k(t, T.down + .12 + i * .07, .45)); tf(e, 0, 18 * (1 - q)); e.style.opacity = q; });
   tf(aBtn, 0, 2 * press(t, T.aTap), 1 - .025 * press(t, T.aTap));
 
   // 2
   const pc = io(k(t, T.c, .52)); show(B, t >= T.b && t < T.c + .52); tf(B, 393 * (1 - pu) - 118 * pc);
-  bBar.style.width = 8.5 + (70 - 8.5) * out(k(t, T.b + .45, .6)) + "px";
+  bBar.style.width = 8 + (69 - 8) * out(k(t, T.b + .45, .6)) + "px";
   bRows.forEach((e, i) => { const q = spring(t, T.b + .16 + i * .06, 12, .85); const pr = i === CH ? press(t, T.row) : 0; tf(e, 46 * (1 - q), 0, 1 - .03 * pr); });
   const sel = t >= T.row + .08; bSel.style.opacity = out(k(t, T.row + .06, .16)); const u = spring(t, T.row + .1, 18, .5); bU.style.transform = `scale(${sel ? Math.max(0, u) : 0})`; bPath.setAttribute("stroke-dashoffset", 1 - out(k(t, T.row + .2, .22)));
   tf(bBtn, 0, 2 * press(t, T.bTap), 1 - .025 * press(t, T.bTap)); bWhy.style.opacity = out(k(t, T.b + .5, .4));
@@ -145,20 +150,20 @@ $("stelo").setAttribute("transform", `translate(0 ${66 * (1 - spring(t, T.down +
   const br = spring(t, T.d + .2, 11, .75); tf(bar, 0, 110 * (1 - br));
 
   // the tabs: the pill slides, its edge leads
-  const a = spring(t, tb, 15, .72), b = spring(t, tb + .05, 13, .72), L = 105.4 + 70.1 * b, R = 153.4 + 70.1 * a;
-  act.style.clipPath = `inset(773px ${393 - Math.max(R, L + 30)}px ${852 - 802.4}px ${L}px round 15px)`; rim.style.left = L + "px"; rim.style.width = Math.max(R, L + 30) - L + "px"; bar2.style.opacity = go;
+  const a = spring(t, tb, 15, .72), b = spring(t, tb + .05, 13, .72), L = 103.4 + 69.1 * b, R = 151.4 + 69.1 * a;
+  act.style.clipPath = `inset(772px ${393 - Math.max(R, L + 30)}px ${852 - 801}px ${L}px round 14.5px)`; bar2.style.opacity = go;
 
   // 5
   show(d2, t >= tb); const inn = (i) => spring(t, tb + .08 + i * .06, 12, .78);
   [eTop, eCard, ...eL].forEach((e, i) => { const q = inn(i); tf(e, 52 * (1 - q), 0, e === eCard ? .96 + .04 * q : 1); e.style.opacity = clamp(q * 1.8); });
-  [1, 2, 3, 4, 5].forEach((n) => { const q = spring(t, tb + .3 + n * .075, 11, .55); grow($("petalo-" + n), 160, 166, q, (3 - n) * 34 * (1 - q)); }); grow($("centro"), 160, 166, spring(t, tb + .22, 13, .6));
+  ["famiglia", "autostima", "relazioni", "salute", "lavoro"].forEach((id, i) => { const q = spring(t, tb + .375 + i * .075, 11, .55); grow($("m-" + id), 160, 166, q, (2 - i) * 34 * (1 - q)); }); grow($("m-centro"), 160, 166, spring(t, tb + .22, 13, .6));
   tf(eBtn, 0, 2 * press(t, T.go), 1 - .03 * press(t, T.go));
   show(bars, t >= T.down);
 
   // 6: the card opens into the exercise
   if (t >= T.f) {
     const q = io(k(t, T.f, .68)), m = (x, y) => x + (y - x) * q; F.style.borderRadius = 0;
-    F.style.clipPath = `inset(${m(156, 0)}px ${m(23, 0)}px ${m(337, 0)}px ${m(24, 0)}px round ${m(20, 0)}px)`; F.style.opacity = out(k(t, T.f, .2)); fImg.style.transformOrigin = "50% 44.6%"; tf(fImg, 0, -45 * (1 - q), .86 + .14 * q); fImg.style.opacity = 1;
+    F.style.clipPath = `inset(${m(156, 0)}px ${m(23, 0)}px ${m(337, 0)}px ${m(24, 0)}px round ${m(20, 0)}px)`; F.style.opacity = out(k(t, T.f, .2)); fW.style.transformOrigin = "50% 44.6%"; tf(fW, 0, -45 * (1 - q), .86 + .14 * q);
   }
   // a finger
   let n = 0; for (const [at, x, y, w] of TAPS) { const q = (t - at + .1) / .42; if (q < 0 || q > 1 || n > 1) continue; const e = dots[n++]; e.style.left = x + "px"; e.style.top = y + "px"; e.style.background = w ? "#FDF7E7" : "#1C1A17"; e.style.opacity = (w === 2 ? .5 : .24) * (q < .25 ? q / .25 : 1 - (q - .25) / .75); e.style.transform = `scale(${.55 + .6 * out(q)})`; } for (; n < 2; n++) dots[n].style.opacity = 0;
