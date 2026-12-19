@@ -225,7 +225,7 @@
 .sc-say, .sc-light, .sc-reset, .ob-say { font-size: 20px; } .sc-turn button { font-size: 30px; }
 .ob-list td, .ob-list th, .ob-filter, .ob-list .c-year, .ob-list th button { font-size: 18px; } .ob-filter { font-size: 22px; }
 .ob-filter button, .br-foot div a, .br-foot [role="group"] button { font-size: 20px; }
-.br-cols { max-width: 1040px; gap: 48px; font-size: 22px; line-height: 1.45; }
+.br-cols { max-width: 1040px; gap: 48px; font-size: 22px; line-height: 1.45; text-wrap: pretty; }
 .br-how div { grid-template-columns: minmax(0, 1fr) minmax(300px, 34%); } .br-how p { font-size: 22px; line-height: 1.35; margin: 0; }
 .br-foot nav { display: flex; gap: 28px; }
 
