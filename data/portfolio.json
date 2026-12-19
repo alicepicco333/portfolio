@@ -3288,6 +3288,10 @@
               "hex": "#C9F288"
             },
             {
+              "name": "gold",
+              "hex": "#E4C98A"
+            },
+            {
               "name": "error",
               "hex": "#B3122B"
             },
@@ -3552,7 +3556,7 @@
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
             "meta": "Twelve drawings",
-            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is next to it. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower.",
+            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is on the same line. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
