@@ -10,7 +10,7 @@ const trim = (t = "") => (t.length <= 155 ? t : `${t.slice(0, 152).replace(/\s+\
 
 // the default preview: the homepage table in daylight, 1200 x 630 (public/og-image.jpg)
 const OG = "/og-image.jpg";
-const OG_ALT = "The name alice picco in large type above a grey table of 3D objects, one for each project: two phones, a small rover, a live-coding screen, a knitted scarf and a carved stone.";
+const OG_ALT = "The name alice picco in large type above a grey table of 3D objects, one for each project: three phones, a small rover, a live-coding screen, a knitted scarf and a carved stone.";
 
 const Seo = ({ title, description: full, path = "/", image = OG, imageAlt, type = "website" }) => {
   const description = trim(full);

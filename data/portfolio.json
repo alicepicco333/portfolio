@@ -4227,10 +4227,10 @@
     ]
   },
   "about": {
-    "lead": "I study how people live with technology, and use what I learn to design systems they can understand, question and trust.",
+    "lead": "I study how people live with technology, then design systems they can understand and question.",
     "paragraphs": [
-      "I start with people, not with the interface. Trained in cultural anthropology, I watch how people actually use a system before deciding what they need, then check it with interviews, think-aloud sessions and usability tests. Then I put the material in order, so that an archive, a collection or a dataset stays findable and can be queried.",
-      "After that I shape it into flows, prototypes and working code, and test them with users. I show where information comes from and how far to trust a result. I design for people who are often left out, such as neurodiverse learners and older adults new to digital services. I also write code live for an audience, to make images and sound."
+      "I studied cultural anthropology, so I usually begin by watching how people use something and talking to them about it. What I learn goes into flows and prototypes, which I then test with users. If there is a lot of data or documents behind a project, I also put those in order, so that people can find things and see where the information comes from.",
+      "Much of my work is in the cultural sector. I write the metadata for an archive of lesbian and feminist activism in Bologna, and I designed and built the website of an Amsterdam fashion label. I prototype in Figma, in code and sometimes with an Arduino. As else_if I perform live visuals, and the audience can read the code on the screen while I write it."
     ],
     "practice": [
       {
