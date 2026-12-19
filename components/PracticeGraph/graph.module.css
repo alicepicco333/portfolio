@@ -6,8 +6,15 @@
   --pg-fill: rgb(var(--olive-fill));
   --pg-ground: rgb(var(--bone));
   --pg-rule: color-mix(in srgb, currentColor 28%, transparent);
+  --pg-halo: 0 0 2px var(--pg-ground), 0 0 4px var(--pg-ground), 0 0 7px var(--pg-ground);
+  --pg-behind: transparent;
   position: relative;
   margin: 0 0 40px;
+}
+/* high contrast: no halo, a solid ground behind the names */
+:global(html[data-contrast="high"]) .graph {
+  --pg-halo: none;
+  --pg-behind: var(--pg-ground);
 }
 /* over a picture nothing is quieted: white text keeps 5:1 on the picture's brightest part only at full white */
 :global(.ob-list.is-hot) .graph {
@@ -69,7 +76,8 @@
   padding: 4px 7px 5px;
   margin: 0 -7px;
   /* a ring of the page colour where a line passes near the letters */
-  text-shadow: 0 0 2px var(--pg-ground), 0 0 4px var(--pg-ground), 0 0 7px var(--pg-ground);
+  text-shadow: var(--pg-halo);
+  background: var(--pg-behind);
 }
 .count {
   margin-left: 7px;
@@ -223,7 +231,8 @@
   background: var(--pg-accent);
 }
 .name {
-  text-shadow: 0 0 2px var(--pg-ground), 0 0 4px var(--pg-ground), 0 0 7px var(--pg-ground);
+  text-shadow: var(--pg-halo);
+  background: var(--pg-behind);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1.5px;

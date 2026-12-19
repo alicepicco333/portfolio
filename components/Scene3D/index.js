@@ -698,7 +698,11 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
     window.addEventListener("scroll", read, { passive: true });
     return () => {
       io.disconnect();
-      if (page) delete page.dataset.dark;
+      // the room leaves with its wall colour and its text colour, or the list keeps one without the other
+      if (page) {
+        delete page.dataset.dark;
+        page.style.removeProperty("--bone");
+      }
       window.removeEventListener("scroll", read);
     };
   }, []);
