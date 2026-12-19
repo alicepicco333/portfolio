@@ -118,8 +118,8 @@ window.at = async (t) => {
 
   // 1
   const pu = io(k(t, T.b, .52)); show(A, t >= T.down && t < T.b + .52); tf(A, -118 * pu, 0, .965 + .035 * dn);
-  // the lamp stands up from the floor
-  const lm = spring(t, T.down + .46, 11, .6); grow($("a-lampada"), 232, 138, lm, 16 * (1 - lm));
+  // the lamp is put down on the floor
+  const lm = spring(t, T.down + .4, 13, .62), lo = out(k(t, T.down + .4, .25)); $("a-lampada").setAttribute("transform", `translate(0 ${-14 * (1 - lm)})`); $("a-lampada").setAttribute("opacity", lo);
   const one = spring(t, T.down + .26, 13, .5); $("a-numero").setAttribute("transform", `translate(67 ${67 - 12 * (1 - one)}) rotate(${-24 * (1 - one)}) scale(${Math.max(.001, one)}) translate(-67 -67) ${NUM}`);
   aText.forEach((e, i) => { const q = out(k(t, T.down + .12 + i * .07, .45)); tf(e, 0, 18 * (1 - q)); e.style.opacity = q; });
   tf(aBtn, 0, 2 * press(t, T.aTap), 1 - .025 * press(t, T.aTap));

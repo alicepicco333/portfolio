@@ -32,6 +32,7 @@
   .br-page main .fu-btn:hover { background: none; color: rgb(var(--olive)); }
   .br-page main .fu-btn.on-picture { background: rgb(var(--bone)); color: rgb(var(--ink)); padding: 14px 20px; margin: 0; } /* the picture under it can be dark */
   .br-page main button:hover > .fu-btn.on-picture { background: rgb(var(--ink)); color: rgb(var(--bone)); }
+  @media (max-width: 1023px) { .br-page main button > .fu-btn.on-picture, .br-page main button:hover > .fu-btn.on-picture { background: none; color: inherit; padding: 0; } } /* on small screens it is under the picture */
   .br-page main input, .br-page main textarea, .br-page main select { font-size: 22px; background: none; border: 0; border-bottom: 2px solid rgb(var(--ink)); padding-inline: 0; border-radius: 0; }
   .br-page main input:focus, .br-page main textarea:focus { outline: 3px solid rgb(var(--olive)); outline-offset: 4px; }
 }

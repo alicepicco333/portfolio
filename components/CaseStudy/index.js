@@ -126,18 +126,19 @@ function PhoneVideo({ src, poster, caption }) {
 function PrototypeEmbed({ src, poster }) {
   const [active, setActive] = useState(false);
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden border border-ink bg-paper tablet:aspect-[16/10]">
-      {active ? (
+    // closed: the whole picture, with the button under it on small screens and on it on laptops; open: a tall frame on phones
+    active ? (
+      <div className="relative aspect-[4/5] w-full overflow-hidden border border-ink bg-paper tablet:aspect-[16/10]">
         <iframe title="Unobravo interactive prototype" src={src} className="h-full w-full" allowFullScreen />
-      ) : (
-        <button type="button" onClick={() => setActive(true)} className="group block h-full w-full">
-          {poster && <img src={withBase(poster)} alt="" className="h-full w-full object-cover" loading="lazy" />}
-          <span className="fu-btn fu-btn-primary on-picture absolute bottom-6 left-6">
-            Load the prototype ▶
-          </span>
-        </button>
-      )}
-    </div>
+      </div>
+    ) : (
+      <button type="button" onClick={() => setActive(true)} className="group relative flex w-full flex-col items-start gap-4 text-left">
+        {poster && <img src={withBase(poster)} alt="" className="block aspect-[16/10] w-full border border-ink bg-paper object-cover" loading="lazy" />}
+        <span className="fu-btn fu-btn-primary on-picture laptop:absolute laptop:bottom-6 laptop:left-6">
+          Load the prototype ▶
+        </span>
+      </button>
+    )
   );
 }
 

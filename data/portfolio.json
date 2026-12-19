@@ -3204,7 +3204,7 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 1 completed: the lamp goes on, then the section gets its tick"
+            "caption": "Section 1 completed: the lamp goes on, then a tick appears next to it"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
@@ -3226,7 +3226,7 @@
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
           "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed&embed-host=share",
           "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed",
-          "poster": "/images/projects/unobravo/hero.jpg"
+          "poster": "/images/projects/unobravo/prototype-poster.jpg"
         },
         "system": {
           "text": "Behind the screens is a small design system: colour tokens, text styles, components, icons and twelve illustrations. An outline marks something you can touch: black on light screens, white on orange and burgundy. Panels that only hold content have none. On cards and controls, orange is for the main action, pink for selected and suggested items and for the emergency numbers, sand for information, lime for positive or recommended ones, and forest green for a booked appointment. Burgundy is for the quiet moments, such as breathing and the video call, and red is kept for errors and for ending something. Consent, crisis and payment screens stay plain, on cream and white.",
@@ -3556,7 +3556,7 @@
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
             "meta": "Twelve drawings",
-            "lead": "Each drawing is an object that fits its screen, such as a lamp that is on at the end of section 1 or a plug out of its socket when there is no connection. The flower appears on only five of the 86 screens. Its petals stand for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is on the same line. On the progress screen a petal grows with the number of diary notes about that area. In the breathing exercise the whole flower sets the pace.",
+            "lead": "Most drawings are objects that fit their screen, such as a lamp that is on at the end of section 1 or a plug out of its socket when there is no connection. The three circles stand for the breathing exercise, and their sizes follow its counts of 4, 7 and 8. The flower or its petals appear on only five of the 86 screens. The petals stand for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is on the same line. On the progress screen a petal grows with the number of diary notes about that area. In the breathing exercise the whole flower sets the pace.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
