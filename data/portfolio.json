@@ -1131,19 +1131,19 @@
       "introText": "A collaborative scavenger hunt through the Rijksmuseum for visitors aged 12 to 18 who come in a group, with quiz elements and a group AI chat. It is the Data Systems Project of the MSc Information Studies at the University of Amsterdam (2026/27), for the Rijksmuseum with Q42 and Curamando, and still in progress.",
       "screens": [
         {
-          "src": "/images/projects/17-g2-v3.jpg",
+          "src": "/images/projects/17-g2-v4.jpg",
           "caption": "The player's phone, first half: joining the team and adding first names, picking a team colour, and a hint."
         },
         {
-          "src": "/images/projects/17-g4-v3.jpg",
+          "src": "/images/projects/17-g4-v4.jpg",
           "caption": "Second half: phone down to search together or ask the AI guide, a “Look closely” question about the artwork, points with a tile of the mystery painting, and the team's result."
         },
         {
-          "src": "/images/projects/17-g5.jpg",
+          "src": "/images/projects/17-g5-v2.jpg",
           "caption": "The same hint screen in the team colours Purple, Pink and Sky. The colour fills the whole phone, and the text and buttons are dark ink on each one."
         },
         {
-          "src": "/images/projects/17-g1-v4.jpg",
+          "src": "/images/projects/17-g1-v5.jpg",
           "caption": "The host app in orange, a colour no team can pick: choosing a team's colour, following the teams live, and the final results."
         }
       ],
@@ -1162,22 +1162,22 @@
         }
       ],
       "highlightLoop": {
-        "src": "/videos/17-app-loop.mp4",
+        "src": "/videos/17-app-loop-v2.mp4",
         "width": 2000,
         "height": 1384,
         "note": "Next to it, the same team's finished game, with the whole painting, and the host's Live screen in orange.",
         "narrow": {
-          "src": "/videos/17-app-loop-phone.mp4",
-          "still": "/images/projects/17-app-phone.jpg",
+          "src": "/videos/17-app-loop-phone-v2.mp4",
+          "still": "/images/projects/17-app-phone-v2.jpg",
           "width": 624,
           "height": 1350,
           "radius": "11.3% / 5.2%"
         }
       },
       "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed Rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
-      "highlightImage": "/images/projects/17-hl-v4.jpg",
+      "highlightImage": "/images/projects/17-hl-v5.jpg",
       "conclusionText": "",
-      "imageSrc": "/images/projects/17-hl-v4.jpg",
+      "imageSrc": "/images/projects/17-hl-v5.jpg",
       "url": "",
       "category": "Work in Progress",
       "tags": [
