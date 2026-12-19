@@ -2222,7 +2222,7 @@
       "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
-      "highlightAlt": "Three phones on a large flower with five petals in five colours: the welcome screen, a proposed therapist, and Home with the next appointment",
+      "highlightAlt": "Three phones in a pink room between a lit lamp and an armchair: the welcome screen, a proposed therapist, and Home with the next appointment",
       "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
@@ -3194,7 +3194,7 @@
           {
             "src": "/images/projects/unobravo/motion-splash.mp4",
             "poster": "/images/projects/unobravo/motion-splash-poster.webp",
-            "caption": "Splash: three portraits pop in over a flower with five petals, then the message and actions rise"
+            "caption": "Splash: three portraits pop in over a plain pink shape, then the message and actions rise"
           },
           {
             "src": "/images/projects/unobravo/motion-breathe.mp4",
@@ -3204,12 +3204,12 @@
           {
             "src": "/images/projects/unobravo/motion-section.mp4",
             "poster": "/images/projects/unobravo/motion-section-poster.webp",
-            "caption": "Section 1 completed: five petals open one at a time, one for each area of life in the questionnaire, then the section gets its tick"
+            "caption": "Section 1 completed: the lamp goes on, then the section gets its tick"
           },
           {
             "src": "/images/projects/unobravo/motion-medita.mp4",
             "poster": "/images/projects/unobravo/motion-medita-poster.webp",
-            "caption": "Meditate: the petals of the suggested practice open, then its card becomes the exercise"
+            "caption": "Meditate: three circles grow on the suggested practice, then its card becomes the exercise"
           },
           {
             "src": "/images/projects/unobravo/motion-booked.mp4",
@@ -3224,8 +3224,8 @@
         ],
         "prototype": {
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
-          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=211-12716&starting-point-node-id=211-12716&scaling=scale-down&content-scaling=fixed&embed-host=share",
-          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=211-12716&starting-point-node-id=211-12716&scaling=scale-down&content-scaling=fixed",
+          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed&embed-host=share",
+          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed",
           "poster": "/images/projects/unobravo/hero.jpg"
         },
         "system": {
@@ -3556,7 +3556,7 @@
           "typeMeta": "Bricolage Grotesque for titles and buttons, DM Sans for text",
           "illustrations": {
             "meta": "Twelve drawings",
-            "lead": "Each drawing is an object that fits its screen, such as two armchairs at the end of the questionnaire or a plug out of its socket when there is no connection. The flower has a meaning of its own: five petals for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is on the same line. On the progress screen a petal grows with the number of diary notes about that area. The breathing exercise uses the same flower.",
+            "lead": "Each drawing is an object that fits its screen, such as a lamp that is on at the end of section 1 or a plug out of its socket when there is no connection. The flower appears on only five of the 86 screens. Its petals stand for the five areas of life in the questionnaire, which are relationships, general mental health, work or study, family and self-esteem. Every petal keeps its colour and its place. Where a petal stands alone, the name of its area is on the same line. On the progress screen a petal grows with the number of diary notes about that area. In the breathing exercise the whole flower sets the pace.",
             "items": [
               {
                 "src": "/images/projects/unobravo/illustrations/colline.svg",
@@ -3574,13 +3574,13 @@
                 "src": "/images/projects/unobravo/illustrations/respiro.svg",
                 "name": "Respiro",
                 "use": "Meditate",
-                "alt": "The upper half of the breathing flower, with five petals in five colours"
+                "alt": "Three circles inside each other, in coral, pink and cream"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore1.svg",
                 "name": "Sezione 1",
                 "use": "Section 1 completed",
-                "alt": "A flower with five petals in five colours"
+                "alt": "A floor lamp with its light on"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/fiore2.svg",
