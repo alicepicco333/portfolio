@@ -1174,7 +1174,7 @@
           "radius": "11.3% / 5.2%"
         }
       },
-      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
+      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed Rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
       "highlightImage": "/images/projects/17-hl-v4.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/17-hl-v4.jpg",
@@ -1197,11 +1197,11 @@
         "brief": "What makes a visit inside the Rijksmuseum rich, and which interface choices support it; we focused on teenagers who come in a group.",
         "role": "Designer and researcher in a team of five. My part so far: the A0 ideation poster, four visual identity directions, and coded prototypes of the player and host apps.",
         "method": "A persona (Rick, 12 to 18, visiting in a group), ideation on an A0 poster, game design, four visual identity directions built as clickable prototypes and, with the group, a paper prototype and a Wizard-of-Oz walkthrough.",
-        "outcome": "In progress (2026/27): a game design for the hunt, the rijkshunt identity, and coded prototypes of the player and host apps."
+        "outcome": "In progress (2026/27): a game design for the hunt, the Rijkshunt identity, and coded prototypes of the player and host apps."
       },
-      "short": "rijkshunt",
+      "short": "Rijkshunt",
       "shows": "Interaction design for a group in a gallery, where the AI chat is one part of a shared game.",
-      "highlightCaption": "The player's app in use, recorded from the rijkshunt prototype I built: a team joins, picks green, gets a hint, finds The Night Watch, answers a question about it and earns the first tile of the mystery painting."
+      "highlightCaption": "The player's app in use, recorded from the Rijkshunt prototype I built: a team joins, picks green, gets a hint, finds The Night Watch, answers a question about it and earns the first tile of the mystery painting."
     },
     {
       "id": "22",
