@@ -29,7 +29,7 @@ CHOICES = [
     ("/images/hero/ux.webp", "ux", "C"),                        # UX design: Teigetje & Woelrat, muted
     ("/images/hero/vis.webp", "vis", "C"),                      # Visual design: Teigetje & Woelrat, muted
     # Selected work: The Stolen Archive back in its own colours (13 Nov 2026, Alice); its grey card-0 is removed
-    ("/images/projects/11-card-v3-800.webp", "card-11", "C"),   # Selected work: Teigetje & Woelrat, muted
+    ("/images/projects/11-card-v4-800.webp", "card-11-v2", "C"),   # Selected work: Teigetje & Woelrat, muted (28 Dec 2026: the redesigned site)
     ("/images/projects/18-card-800.webp", "card-18", "D"),      # Selected work: Glove, Visor, Rover
     ("/images/projects/14-card-v3-800.webp", "card-14", "B"),   # Selected work: 5PIC3 live, blue
 ]
