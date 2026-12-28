@@ -3,7 +3,7 @@
 // square and the two hero-map pictures. Same names and sizes each time, so the page needs no change.
 //   node design/memo-stills/retake.js && python design/memo-stills/derive.py
 // Requests carry Playwright's own browser and user agent; no contact details anywhere.
-const { chromium } = require("C:/Users/awlic/.claude/jobs/b08852a3/tmp/node_modules/playwright");
+const { chromium } = require("C:/Users/awlic/.claude/jobs/8b5be970/tmp/node_modules/playwright");
 const path = require("path");
 const fs = require("fs");
 const SITE = "https://thememeontology.netlify.app";
