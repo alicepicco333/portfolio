@@ -544,6 +544,109 @@ export const Switch = ({ live, hot, api }) => {
   );
 };
 
+// The Meme Ontology: Doge, printed from Know Your Meme (design/objects/meme_print.py) and taped to the wall next to the
+// switch. Three strips of black gaffer tape, the tape of gigs and projector set-ups, hold it; the fourth corner has come
+// loose and curls off the wall, further when pointed at. It hangs just in front of the name painted on the wall (its place
+// is in index.js), so the paint never shows through, and low enough that the tape stays clear of the black letters.
+const PRINT_W = 1.35;
+const PRINT_H = PRINT_W / Math.SQRT2; // A-paper
+const PRINT_Y = 0.66;
+const LOOSE = 0.45; // how far in from the loose corner the paper has left the wall
+const TAPE = [
+  [-1, 1, 0.5],
+  [1, 1, -0.44],
+  [-1, -1, -0.8],
+];
+// k is how tightly the loose corner rolls: the part past the fold bends round a circle of radius 1/k
+const curl = (geo, flat, k) => {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = flat[i * 3];
+    const y = flat[i * 3 + 1];
+    const z = flat[i * 3 + 2];
+    const s = LOOSE - (PRINT_W / 2 - x + (y + PRINT_H / 2)) / Math.SQRT2;
+    if (s <= 0) p.setXYZ(i, x, y, z);
+    else {
+      const back = (s - Math.sin(s * k) / k) / Math.SQRT2;
+      p.setXYZ(i, x - back, y + back, z + (1 - Math.cos(s * k)) / k);
+    }
+  }
+  p.needsUpdate = true;
+  geo.computeVertexNormals();
+};
+export const MemePrint = ({ live, hot }) => {
+  const print = useTex("/images/objects/meme-print.webp");
+  const roll = useRef(0);
+  const invalidate = useThree((s) => s.invalidate);
+  const [paper, flat, tape, tapeTex, under] = useMemo(() => {
+    const g = new THREE.PlaneGeometry(PRINT_W, PRINT_H, 24, 17);
+    const p = g.attributes.position;
+    // held at three corners, the sheet stands a little off the wall in the middle
+    for (let i = 0; i < p.count; i++) p.setZ(i, 0.008 * (1 - (p.getX(i) / (PRINT_W / 2)) ** 2) * (1 - (p.getY(i) / (PRINT_H / 2)) ** 2));
+    const f = Float32Array.from(p.array);
+    curl(g, f, 0.9);
+    // gaffer tape, torn by hand at both ends, a little crooked: matte black cloth with its threads just showing
+    const [x, t] = canvasTex(128, 40);
+    x.fillStyle = "#232327";
+    x.beginPath();
+    x.moveTo(6, 0);
+    for (let y = 0; y <= 40; y += 5) x.lineTo(y % 10 ? 2 : 8, y);
+    for (let y = 40; y >= 0; y -= 5) x.lineTo(y % 10 ? 126 : 120, y);
+    x.fill();
+    x.clip();
+    x.fillStyle = "rgba(255,255,255,0.05)";
+    for (let i = 1; i < 128; i += 3) x.fillRect(i, 0, 1, 40);
+    for (let j = 1; j < 40; j += 3) x.fillRect(0, j, 128, 1);
+    const strips = TAPE.map(([sx, sy, a], i) =>
+      new THREE.PlaneGeometry(0.38 + i * 0.03, 0.12)
+        .rotateZ(a)
+        .translate(sx * (PRINT_W / 2 - 0.045), sy * (PRINT_H / 2 - 0.035), 0.004)
+    );
+    // the shadow the sheet leaves on the wall where it lies close to it, deeper under the loose corner, which stands off
+    // the wall (the sheet casts none of its own: a cast shadow drew a line where the wall meets the floor)
+    const [c, u] = canvasTex(64, 48);
+    const img = c.createImageData(64, 48);
+    const edge = (v, n, m) => Math.min(1, Math.max(0, Math.min(v, n - 1 - v) / m));
+    for (let j = 0; j < 48; j++)
+      for (let i = 0; i < 64; i++) {
+        const a = edge(i, 64, 7) * edge(j, 48, 7);
+        const near = Math.max(0, 1 - Math.hypot(i - 52, j - 37) / 12) ** 2;
+        img.data[(j * 64 + i) * 4 + 3] = Math.round(255 * Math.min(1, 0.66 * a * a * (3 - 2 * a) + 0.5 * near));
+      }
+    c.putImageData(img, 0, 0);
+    return [g, f, mergeGeometries(strips), t, u];
+  }, []);
+  useEffect(() => () => [paper, tape, tapeTex, under].forEach((x) => x.dispose()), [paper, tape, tapeTex, under]);
+  useFrame((_, dt) => {
+    const to = hot && live ? 1 : 0;
+    const was = roll.current;
+    roll.current = Math.abs(to - was) < 0.002 ? to : ease(was, to, live ? dt : 1, 6);
+    if (roll.current !== was) {
+      curl(paper, flat, 0.9 + roll.current * 2.1);
+      invalidate();
+    }
+  });
+  return (
+    <group position={[0, PRINT_Y, 0]} rotation={[0, 0, -0.035]}>
+      <mesh position={[0.02, -0.03, -0.008]} raycast={() => null}>
+        <planeGeometry args={[PRINT_W + 0.2, PRINT_H + 0.2]} />
+        <meshBasicMaterial map={under} color="#0e0e10" transparent opacity={0.45} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <mesh geometry={paper} receiveShadow raycast={() => null}>
+        <meshStandardMaterial map={print} roughness={0.85} />
+      </mesh>
+      {/* the back of the sheet, white, seen where it curls */}
+      <mesh geometry={paper} raycast={() => null}>
+        <meshStandardMaterial color="#ebebe8" roughness={0.9} side={THREE.BackSide} />
+      </mesh>
+      <mesh geometry={tape} raycast={() => null}>
+        <meshStandardMaterial map={tapeTex} roughness={0.95} alphaTest={0.5} />
+      </mesh>
+      <Hit s={[PRINT_W, PRINT_H, 0.12]} p={[0, 0, 0.04]} />
+    </group>
+  );
+};
+
 // Archivio Luki Massa: an archive folder; point at it and it opens on the records
 export const Folder = ({ live, hot }) => {
   const map = useTex("/images/objects/record.webp");

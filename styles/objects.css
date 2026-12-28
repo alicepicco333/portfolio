@@ -31,13 +31,6 @@
 
 .ob-tag { width: 100%; background: #f6f6f8; padding: 26px 8px 8px; border-radius: 10px 10px 3px 3px; box-shadow: 0 8px 16px rgb(14 14 16 / 0.2); position: relative; transform-origin: 50% 14px; transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .ob-tag i { position: absolute; top: 8px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: rgb(var(--bone)); box-shadow: inset 0 1px 2px rgb(14 14 16 / 0.5); }
-.ob-memes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-.ob-memes span { display: block; transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
-.ob-memes img { filter: drop-shadow(0 3px 4px rgb(14 14 16 / 0.25)); }
-.ob-memes span:nth-child(1) { transform: rotate(-7deg); }
-.ob-memes span:nth-child(2) { transform: translate(6%, 10%) rotate(5deg); }
-.ob-memes span:nth-child(3) { transform: translate(4%, -6%) rotate(4deg); }
-.ob-memes span:nth-child(4) { transform: rotate(-5deg); }
 .ob-flip { position: relative; width: 100%; transform-style: preserve-3d; box-shadow: 0 8px 16px rgb(14 14 16 / 0.18); transition: transform 600ms cubic-bezier(0.23, 1, 0.32, 1); }
 .ob-front, .ob-back { backface-visibility: hidden; }
 .ob-back { position: absolute; inset: 0; transform: rotateY(180deg); background: #1a1aff; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 8%; font-size: 15px; line-height: 1.25; }
@@ -52,10 +45,6 @@
 .ob-card span { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
 .ob-card i { font-style: normal; }
 .ob-live .ob-thing:hover .ob-tag { transform: rotate(9deg); }
-.ob-live .ob-thing:hover .ob-memes span:nth-child(1) { transform: translate(100%, 6%) rotate(9deg); }
-.ob-live .ob-thing:hover .ob-memes span:nth-child(2) { transform: translate(0, 100%) rotate(-6deg); }
-.ob-live .ob-thing:hover .ob-memes span:nth-child(3) { transform: translate(0, -100%) rotate(6deg); }
-.ob-live .ob-thing:hover .ob-memes span:nth-child(4) { transform: translate(-100%, 0) rotate(-9deg); }
 .ob-live .ob-thing:hover .ob-flip, .ob-live .ob-thing:focus-visible .ob-flip { transform: rotateY(180deg); }
 .ob-live .ob-thing:hover .ob-wall img { transform: rotateY(0) scale(1.12); }
 .ob-live .ob-thing:hover .ob-bronze img { transform: rotateY(38deg) scale(1.06); }
@@ -289,4 +278,6 @@ html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 /* a label with no room at all near its object waits faded behind the nearer ones */
 .sc-labels li.is-under { opacity: 0.4; }
 .sc-labels li.is-under:hover, .sc-labels li.is-under:focus-within, .sc-labels li.is-under:has(.is-on) { opacity: 1; }
+/* a label that has to make room goes on two lines before it moves (Scene3D Labels) */
+.sc-labels li.is-wrap .sc-w { display: block; }
 .ob-live .sc-labels li { transition: opacity 200ms; }

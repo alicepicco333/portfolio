@@ -4,10 +4,10 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { withBase } from "../../utils";
 import Car from "./Car";
-import { Hit, useBake } from "./bake";
+import { useBake } from "./bake";
 import { useHydra } from "./hydra";
 import { DUSK as DUSK_HEX, amsterdam, isDark, roomAt, wallRGB } from "./time";
-import { Dust, HaltePhone, Knit, Name, PHONE_S, Switch, Torch, UnobravoPhone, VOTES, VoertaalPhone, ease, useTex } from "./Props";
+import { Dust, HaltePhone, Knit, MemePrint, Name, PHONE_S, Switch, Torch, UnobravoPhone, VOTES, VoertaalPhone, ease, useTex } from "./Props";
 
 // The projects as 3D things on one lit surface. Drag to move them, click to open. Labels are real HTML links
 // that follow the things, so the keyboard and screen readers have them too.
@@ -92,75 +92,6 @@ const Wall = ({ live, hot, api }) => {
   );
 };
 
-// The Meme Ontology: a graph that floats over the table, with the stickers as its nodes. Edges turn with the graph;
-// the stickers keep facing you
-const NODES = [["troll", -1.05, 0.55, 0.15, 1.15], ["gusta", 0.95, 0.75, -0.25, 1.05], ["doge", 0.8, -0.75, 0.3, 0.95], ["pepe", -0.85, -0.7, -0.2, 1.05]];
-const DOTS = [[0, 0.05, 0.1], [0.05, 1.15, 0.2], [-1.75, -0.1, -0.3], [1.7, -0.05, 0.2], [0, -1.15, -0.25]];
-const AT = [...NODES.map((n) => [n[1], n[2], n[3]]), ...DOTS];
-const EDGES = [[0, 4], [1, 4], [2, 4], [3, 4], [0, 5], [1, 5], [0, 6], [3, 6], [1, 7], [2, 7], [2, 8], [3, 8], [0, 3]];
-const MemeNode = ({ name, size, turn }) => {
-  const map = useTex(`${O}meme-${name}.webp`);
-  const g = useRef();
-  useFrame(() => {
-    g.current.rotation.y = -turn.current;
-  });
-  const h = (size * map.image.height) / map.image.width;
-  return (
-    <group ref={g}>
-      <mesh castShadow>
-        <planeGeometry args={[size, h]} />
-        <meshStandardMaterial map={map} alphaTest={0.45} side={THREE.DoubleSide} roughness={0.6} />
-      </mesh>
-    </group>
-  );
-};
-const Memes = ({ live, hot }) => {
-  const g = useRef();
-  const net = useRef();
-  const turn = useRef(0);
-  useBake(net);
-  const bars = useMemo(
-    () =>
-      EDGES.map(([a, b]) => {
-        const p = new THREE.Vector3(...AT[a]);
-        const q = new THREE.Vector3(...AT[b]);
-        const d = q.clone().sub(p);
-        return { at: p.clone().add(q).multiplyScalar(0.5), len: d.length(), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()) };
-      }),
-    []
-  );
-  useFrame(({ clock }, dt) => {
-    const t = live ? clock.elapsedTime : 0;
-    turn.current = ease(turn.current, live ? Math.sin(t * 0.45) * 0.4 + (hot ? 0.7 : 0) : 0.2, live ? dt : 1, 3);
-    g.current.rotation.y = turn.current;
-    g.current.position.y = 1.5 + Math.sin(t * 0.9) * 0.07;
-  });
-  return (
-    <group ref={g} position={[0, 1.5, 0]}>
-      <group ref={net}>
-        {bars.map((b, i) => (
-          <mesh key={i} position={b.at} quaternion={b.q}>
-            <cylinderGeometry args={[0.022, 0.022, b.len, 8]} />
-            <meshStandardMaterial color="#1a1aff" />
-          </mesh>
-        ))}
-        {DOTS.map((d, i) => (
-          <mesh key={i} position={d}>
-            <sphereGeometry args={[i ? 0.1 : 0.15, 18, 14]} />
-            <meshStandardMaterial color="#1a1aff" />
-          </mesh>
-        ))}
-      </group>
-      {NODES.map(([name, x, y, z, size]) => (
-        <group key={name} position={[x, y, z + 0.22]}>
-          <MemeNode name={name} size={size} turn={turn} />
-        </group>
-      ))}
-      <Hit s={[3.6, 2.6, 1]} p={[0, 0, 0]} />
-    </group>
-  );
-};
-
 // One scale for the whole table (a phone is 2.3 high): s brings each thing to it. The line shown with the name is
 // the project's own (portfolio.json, "line"); live coding opens a page of its own, so it carries its line here
 const EVERY = [
@@ -171,7 +102,9 @@ const EVERY = [
   { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
   { id: "20", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: UnobravoPhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
-  { id: "12", p: [-2.16, 2.1], r: 0.16, s: 0.47, foot: [0, 0.5], B: Memes },
+  // the print hangs on the wall by the switch; its name is anchored just behind the wall, so where the two names meet the
+  // switch's, which is nearer, keeps its place
+  { id: "12", p: [-5.35, -3.47], r: 0, s: 1, foot: [-0.9, -0.2], up: 0, fixed: true, wrap: true, B: MemePrint },
   { id: "18", p: [2.66, 1.8], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
 ];
 
@@ -253,6 +186,20 @@ const Warm = ({ api, onReady }) => {
 const LIMIT = 1.15; // how far the scene turns each way: past this you would see plain backs
 const clampYaw = (v) => Math.max(-LIMIT, Math.min(LIMIT, v));
 const floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+// the box a thing fills, in its own space; measured once, when it has arrived
+const rel = new THREE.Matrix4();
+const part = new THREE.Box3();
+const measure = (o, inner) => {
+  o.updateWorldMatrix(true, true);
+  const inv = new THREE.Matrix4().copy(o.matrixWorld).invert();
+  const out = new THREE.Box3();
+  inner.traverse((m) => {
+    if (!m.isMesh) return;
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    out.union(part.copy(m.geometry.boundingBox).applyMatrix4(rel.multiplyMatrices(inv, m.matrixWorld)));
+  });
+  return out.isEmpty() ? null : out;
+};
 const Thing = ({ t, live, hot, setHot, api }) => {
   const g = useRef();
   const pos = useRef([...t.p]);
@@ -264,6 +211,7 @@ const Thing = ({ t, live, hot, setHot, api }) => {
   const fell = useRef(0);
   const { camera, gl, size, invalidate } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
+  const box = useRef(null);
 
   useEffect(() => {
     api.current[t.id] = {
@@ -315,8 +263,10 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       // an open label is 280 wide: kept whole on the screen, also under the things at the edges
       const half = hot ? 150 : 0;
       const lx = Math.max(half, Math.min(size.width - half, ((v.x + 1) / 2) * size.width));
+      // the box the thing fills, so another label pushed out of its place does not land on it (Labels projects it)
+      if (!box.current && born.current >= 1) box.current = measure(o, tilt.current);
       // where the label wants to be; Labels below places them all together, so they do not cover each other
-      api.current.lpos[t.id] = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot };
+      api.current.lpos[t.id] = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot, o, box: box.current };
     }
   });
 
@@ -395,26 +345,50 @@ const Thing = ({ t, live, hot, setHot, api }) => {
 // the camera circles the scene (drag the floor), leans with the pointer, rises as the page scrolls,
 // and flies to a thing when it is opened
 // The labels, placed together after every thing has moved: the nearest first, each where it wants to be. A label
-// further back that would cover a nearer one slides down (or a little up) just enough to clear it; only if there is
-// no room at all does it wait behind, faded, until it is pointed at or focused. The open label is always on top.
+// further back that would cover a nearer one tries its own place on two lines (where its thing allows that), then slides
+// down (or a little up) just enough to clear it, but not onto a nearer thing; only if there is no room at all does it
+// wait behind, faded, until it is pointed at or focused. The open label is always on top.
+const corner = new THREE.Vector3();
 const Labels = ({ api, live }) => {
-  const { invalidate, size } = useThree();
+  const { invalidate, size, camera } = useThree();
   const sizes = useRef({});
+  // the sizes on two lines, of the labels that may wrap
+  const twos = useRef({});
   const off = useRef({});
   useEffect(() => {
+    const keep = (el) => {
+      (el.classList.contains("is-wrap") ? twos : sizes).current[el.dataset.id] = [el.offsetWidth, el.offsetHeight];
+    };
     const ro = new ResizeObserver((all) => {
-      all.forEach((e) => {
-        sizes.current[e.target.dataset.id] = [e.target.offsetWidth, e.target.offsetHeight];
-      });
+      all.forEach((e) => keep(e.target));
       invalidate();
     });
+    // a label that may wrap is measured both ways: set on its other number of lines and back
+    const both = () =>
+      Object.values(api.current.labels).forEach((el) => {
+        if (!el || !el.dataset.wrap) return;
+        el.classList.toggle("is-wrap");
+        keep(el);
+        el.classList.toggle("is-wrap");
+        keep(el);
+      });
     Object.entries(api.current.labels).forEach(([id, el]) => {
       if (!el) return;
       el.dataset.id = id;
-      sizes.current[id] = [el.offsetWidth, el.offsetHeight];
+      keep(el);
       ro.observe(el);
     });
-    return () => ro.disconnect();
+    both();
+    let on = true;
+    document.fonts.ready.then(() => {
+      if (!on) return;
+      both();
+      invalidate();
+    });
+    return () => {
+      on = false;
+      ro.disconnect();
+    };
   }, [api, invalidate]);
   useFrame((_, dt) => {
     const pos = api.current.lpos;
@@ -422,6 +396,31 @@ const Labels = ({ api, live }) => {
     const taken = [];
     const GAP = 6;
     const free = (x, y, w, h) => taken.every((r) => Math.abs(x - r.x) >= (w + r.w) / 2 + GAP || y + h + GAP <= r.y || y >= r.y + r.h + GAP);
+    // where a thing is on the screen, worked out only when a label needs it, once a frame
+    const fills = (q) => {
+      if (q.fills || !q.box) return q.fills;
+      const b = q.box;
+      q.o.updateMatrix();
+      let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (let i = 0; i < 8; i++) {
+        corner.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(q.o.matrix).project(camera);
+        const sx = ((corner.x + 1) / 2) * size.width;
+        const sy = ((1 - corner.y) / 2) * size.height;
+        x0 = Math.min(x0, sx);
+        x1 = Math.max(x1, sx);
+        y0 = Math.min(y0, sy);
+        y1 = Math.max(y1, sy);
+      }
+      return (q.fills = { x0, x1, y0, y1 });
+    };
+    // the things nearer than a label's own
+    const before = (id) => ids.filter((k) => k !== id && pos[k].box && pos[k].d < pos[id].d).map((k) => fills(pos[k]));
+    const clear = (id, x, y, w, h) => before(id).every((f) => x + w / 2 + GAP <= f.x0 || x - w / 2 - GAP >= f.x1 || y + h + GAP <= f.y0 || y >= f.y1 + GAP);
+    // how much a label there would hide, or be hidden by: a label in front counts twice, as text is lost under its plate
+    const area = (x, y, w, h, x0, x1, y0, y1) => Math.max(0, Math.min(x + w / 2, x1) - Math.max(x - w / 2, x0)) * Math.max(0, Math.min(y + h, y1) - Math.max(y, y0));
+    const cover = (id, x, y, w, h) =>
+      taken.reduce((a, r) => a + 2 * area(x, y, w, h, r.x - r.w / 2, r.x + r.w / 2, r.y, r.y + r.h), 0) +
+      before(id).reduce((a, f) => a + area(x, y, w, h, f.x0, f.x1, f.y0, f.y1), 0);
     let moving = false;
     // the controls along the bottom of the scene keep their strip
     const floor = size.height - 64;
@@ -429,24 +428,47 @@ const Labels = ({ api, live }) => {
       const el = api.current.labels[id];
       if (!el) return;
       const p = pos[id];
-      const [w, h] = sizes.current[id] || [el.offsetWidth, el.offsetHeight];
-      const o = off.current[id] || (off.current[id] = { to: 0, now: 0 });
-      const lift = Math.min(0, floor - (p.y + h));
+      const o = off.current[id] || (off.current[id] = { to: 0, now: 0, two: false });
+      const shape = (two) => {
+        const [w, h] = (two ? twos : sizes).current[id] || [el.offsetWidth, el.offsetHeight];
+        // kept whole on the screen (the open one is kept so where its thing is)
+        return { two, w, h, x: p.hot ? p.x : Math.max(w / 2 + GAP, Math.min(size.width - w / 2 - GAP, p.x)), lift: Math.min(0, floor - (p.y + h)) };
+      };
+      const one = shape(false);
+      let s = one;
       let under = false;
       if (!p.hot) {
-        const step = h + GAP;
-        // its own place under the thing first; then down, away from the name above the table; up only a little.
-        // The place it already has comes second, so a label does not flicker between two equally good places.
-        const tries = [lift, o.to, lift + step, lift + 2 * step, lift - step / 2].filter((dy) => p.y + dy + h <= floor);
-        const fit = tries.find((dy) => free(p.x, p.y + dy, w, h));
-        o.to = fit === undefined ? lift : fit;
-        under = fit === undefined;
-        if (!under) taken.push({ x: p.x, y: p.y + o.to, w, h });
-      } else o.to = lift;
+        const step = one.h + GAP;
+        const two = el.dataset.wrap && twos.current[id] ? shape(true) : null;
+        // its own place under the thing first, on one line, then on two (and on two it may slide a little sideways); then
+        // down, away from the name above the table; up only a little. The place it already has comes before the steps, so
+        // a label does not flicker between two equally good places. Anywhere but its own place on one line, it must also
+        // keep off the nearer things.
+        const ok = ([q, dy]) => p.y + dy + q.h <= floor && free(q.x, p.y + dy, q.w, q.h) && ((q === one && dy === one.lift) || clear(id, q.x, p.y + dy, q.w, q.h));
+        const home = [one, one.lift];
+        const fit = ok(home)
+          ? home
+          : [
+              ...(two ? [0, -4, 4, -8, 8, -12, 12, -16, 16, -24, 24, -32, 32].map((d) => [{ ...two, x: Math.max(two.w / 2 + GAP, Math.min(size.width - two.w / 2 - GAP, two.x + d)) }, two.lift]) : []),
+              [o.two && two ? two : one, o.to],
+              [one, one.lift + step],
+              [one, one.lift + 2 * step],
+              [one, one.lift - step / 2],
+            ].find(ok);
+        under = !fit;
+        if (fit) [s, o.to] = fit;
+        else {
+          // waiting behind, in its own place, on the number of lines that hides least
+          s = two && cover(id, two.x, p.y + two.lift, two.w, two.h) < cover(id, one.x, p.y + one.lift, one.w, one.h) ? two : one;
+          o.to = s.lift;
+        }
+        if (!under) taken.push({ x: s.x, y: p.y + o.to, w: s.w, h: s.h });
+      } else o.to = one.lift;
+      o.two = s.two;
       o.now = live ? ease(o.now, o.to, dt, 10) : o.to;
       if (Math.abs(o.now - o.to) > 0.5) moving = true;
       else o.now = o.to;
-      const at = `translate(${p.x.toFixed(1)}px, ${(p.y + o.now).toFixed(1)}px) translate(-50%, 0)`;
+      const at = `translate(${s.x.toFixed(1)}px, ${(p.y + o.now).toFixed(1)}px) translate(-50%, 0)`;
       if (el.dataset.at !== at) {
         el.dataset.at = at;
         el.style.transform = at;
@@ -454,6 +476,7 @@ const Labels = ({ api, live }) => {
       const z = String(p.hot ? 200 : 100 - rank);
       if (el.style.zIndex !== z) el.style.zIndex = z;
       if (el.classList.contains("is-under") !== under) el.classList.toggle("is-under", under);
+      if (el.classList.contains("is-wrap") !== s.two) el.classList.toggle("is-wrap", s.two);
     });
     if (moving) invalidate();
   });
@@ -644,6 +667,17 @@ const Light = ({ api, live, stage }) => {
   );
 };
 
+// a name that may wrap breaks before its last word, so it goes on two lines as "The Meme / Ontology"
+const Title = ({ t, name }) => {
+  const cut = name.lastIndexOf(" ");
+  if (!t.wrap || cut < 0) return name;
+  return (
+    <>
+      {name.slice(0, cut)} <span className="sc-w">{name.slice(cut + 1)}</span>
+    </>
+  );
+};
+
 const Scene3D = ({ projects, live, short, dark, onFail }) => {
   const router = useRouter();
   const [hot, setHot] = useState(null);
@@ -827,6 +861,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         {THINGS.map((t) => (
           <li
             key={t.id}
+            data-wrap={t.wrap ? "1" : undefined}
             ref={(el) => {
               api.current.labels[t.id] = el;
             }}
@@ -845,7 +880,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               onMouseEnter={() => setHot(t.id)}
               onMouseLeave={() => setHot(null)}
             >
-              {t.name || short(projects.find((p) => p.id === t.id))}
+              <Title t={t} name={t.name || short(projects.find((p) => p.id === t.id))} />
               {projects.find((p) => p.id === t.id).category === "Work in Progress" && <em>in progress</em>}
               <small>{t.line || projects.find((p) => p.id === t.id).line}</small>
             </a>

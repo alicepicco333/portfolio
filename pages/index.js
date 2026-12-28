@@ -49,7 +49,7 @@ const THINGS = [
   { id: "17", x: 58, y: 32, w: 11, pic: "rijkshunt" },
   { id: "23", x: 50, y: 70, w: 18, pic: "voertaal" },
   { id: "0", x: 90, y: 40, w: 11, pic: "bronze" },
-  { id: "12", x: 24, y: 72, w: 17, pic: "memes" },
+  { id: "12", x: 24, y: 72, w: 17, pic: "meme" },
   { id: "11", x: 11, y: 36, w: 14, pic: "tag" },
   { id: "14", x: 76, y: 28, w: 17, pic: "screen", name: "Live coding", to: "/live-coding" },
   { id: "22", x: 27, y: 30, w: 12, pic: "switch" },
