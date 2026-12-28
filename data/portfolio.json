@@ -2234,7 +2234,7 @@
       "gridImages": [],
       "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It found nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
-      "highlightAlt": "Three phones in a pink room between a lit lamp and an armchair: the welcome screen, a proposed therapist, and Home with the next appointment",
+      "highlightAlt": "Three phones on a pink-to-coral background: the welcome screen, a proposed therapist, and Home with the next appointment",
       "conclusionText": "Over three iterations the design added a home page where people can learn how the service works before they start, a dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of version 2, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
@@ -2942,7 +2942,7 @@
             "id": "R02",
             "addresses": "I02",
             "title": "Calmer calls to action",
-            "text": "“Scopri come funziona” sits next to “Inizia”, so users choose between exploring and committing."
+            "text": "“Scopri come funziona” sits under “Inizia”, so users choose between exploring and committing."
           },
           {
             "id": "R03",
@@ -3172,7 +3172,7 @@
           },
           {
             "src": "/images/projects/unobravo/flow-07-wellbeing.jpg",
-            "alt": "Five screens for between sessions: Home with a suggested breathing break; the Meditate library of short practices chosen with the therapist; a guided 4-7-8 breathing exercise; the diary with a mood check-in; and a private progress view with the areas of life in the diary notes, sessions, practice minutes and average mood per week.",
+            "alt": "Five screens for between sessions: Home with a suggested breathing break; the Meditate library of short practices chosen with the therapist; a guided 4-7-8 breathing exercise; the diary with a mood check-in; and a private progress view with the areas of life in the diary notes, four weeks of therapy and average mood per week.",
             "caption": "07 · Between sessions: short guided practices suggested by the therapist, and a view of progress only the two of them can see",
             "strings": [
               [
@@ -3236,8 +3236,8 @@
         ],
         "prototype": {
           "text": "The full prototype is wired in Figma as one continuous prototype, from first visit to the video session: about 250 connections across seven flows, with interactive answer options, filter sheets and smart-animated questionnaire progress. Try it below, or open it in Figma.",
-          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed&embed-host=share",
-          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=243-4841&starting-point-node-id=243-4841&scaling=scale-down&content-scaling=fixed",
+          "embed": "https://embed.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=260-4810&starting-point-node-id=260-4810&scaling=scale-down&content-scaling=fixed&embed-host=share",
+          "url": "https://www.figma.com/proto/g15NKSEccuWdV7a2z9HCoI/Unobravo-Redesign?node-id=260-4810&starting-point-node-id=260-4810&scaling=scale-down&content-scaling=fixed",
           "poster": "/images/projects/unobravo/prototype-poster.jpg"
         },
         "system": {
@@ -3604,7 +3604,7 @@
                 "src": "/images/projects/unobravo/illustrations/fiore3.svg",
                 "name": "Sezione 3",
                 "use": "Section 3 completed",
-                "alt": "Two armchairs next to each other"
+                "alt": "Two armchairs facing each other"
               },
               {
                 "src": "/images/projects/unobravo/illustrations/scelta.svg",
@@ -3719,7 +3719,7 @@
               "label": "Welcome",
               "issues": "I01, I02",
               "before": "The first screen: a decorative landscape, a language picker and two buttons, and nothing yet about what the service is.",
-              "after": "One welcome that shows the therapists and offers two clear paths: learn how it works, or start."
+              "after": "One welcome that shows the therapists, with a button to start and one to learn how the service works first."
             },
             {
               "key": "question",

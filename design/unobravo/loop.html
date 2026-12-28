@@ -38,7 +38,7 @@ const press = (t, a) => (t < a ? 0 : t < a + .09 ? (t - a) / .09 : 1 - clamp((t 
 const A = el(S, "scr"); const IN = "2.1.01";
 part(A, IN, 24, 60, 60, 40);
 const a0 = box(A, 24, 164, 345, 172.5, "#641414", 24, { overflow: "hidden" });
-a0.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="a-pannello" width="320" height="160" fill="#641414"/><g id="a-pavimento"><path d="M0 136H320V160H0Z" fill="#842020"/></g><g id="a-lampada"><rect x="229.24" y="57.44" width="5.51" height="78.44" rx="2.12" fill="#FF8A66"/><path d="M210.8 138C210.8 130.58 221.4 128.46 232 128.46S253.2 130.58 253.2 138Z" fill="#FF8A66"/><path d="M216.1 19.28H247.9L262.74 61.68H201.26Z" fill="#FF8A66"/></g><g id="a-numero" transform="translate(12.99 12.99) scale(0.92754)"><path d="M52.0183 6.29558C74.4183 -1.54442 103.538 9.65558 111.378 37.6556C118.098 63.4156 106.898 91.4156 83.3783 104.856C56.4983 118.296 19.5383 110.456 8.33829 83.5756C-2.86171 55.5756 19.5383 16.3756 52.0183 6.29558Z" fill="#FF5A24"/><path d="M52.208 80V48.536H45.656V38.528C47.72 38.528 49.448 38.168 50.84 37.448C52.232 36.68 53.168 35.024 53.648 32.48H63.872V80H52.208Z" fill="#1C1A17"/></g></svg>`; a0.firstChild.style.display = "block";
+a0.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="a-pannello" width="320" height="160" fill="#641414"/><g id="a-pavimento"><path d="M0 136H320V160H0Z" fill="#842020"/></g><g id="a-lampada"><rect x="229.24" y="57.44" width="5.51" height="78.44" rx="2.12" fill="#FF8A66"/><path d="M210.8 138C210.8 130.58 221.4 128.46 232 128.46S253.2 130.58 253.2 138Z" fill="#FF8A66"/><path d="M216.1 19.28H247.9L262.74 61.68H201.26Z" fill="#FF8A66"/></g><g id="a-numero" transform="translate(14.84 14.84) scale(0.92754)"><path d="M52.0183 6.29558C74.4183 -1.54442 103.538 9.65558 111.378 37.6556C118.098 63.4156 106.898 91.4156 83.3783 104.856C56.4983 118.296 19.5383 110.456 8.33829 83.5756C-2.86171 55.5756 19.5383 16.3756 52.0183 6.29558Z" fill="#FF5A24"/><path d="M52.208 80V48.536H45.656V38.528C47.72 38.528 49.448 38.168 50.84 37.448C52.232 36.68 53.168 35.024 53.648 32.48H63.872V80H52.208Z" fill="#1C1A17"/></g></svg>`; a0.firstChild.style.display = "block";
 const $ = (id) => document.getElementById(id); const grow = (e, x, y, v, r = 0) => e.setAttribute("transform", `translate(${x} ${y}) rotate(${r}) scale(${Math.max(.001, v)}) translate(${-x} ${-y})`);
 const NUM = $("a-numero").getAttribute("transform");
 const aText = [part(A, IN, 20, 344, 354, 38), part(A, IN, 20, 386, 354, 50), part(A, IN, 20, 440, 354, 38), part(A, IN, 20, 482, 354, 80), part(A, IN, 20, 576, 354, 132)];
@@ -52,39 +52,56 @@ const bBar = box(B, 24, 152, 69, 8, "#C84200", 4);
 part(B, QU, 20, 184, 354, 132);
 const CH = 0, bRows = ["Ansia o stress", "Tristezza o depressione", "Problemi relazionali", "Cambiamenti importanti nella vita", "Crescita personale"].map((t, i) => {
   const r = el(B, "row", { top: 336 + i * 60 + "px" }); r.innerHTML = (i === CH ? "<b></b>" : "") + `<i></i><span>${t}</span>` + (i === CH ? `<u><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.1 11.1L9.6 14.8L16.1 7.2" pathLength="1" stroke-dasharray="1"/></svg></u>` : ""); return r; });
-const bWhy = part(B, QU, 20, 648, 354, 52), bBtn = part(B, QU, 20, 764, 354, 60);
+const bWhy = part(B, QU, 20, 640, 354, 52), bBtn = part(B, QU, 20, 764, 354, 60);
 const bSel = bRows[CH].querySelector("b"), bU = bRows[CH].querySelector("u"), bPath = bRows[CH].querySelector("path");
 
 /* ── 3 · book a day and a time ── */
 const C = el(S, "scr"); const CA = "5.04";
 part(C, CA, 24, 60, 60, 40); part(C, CA, 20, 122, 354, 70);
-const cSub = part(C, CA, 20, 194, 354, 26); part(C, CA, 20, 228, 354, 378);
-box(C, 127, 437, 52, 48, "#F3EAD3"); const cNum = el(C, "", { position: "absolute", left: "127px", top: "437px", width: "52px", height: "48px", font: '400 14px/47.5px "DM Sans"', textAlign: "center" }); cNum.textContent = "11";
-const cDay = part(C, CA, 127, 437, 52, 48, { clipPath: "ellipse(24.6px 22.9px at 25.25px 23px)", transformOrigin: "25.25px 23px" });
-const cLab = part(C, CA, 20, 616, 354, 28);
-const cT = [[22, 73], [99, 73], [175, 71], [249, 71]].map(([x, w]) => part(C, CA, x, 648, w, 50));
-const cFree = el(C, "", { position: "absolute", left: "101.3px", top: "651.5px", width: "67.8px", height: "43px", borderRadius: "8px", boxShadow: "inset 0 0 0 1.5px #1C1A17", background: "#fff", font: '400 14px/43px "DM Sans"', textAlign: "center" }); cFree.textContent = "14.00";
+const cSub = part(C, CA, 20, 194, 354, 26); part(C, CA, 20, 236, 354, 378);
+box(C, 127, 445, 52, 48, "#F3EAD3"); const cNum = el(C, "", { position: "absolute", left: "127px", top: "445px", width: "52px", height: "48px", font: '400 14px/47.5px "DM Sans"', textAlign: "center" }); cNum.textContent = "11";
+const cDay = part(C, CA, 127, 445, 52, 48, { clipPath: "ellipse(24.6px 22.9px at 25.25px 23px)", transformOrigin: "25.25px 23px" });
+const cLab = part(C, CA, 20, 632, 354, 28);
+// four slots of 80.25 with gaps of 8 (x 24 + 88.25 i, y 674-718); each part presses around the middle of its slot
+// (parts on whole pixels: a part with a half-pixel size is stretched when it gets its own layer)
+const cT = [22, 110, 198, 286].map((x, i) => part(C, CA, x, 672, 85, 50, { transformOrigin: `${64.125 + 88.25 * i - x}px 24px` }));
+const cFree = el(C, "", { position: "absolute", left: "112.25px", top: "674px", width: "80.25px", height: "44px", borderRadius: "8px", boxShadow: "inset 0 0 0 1.5px #1C1A17", background: "#fff", font: '400 14px/44px "DM Sans"', textAlign: "center" }); cFree.textContent = "14.00";
 const cBtn = part(C, CA, 20, 764, 354, 60);
 
 /* ── 4 · appointments, 5 · meditate: two tabs of one bar ── */
 const D = el(S, "scr"); const AP = "6.02", ME = "6.16";
-const d1 = el(D, "lay"), d2 = el(D, "lay");
-const dT = part(d1, AP, 20, 56, 354, 40), dL = part(d1, AP, 20, 114, 354, 34);
-const dCard = box(d1, 24, 154, 345, 152, "#2C3F17", 24, { overflow: "hidden" });
-const inD = (x, y, w, h, o) => part(dCard, AP, x, y, w, h, { left: x - 24 + "px", top: y - 154 + "px", transformOrigin: o });
-const dPet = inD(315, 168, 40, 40, "50% 50%"), dTx = inD(30, 172, 222, 118), dFree = inD(254, 254, 112, 36, "100% 50%");
-const dCal = [part(d1, AP, 20, 328, 354, 34), part(d1, AP, 20, 364, 354, 380)];
+// the header is the same on both tabs and stays where it is; the tab content runs on under the tab bar and fades out
+// behind it (the fade is a still layer over the content, see below)
+part(D, AP, 20, 56, 354, 48);
+const d1 = el(D, "lay");
+const dT = part(d1, AP, 20, 124, 354, 40), dL = part(d1, AP, 20, 182, 354, 34);
+const dCard = box(d1, 24, 226, 345, 112, "#2C3F17", 24, { overflow: "hidden" });
+const inD = (x, y, w, h, o) => part(dCard, AP, x, y, w, h, { left: x - 24 + "px", top: y - 226 + "px", transformOrigin: o });
+// the texts; the chevron pops up; Gratuito follows the time and grows from its left edge
+inD(30, 236, 302, 58); inD(30, 294, 166, 28); const dPet = inD(334, 272, 14, 20, "50% 50%"), dFree = inD(198, 298, 68, 22, "0% 50%");
+const dCal = [part(d1, AP, 20, 360, 354, 34), part(d1, AP, 20, 400, 354, 338)];
+// below y 738 the fade is baked into the screen: the rest of the calendar comes from the booking screen, where it is the same, 164 higher
+part(dCal[1], CA, 20, 574, 354, 40, { left: "0px", top: "338px" });
 box(dCal[1], 108, 208, 48, 48, "#F3EAD3"); const dNum = el(dCal[1], "", { position: "absolute", left: "108px", top: "208px", width: "50px", height: "48px", font: '400 14px/49px "DM Sans"', textAlign: "center" }); dNum.textContent = "11";
-const dDay = part(dCal[1], AP, 128, 572, 50, 50, { left: "108px", top: "208px", clipPath: "circle(23.2px at 23.75px 24px)", transformOrigin: "23.75px 24px" });
-const eTop = part(d2, ME, 20, 56, 354, 92);
-const eCard = el(d2, "lay", { transformOrigin: "50% 40%" }); box(eCard, 24, 156, 345, 200, "#641414", 24); part(eCard, ME, 24, 329, 345, 187, { clipPath: "inset(0 0 1px 0 round 0 0 23px 23px)" });
-const eFlo = el(eCard, "", { position: "absolute", left: "24px", top: "156px", width: "345px", height: "172.5px", overflow: "hidden", borderRadius: "24px 24px 0 0" }); eFlo.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="m-pannello" width="320" height="160" fill="#842020"/><g id="m-cerchio-8"><ellipse cx="160" cy="80" rx="60.8" ry="60.8" fill="#FF8A66"/></g><g id="m-cerchio-7"><ellipse cx="160" cy="80" rx="53.2" ry="53.2" fill="#FFC9BC"/></g><g id="m-cerchio-4"><ellipse cx="160" cy="80" rx="30.4" ry="30.4" fill="#FDF7E7"/></g></svg>`; eFlo.firstChild.style.display = "block";
-box(eCard, 38, 442, 318, 62, "#641414"); const eBtn = part(eCard, ME, 40, 444, 314, 58, { clipPath: "inset(0 round 28px)" });
-const eL = [part(d2, ME, 20, 524, 354, 50), part(d2, ME, 20, 582, 354, 80), part(d2, ME, 20, 666, 354, 80)];
-const bar = el(D, "lay"); const bar1 = part(bar, AP, 14, 758, 368, 72), bar2 = part(bar, ME, 14, 758, 368, 72);
+const dDay = part(dCal[1], AP, 128, 608, 50, 50, { left: "108px", top: "208px", clipPath: "circle(23.2px at 23.75px 24px)", transformOrigin: "23.75px 24px" });
+// the scroll-edge fade of the tab screens: page colour from 0 at y 738 to full at the middle of the tab bar (y 794)
+box(D, 0, 738, 393, 114, "linear-gradient(rgba(253,247,231,0), #FDF7E7 56px)");
+// the Medita list runs on under the fade too, but Figma bakes the fade into that screen. The list only slides sideways
+// and the fade only changes downwards, so the baked fade moving with it looks the same as the still one: these parts go over it
+const d2 = el(D, "lay");
+const eTop = part(d2, ME, 20, 124, 354, 92);
+const eCard = el(d2, "lay", { transformOrigin: "50% 45.96%" }); part(eCard, ME, 24, 397, 345, 153, { clipPath: "inset(0 0 1px 0 round 0 0 23px 23px)" });
+// the panel is 173 tall in Figma, the drawing 172.5: the last half point is panel colour (only there, so the round corners are drawn once)
+const eFlo = el(eCard, "", { position: "absolute", left: "24px", top: "224px", width: "345px", height: "173px", overflow: "hidden", borderRadius: "24px 24px 0 0", background: "linear-gradient(transparent 172px, #842020 172px)" }); eFlo.innerHTML = `<svg width="345" height="172.5" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect id="m-pannello" width="320" height="160" fill="#842020"/><g id="m-cerchio-8"><ellipse cx="160" cy="80" rx="60.8" ry="60.8" fill="#FF8A66"/></g><g id="m-cerchio-7"><ellipse cx="160" cy="80" rx="53.2" ry="53.2" fill="#FFC9BC"/></g><g id="m-cerchio-4"><ellipse cx="160" cy="80" rx="30.4" ry="30.4" fill="#FDF7E7"/></g></svg>`; eFlo.firstChild.style.display = "block";
+box(eCard, 38, 476, 318, 62, "#641414"); const eBtn = part(eCard, ME, 40, 478, 314, 58, { clipPath: "inset(0 round 28px)" });
+// the filters and two exercises; the second one goes on under the tab bar, so the capsule (with its soft edge) is cut out of it
+const eL = [part(d2, ME, 20, 562, 354, 50), part(d2, ME, 20, 622, 354, 94),
+  part(d2, ME, 20, 718, 354, 76, { clipPath: 'path(evenodd, "M0 0H354V76H0Z M36 43.5H317A32.5 32.5 0 0 1 349.5 76V108.5H3.5V76A32.5 32.5 0 0 1 36 43.5Z")' })];
+// the tab bar floats: only the capsule (24-369, 762-826, ends of radius 32, plus half a point for its soft edge) is cut from the screens
+const bar = el(D, "lay", { clipPath: "inset(761.5px 23.5px 25.5px 23.5px round 32.5px)" }); const bar1 = part(bar, AP, 14, 758, 368, 72), bar2 = part(bar, ME, 14, 758, 368, 72);
 // at rest: Agenda comes from the Medita screen and the other way round; the active pill is a window on both active icons
-const rest1 = part(bar, ME, 96, 768, 66, 36), rest2 = part(bar, AP, 166, 768, 66, 36);
-const act = el(bar, "lay", {}); box(act, 96, 770, 140, 36, "#C84200"); part(act, AP, 117, 777, 25, 21); part(act, ME, 187, 777, 25, 21);
+const rest1 = part(bar, ME, 99, 768, 66, 36), rest2 = part(bar, AP, 166, 768, 66, 36);
+const act = el(bar, "lay", {}); box(act, 96, 770, 140, 36, "#C84200"); part(act, AP, 120, 775, 25, 22); part(act, ME, 187, 775, 25, 22);
 
 /* the status bar and the home bar of the light screens */
 const bars = el(S, "lay"); part(bars, AP, 0, 0, 393, 54); box(bars, 129.5, 839.0, 134.0, 5.0, "#1C1A17", 3);
@@ -92,15 +109,15 @@ const bars = el(S, "lay"); part(bars, AP, 0, 0, 393, 54); box(bars, 129.5, 839.0
 /* ── 0 · the breathing exercise, from its own clip ── */
 const F = el(S, "lay", { overflow: "hidden", background: "#641414" }); const fImg = document.createElement("img"); Object.assign(fImg.style, { position: "absolute", inset: 0, width: "393px", height: "852px", objectFit: "cover" });
 // the picture and, over it, a timer that runs (it stands still in the Figma clip)
-const fW = el(F, "lay"); fW.append(fImg); box(fW, 10, 548, 373, 44, "#611411"); box(fW, 24, 556, 345, 8, "#8F534F", 4); const fBar = box(fW, 24, 556, 8, 8, "#FDF7E7", 4);
-const label = { color: "#FDF7E7", font: '400 12px/20px "DM Sans"' }, fSec = box(fW, 24, 568, 70, 20, "transparent", 0, label); box(fW, 299, 568, 70, 20, "transparent", 0, { ...label, textAlign: "right" }).textContent = "5:00";
+const fW = el(F, "lay"); fW.append(fImg); box(fW, 10, 600.2, 373, 44, "#611411"); box(fW, 24, 608.2, 345, 8, "#8F534F", 4); const fBar = box(fW, 24, 608.2, 8, 8, "#FDF7E7", 4);
+const label = { color: "#FDF7E7", font: '400 12px/20px "DM Sans"' }, fSec = box(fW, 24, 620.2, 70, 20, "transparent", 0, label); box(fW, 299, 620.2, 70, 20, "transparent", 0, { ...label, textAlign: "right" }).textContent = "5:00";
 const timer = (s) => { fBar.style.width = Math.max(8, (345 * s) / 300) + "px"; fSec.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; };
 // its status bar stays where it is while the sheet goes down: covered on the sheet, kept on a still copy
 const fCover = box(F, 0, 0, 393, 54, "#641414"); const still = el(S, "", { position: "absolute", left: 0, top: 0, width: "393px", height: "54px", overflow: "hidden" }); const sImg = fImg.cloneNode(); sImg.style.width = "393px"; sImg.style.height = "852px"; still.append(sImg);
 const dots = [0, 1].map(() => el(S, "dot"));
 
 const T = { down: 5.62, aTap: 7.75, b: 7.95, row: 9.7, bTap: 10.75, c: 10.95, day: 12.3, time: 13.4, cTap: 14.3, d: 14.5, tab: 16.65, go: 18.75, f: 18.95, end: 19.8 };
-const TAPS = [[T.aTap, 196, 793, 2], [T.row, 180, 362], [T.bTap, 196, 793, 2], [T.day, 153, 461], [T.time, 135, 673], [T.cTap, 196, 793, 2], [T.tab, 199.5, 787], [T.go, 197, 473, 2]];
+const TAPS = [[T.aTap, 196, 793, 2], [T.row, 180, 362], [T.bTap, 196, 793, 2], [T.day, 153, 469], [T.time, 153.4, 697], [T.cTap, 196, 793, 2], [T.tab, 199.5, 787], [T.go, 197, 507, 2]];
 window.END = T.end;
 const load = (i) => new Promise((ok) => { const s = `frames/${String(i).padStart(3, "0")}.png`; if (fImg.getAttribute("src") === s) return ok(); fImg.onload = () => fImg.decode().then(ok, ok); fImg.src = s; if (i > 1) sImg.src = s; });
 
@@ -120,7 +137,7 @@ window.at = async (t) => {
   const pu = io(k(t, T.b, .52)); show(A, t >= T.down && t < T.b + .52); tf(A, -118 * pu, 0, .965 + .035 * dn);
   // the lamp is put down on the floor
   const lm = spring(t, T.down + .4, 13, .62), lo = out(k(t, T.down + .4, .25)); $("a-lampada").setAttribute("transform", `translate(0 ${-14 * (1 - lm)})`); $("a-lampada").setAttribute("opacity", lo);
-  const one = spring(t, T.down + .26, 13, .5); $("a-numero").setAttribute("transform", `translate(67 ${67 - 12 * (1 - one)}) rotate(${-24 * (1 - one)}) scale(${Math.max(.001, one)}) translate(-67 -67) ${NUM}`);
+  const one = spring(t, T.down + .26, 13, .5); $("a-numero").setAttribute("transform", `translate(68.85 ${68.85 - 12 * (1 - one)}) rotate(${-24 * (1 - one)}) scale(${Math.max(.001, one)}) translate(-68.85 -68.85) ${NUM}`);
   aText.forEach((e, i) => { const q = out(k(t, T.down + .12 + i * .07, .45)); tf(e, 0, 18 * (1 - q)); e.style.opacity = q; });
   tf(aBtn, 0, 2 * press(t, T.aTap), 1 - .025 * press(t, T.aTap));
 
@@ -149,7 +166,7 @@ window.at = async (t) => {
   const br = spring(t, T.d + .2, 11, .75); tf(bar, 0, 110 * (1 - br));
 
   // the tabs: the pill slides, its edge leads
-  const a = spring(t, tb, 15, .72), b = spring(t, tb + .05, 13, .72), L = 103.4 + 69.1 * b, R = 151.4 + 69.1 * a;
+  const a = spring(t, tb, 15, .72), b = spring(t, tb + .05, 13, .72), L = 105.9 + 66.6 * b, R = 153.9 + 66.6 * a;
   act.style.clipPath = `inset(772px ${393 - Math.max(R, L + 30)}px ${852 - 801}px ${L}px round 14.5px)`; bar2.style.opacity = go;
 
   // 5
@@ -159,10 +176,11 @@ window.at = async (t) => {
   tf(eBtn, 0, 2 * press(t, T.go), 1 - .03 * press(t, T.go));
   show(bars, t >= T.down);
 
-  // 6: the card opens into the exercise
+  // 6: the card opens into the exercise. It starts as a small copy of it, from the line under the title to the timer,
+  // with the centre of the flower (y 403.6) on the centre of the card (y 386.2)
   if (t >= T.f) {
     const q = io(k(t, T.f, .68)), m = (x, y) => x + (y - x) * q; F.style.borderRadius = 0;
-    F.style.clipPath = `inset(${m(156, 0)}px ${m(23, 0)}px ${m(337, 0)}px ${m(24, 0)}px round ${m(20, 0)}px)`; F.style.opacity = out(k(t, T.f, .2)); fW.style.transformOrigin = "50% 44.6%"; tf(fW, 0, -45 * (1 - q), .86 + .14 * q);
+    F.style.clipPath = `inset(${m(224, 0)}px ${m(23, 0)}px ${m(303, 0)}px ${m(24, 0)}px round ${m(20, 0)}px)`; F.style.opacity = out(k(t, T.f, .2)); fW.style.transformOrigin = "50% 47.37%"; tf(fW, 0, -17.4 * (1 - q), .678 + .322 * q);
   }
   // a finger
   let n = 0; for (const [at, x, y, w] of TAPS) { const q = (t - at + .1) / .42; if (q < 0 || q > 1 || n > 1) continue; const e = dots[n++]; e.style.left = x + "px"; e.style.top = y + "px"; e.style.background = w ? "#FDF7E7" : "#1C1A17"; e.style.opacity = (w === 2 ? .5 : .24) * (q < .25 ? q / .25 : 1 - (q - .25) / .75); e.style.transform = `scale(${.55 + .6 * out(q)})`; } for (; n < 2; n++) dots[n].style.opacity = 0;
