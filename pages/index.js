@@ -334,11 +334,13 @@ const Objects = ({ projects, about }) => {
         </section>
         <section id="about" aria-label="About" className="br-about">
           <BigText className="br-big" text={about.lead} />
-          <div className="br-cols">
-            {about.paragraphs.map((t) => (
-              <p key={t.slice(0, 20)}>{t}</p>
-            ))}
-          </div>
+          {about.paragraphs.length > 0 && (
+            <div className="br-cols">
+              {about.paragraphs.map((t) => (
+                <p key={t.slice(0, 20)}>{t}</p>
+              ))}
+            </div>
+          )}
         </section>
         <Verbs practice={about.practice} projects={projects} short={short} />
       </main>
