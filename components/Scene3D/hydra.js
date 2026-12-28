@@ -57,13 +57,19 @@ export const useHydra = (live, hot, api) => {
   useEffect(() => {
     let gone = false;
     const canvas = Object.assign(document.createElement("canvas"), { width: PW, height: PH });
+    // each part in its own task, so no single one holds a frame up: the script, the second graphics context, the first
+    // program, and the steps that fill the feedback buffer
+    const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
     const start = async () => {
       const { default: Hydra } = await import("hydra-synth");
+      await frame();
       // Meyda (inside hydra-synth) keeps a few errors made when it loads; reading their stack lets go of the page
       // that loaded it, which otherwise stays in memory after the room is left
       Object.values(window.Meyda?._errors || {}).forEach((e) => e?.stack);
       if (gone) return;
       const hy = new Hydra({ canvas, width: PW, height: PH, precision: "highp", detectAudio: false, makeGlobal: false, autoLoop: false, enableStreamCapture: false });
+      await frame();
+      if (gone) return;
       const s = hy.synth;
       const a = { fft: [0, 0, 0, 0, 0, 0, 0, 0] };
       const names = ["osc", "noise", "voronoi", "solid", "o0"];
@@ -92,7 +98,14 @@ export const useHydra = (live, hot, api) => {
         pic.needsUpdate = true;
       };
       play(0);
-      for (let i = 0; i < 40; i++) step(0.1);
+      step(0.1);
+      for (let i = 1; i < 40; i++) {
+        if (i % 6 === 0) {
+          await frame();
+          if (gone) return;
+        }
+        step(0.1);
+      }
       h.current = { hy, pic, code, play, step, n: 0, t: 0, energy: 0 };
       setTex({ pic, code });
       // a few frames, so the screen shows up even if the room is already at rest
@@ -102,7 +115,7 @@ export const useHydra = (live, hot, api) => {
     // after the opening, so it does not hold the page up
     let timer = 0;
     api.current.opened.then(() => {
-      if (!gone) timer = setTimeout(() => start().catch(() => {}), 900);
+      if (!gone) timer = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => start().catch(() => {}), { timeout: 1500 }), 900);
     });
     return () => {
       gone = true;

@@ -272,7 +272,13 @@ const TULIP =
 // included. The clips play while the room is awake and one round longer (Pace), or while the phone is pointed at, and stop
 // off screen; with motion off a
 // phone shows its still, the clip's first frame.
-const useLoop = (src, live, hot, api) => {
+// The clips wait until the table has arrived and settled, then come one at a time: their download and their first
+// frames on the graphics card would otherwise fall into the opening and make it stutter. Until then the phone shows its
+// still, which is the clip's first frame.
+const LATER = 1700; // ms after the opening
+const EACH_CLIP = 700;
+const idle = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 1));
+const useLoop = (src, live, hot, api, slot = 0) => {
   const dom = useThree((s) => s.gl.domElement);
   const [tex, setTex] = useState(null);
   const held = useRef(hot);
@@ -284,49 +290,63 @@ const useLoop = (src, live, hot, api) => {
   useEffect(() => {
     if (!live) return undefined;
     const room = api.current;
-    const v = document.createElement("video");
-    Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: true, src: withBase(src) });
-    // read only when the scene is drawn, and sent to the graphics card only when the frame has changed
-    const t = new THREE.Texture(v);
-    let shown = -1;
-    t.isVideoTexture = true;
-    t.update = () => {
-      if (v.readyState >= 2 && v.currentTime !== shown) {
-        shown = v.currentTime;
-        t.needsUpdate = true;
-      }
-    };
-    t.colorSpace = THREE.SRGBColorSpace;
-    // the smaller copies keep its lines whole at a low angle
-    t.anisotropy = 8;
-    t.generateMipmaps = true;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    let near = true;
-    const play = () => (near && (held.current || room.busy || room.round) ? v.play().catch(() => {}) : v.pause());
-    room.onBusy.add(play);
-    ctl.current = play;
-    v.addEventListener(
-      "loadeddata",
-      () => {
-        setTex(t);
-        room.kick();
+    let stop = () => {};
+    let gone = false;
+    let timer = 0;
+    const begin = () => {
+      if (gone) return;
+      const v = document.createElement("video");
+      Object.assign(v, { muted: true, playsInline: true, preload: "auto", loop: true, src: withBase(src) });
+      // read only when the scene is drawn, and sent to the graphics card only when the frame has changed
+      const t = new THREE.Texture(v);
+      let shown = -1;
+      t.isVideoTexture = true;
+      t.update = () => {
+        if (v.readyState >= 2 && v.currentTime !== shown) {
+          shown = v.currentTime;
+          t.needsUpdate = true;
+        }
+      };
+      t.colorSpace = THREE.SRGBColorSpace;
+      // the smaller copies keep its lines whole at a low angle
+      t.anisotropy = 8;
+      t.generateMipmaps = true;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      let near = true;
+      const play = () => (near && (held.current || room.busy || room.round) ? v.play().catch(() => {}) : v.pause());
+      room.onBusy.add(play);
+      ctl.current = play;
+      v.addEventListener(
+        "loadeddata",
+        () => {
+          setTex(t);
+          room.kick();
+          play();
+        },
+        { once: true }
+      );
+      const io = new IntersectionObserver(([e]) => {
+        near = e.isIntersecting;
         play();
-      },
-      { once: true }
-    );
-    const io = new IntersectionObserver(([e]) => {
-      near = e.isIntersecting;
-      play();
+      });
+      io.observe(dom);
+      stop = () => {
+        ctl.current = null;
+        room.onBusy.delete(play);
+        io.disconnect();
+        v.pause();
+        v.removeAttribute("src");
+        v.load();
+        t.dispose();
+      };
+    };
+    room.opened.then(() => {
+      if (!gone) timer = setTimeout(() => idle(begin), LATER + slot * EACH_CLIP);
     });
-    io.observe(dom);
     return () => {
-      ctl.current = null;
-      room.onBusy.delete(play);
-      io.disconnect();
-      v.pause();
-      v.removeAttribute("src");
-      v.load();
-      t.dispose();
+      gone = true;
+      clearTimeout(timer);
+      stop();
       setTex(null);
     };
   }, [live]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -340,9 +360,9 @@ const PHONE_FACE = 0.062; // how far the screen sits in front of the middle of t
 const PHONE_BACK = 0.085; // and the back behind it
 // standing: a little turned to the middle of the table, and more when it is pointed at.
 // lying: on its back, the screen up and its foot towards you; pointed at, its top end lifts to show the screen
-const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot, api }) => {
+const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, slot = 0, live, hot, api }) => {
   const still = useTex(first);
-  const clip = useLoop(src, live, hot, api);
+  const clip = useLoop(src, live, hot, api, slot);
   const g = useRef();
   const [body, face] = useMemo(
     () => [
@@ -377,11 +397,11 @@ const AppPhone = ({ clip: src, still: first, turn = 0, lying = false, live, hot,
   );
 };
 // Rijksmuseum: rijkshunt, the group's app: join, pick a colour, the hint, phone down, found, the quiz, points, a tile
-export const HaltePhone = (p) => <AppPhone {...p} clip="/videos/17-phone-loop.mp4" still="/images/objects/rijkshunt-phone-poster.webp" turn={-0.12} />;
+export const HaltePhone = (p) => <AppPhone {...p} clip="/videos/17-phone-loop.mp4" still="/images/objects/rijkshunt-phone-poster.webp" turn={-0.12} slot={0} />;
 // de Voertaal: the sentence of the day, nouns sorted into de and het, a question built in its slots; it lies on the table
-export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.45} lying />;
+export const VoertaalPhone = (p) => <AppPhone {...p} clip="/videos/23-phone-loop.mp4" still="/images/objects/voertaal-phone-poster.webp" turn={0.45} lying slot={2} />;
 // Unobravo: the breathing exercise, a question, a booking, the meditation tab; no faces (design/unobravo/film.js)
-export const UnobravoPhone = (p) => <AppPhone {...p} clip="/videos/20-phone-loop.mp4" still="/images/objects/unobravo-phone-poster.webp" turn={0.12} />;
+export const UnobravoPhone = (p) => <AppPhone {...p} clip="/videos/20-phone-loop.mp4" still="/images/objects/unobravo-phone-poster.webp" turn={0.12} slot={1} />;
 
 // Collective Decision Making in Shared Spaces: one lamp and five switches, no two alike. Each is somebody's say: the lamp
 // gives as much light as there are switches on. They follow the light, so the slider under the scene moves them too.
