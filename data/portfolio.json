@@ -36,11 +36,11 @@
       "gridImages": [
         {
           "src": "/images/projects/0-g1-v6.jpg",
-          "caption": "Where they were taken from, and where to: each route drawn in by the year the object was taken, with returns noted beside the place of origin."
+          "caption": "Routes from where each object was taken to where it went, drawn in by the year it was taken, with returns noted beside the place of origin."
         },
         {
           "src": "/images/projects/0-g2-v5.jpg",
-          "caption": "Three ways through the archive: choose a tour, then how long and how complex the texts should be."
+          "caption": "Visitors choose one of three tours, then how long and how complex the texts should be."
         },
         {
           "src": "/images/projects/0-g3-v5.jpg",
@@ -52,11 +52,11 @@
         },
         {
           "src": "/images/projects/0-g5-v5.jpg",
-          "caption": "Whose object is it? The claimant's and the holder's positions side by side, each with its sources."
+          "caption": "The claimant's and the holder's positions side by side, each with its sources."
         },
         {
           "src": "/images/projects/0-g6-v5.jpg",
-          "caption": "The Timeline tour, one of three readings of the same thirty objects."
+          "caption": "The Timeline tour. All three tours cover the same thirty objects."
         }
       ],
       "middleText": "Visitors pick one of three tours (Timeline, Colonial Conquests, Geo) and choose how long and how complex the texts should be: every object has nine versions of its text for each tour, 810 in all. Each object page explains how the object left, who claims it and who holds it, with the sources for each position. An atlas traces the thirty routes on a map, and a floor plan places the objects in thirteen rooms over two floors.",
@@ -85,13 +85,13 @@
       "reworkNote": "The Stolen Archive began as a group project with Corrado Consiglio and Marco Lamorte for Information Modeling and Web Technologies. I reworked it independently in 2026; the version shown here is that rework.",
       "accent": "#aa2f10",
       "summary": {
-        "brief": "Museums rarely show how colonial-era objects left home, who claims them and who holds them today, and one label has to serve every visitor.",
+        "brief": "Museums rarely show how colonial-era objects left home, who claims them and who holds them today, and every visitor reads the same label.",
         "role": "Information modeling and web development in a team of three in 2024; the 2026 redesign on my own.",
-        "method": "810 texts across 3 tours, 3 lengths and 3 reading levels; rooms on two floors with numbered walking routes; in 2026, a usability pass on every page, from object pages that fit one screen to atlas popups kept inside the map, then a new home page that opens on the objects and the places they were taken from and to.",
-        "outcome": "A virtual museum each visitor reads at their own depth, with one numbering system, floor plans numbered along the walking route, and for 22 objects the museum's own wording struck through beside a plain alternative.",
+        "method": "810 texts across 3 tours, 3 lengths and 3 reading levels. Rooms on two floors with numbered walking routes. In 2026, a usability pass on every page (object pages that fit one screen, atlas popups kept inside the map), then a new home page that opens on the objects and the places they were taken from and to.",
+        "outcome": "A virtual museum where each visitor sets the length and level of the texts, with one numbering system, floor plans numbered along the walking route, and, for 22 objects, the museum's own wording struck through beside a plain alternative.",
         "stack": "HTML, CSS, JavaScript, Leaflet, three.js, GSAP, RDF"
       },
-      "shows": "How visitors read and move through a contested collection: the depth they choose, routes they can follow, and every claim beside its sources.",
+      "shows": "How visitors read and move through a contested collection: texts at the length and level they choose, numbered walking routes, and every claim beside its sources.",
       "cardImage": "/images/projects/0-card-v6.jpg",
       "rank": 4,
       "accentHC": "#75210c",
@@ -99,8 +99,8 @@
       "decisions": [
         {
           "choice": "Give every object three positions, how it left, who claims it and who holds it, each with its sources.",
-          "why": "The objects are contested: the exhibition asks who was able to take them, who keeps them and who has managed to get them back.",
-          "result": "Visitors read each claim beside its evidence, not a single museum’s label."
+          "why": "The objects are contested. The exhibition is about who was able to take them, who keeps them and who has managed to get them back.",
+          "result": "Visitors read each claim beside its evidence."
         },
         {
           "choice": "Write nine versions of every object text: three lengths and three levels of complexity, for each of the three tours.",
@@ -108,8 +108,8 @@
           "result": "Each visitor sets length and level once before the tour and can change them on any object page."
         },
         {
-          "choice": "Show how each of the three tours tells the same object, side by side.",
-          "why": "The tours frame an object differently, as art and history, as conquest, as geography; seeing them together is part of the argument."
+          "choice": "Show side by side how each of the three tours describes the same object.",
+          "why": "The tours describe an object in different ways: as art and history, as conquest, as geography. Comparing them is part of the exhibition's argument."
         },
         {
           "choice": "Open the home page on a turning ring of the objects' photos, followed by a diagram of where each was taken from and where to.",
@@ -121,7 +121,7 @@
     {
       "id": "1",
       "title": "Digitalian Folktales",
-      "description": "A searchable digital edition that sets Calvino’s Italian folktales beside the Friulian and Sicilian versions he drew on, and follows the same tales north and south.",
+      "description": "A searchable digital edition that sets Calvino’s Italian folktales beside the Friulian and Sicilian versions he drew on, and compares tales told both in Friuli and in Sicily.",
       "line": "TEI edition of tales from Friuli and Sicily, in dialect, Italian and English",
       "introText": "Digitalian Folktales is a digital edition of tales from Italo Calvino’s Fiabe italiane, read alongside the dialect versions Calvino drew on: his Jesus-and-Peter cycles from Friuli and from Sicily.",
       "gridImages": [
@@ -131,7 +131,7 @@
         },
         {
           "src": "/images/projects/1-g2-v3.jpg",
-          "caption": "The same tales, north and south: tale types told both in Friuli and in Sicily, each title opening its passage."
+          "caption": "Tale types told both in Friuli and in Sicily. Each title opens its passage."
         },
         {
           "src": "/images/projects/1-g3-v3.jpg",
@@ -144,7 +144,7 @@
       ],
       "middleText": "Each tale is encoded in TEI XML: the dialect text, the Italian translation and an English working translation, aligned passage by passage, with a glossary of dialect words and narrators, collectors and places linked to Wikidata. For every tale the edition records its source, narrators, ATU tale type and a Propp-based reading of its places, people and outcome. In 2026 I added five Friulian legends from the magazine Pagine friulane (1890-94), including the origin of buckwheat, the subject of Calvino’s fourth Friulian tale, for which no source had been found, and three more Sicilian tales from Pitrè, all transcribed from the page images and linked to them.",
       "highlightImage": "/images/projects/1-hl-v4.jpg",
-      "conclusionText": "The 2026 version makes the edition usable and comparable: a search across every passage in three languages, the TEI of any passage on request, maps of the places of collection, a table of the tale types told both in Friuli and in Sicily (the proud smith, St Peter’s mother, the jests of Christ and Peter), an Italian readability index, and a list of the dialect readings still to be checked by a speaker.",
+      "conclusionText": "The 2026 version has a search across every passage in three languages, the TEI of any passage on request, maps of the places of collection, a table of the tale types told both in Friuli and in Sicily (the proud smith, St Peter’s mother, the jests of Christ and Peter), an Italian readability index, and a list of the dialect readings still to be checked by a speaker.",
       "imageSrc": "/images/projects/1.jpg",
       "url": "https://alicepicco333.github.io/digitalian-folktales/",
       "category": "Archive",
@@ -167,7 +167,7 @@
         "outcome": "A searchable edition of 11 Jesus-and-Peter tales from Friuli and Sicily: 56 passages aligned in three languages and compared by tale type.",
         "stack": "TEI, Python, JavaScript, D3.js, Wikidata"
       },
-      "shows": "Scholarly sources made readable side by side, with the edition’s own uncertainties marked.",
+      "shows": "Sources in dialect, Italian and English aligned passage by passage, with the readings that still need a speaker’s check listed.",
       "cardImage": "/images/projects/1-card-v4.jpg",
       "rank": 10,
       "accentHC": "#1b1bbe",
@@ -176,19 +176,19 @@
         {
           "choice": "Align the dialect text, the Italian and an English translation passage by passage.",
           "why": "Calvino’s retellings are hard to read against the dialect versions he drew on.",
-          "result": "56 passages can be read side by side and compared tale type by tale type, north and south."
+          "result": "56 passages can be read side by side and compared by tale type between Friuli and Sicily."
         },
         {
           "choice": "List the dialect readings still to be checked by a speaker.",
           "why": "The transcriptions of Friulian and Sicilian need a speaker’s check.",
-          "result": "The edition marks what it is not yet sure of."
+          "result": "Readers can see which dialect readings have not yet been checked."
         }
       ]
     },
     {
       "id": "2",
       "title": "Cognitive Bias Ontology",
-      "description": "Sixteen OWL ontologies of cognitive biases, and an explorer that walks through each user story as a graph and tests every competency question with SPARQL.",
+      "description": "Sixteen OWL ontologies of cognitive biases, and an explorer that draws each user story as a graph and tests every competency question with SPARQL.",
       "line": "OWL models of errors in reasoning, each tested with questions it must answer",
       "introText": "An ontology for a cluster of cognitive biases, part of a collective ontology of human biases built by the whole class of Knowledge Representation and Extraction (prof. Aldo Gangemi, University of Bologna, 2022/23).",
       "gridImages": [
@@ -219,7 +219,7 @@
       ],
       "middleText": "Our group, Marco Lamorte, Corrado Consiglio, Salvatore Di Marzo and I, modeled sixteen biases, from the gambler's fallacy and the hot hand fallacy to pareidolia, naive realism and the blind spot bias. Each went through the same eXtreme Design workflow: research and documentation, ideation and design, modeling and implementation, then presentation and visualization. ChatGPT and Gemini were used early on for definitions, scenarios and user stories, and Framester among the resources for modeling.",
       "highlightImage": "/images/projects/2-hl-v4.jpg",
-      "conclusionText": "The process is documented in a public GitBook. It showed how much understanding of a domain an ontology needs before any modeling starts, and where language models help and where their answers had to be corrected. In 2026 I built an explorer on the group's OWL files: it walks through each user story sentence by sentence as the graph fills in, compares any two ontologies, and runs every competency question as SPARQL in the browser. Testing showed what the documentation did not: only 12 of the group's 24 written queries answered their question as written, mostly because of reversed properties and typos. Fixed and completed, 37 of the 47 questions are answered by the files, 7 in part, and 3 ask about things the files do not record.",
+      "conclusionText": "The process is documented in a public GitBook. It showed that an ontology needs a good understanding of its domain before modeling starts, and that some answers from the language models had to be corrected. In 2026 I built an explorer on the group's OWL files: it shows each user story sentence by sentence as the graph fills in, compares any two ontologies, and runs every competency question as SPARQL in the browser. Testing found that only 12 of the group's 24 written queries answered their question as written, mostly because of reversed properties and typos. With the queries fixed and completed, 37 of the 47 questions are answered by the files, 7 in part, and 3 ask about things the files do not record.",
       "imageSrc": "/images/projects/2.jpg",
       "url": "https://alicepicco333.github.io/cognitive-bias-explorer/",
       "category": "Archive",
@@ -252,21 +252,21 @@
       "cardWebp": "/images/projects/2-card-v4-800.webp",
       "decisions": [
         {
-          "choice": "Run every competency question as SPARQL against the group’s OWL files, instead of trusting the documentation.",
+          "choice": "Run every competency question as SPARQL against the group’s OWL files and check the queries written in the documentation.",
           "why": "Competency questions are the requirements an ontology has to answer.",
           "result": "Only 12 of the 24 written queries answered their question as written; fixed and completed, 37 of 47 questions are answered by the files, 7 in part, and 3 ask about things the files do not record."
         },
         {
           "choice": "Check language-model output against the domain before modelling from it.",
           "why": "ChatGPT and Gemini were used early on for definitions, scenarios and user stories.",
-          "result": "It showed where their answers helped and where they had to be corrected."
+          "result": "Some of their answers could be used and others had to be corrected."
         }
       ]
     },
     {
       "id": "3",
       "title": "wipEU",
-      "description": "An open-data visualization of women in EU decision-making: every seat as a real person, how the roles line up across countries, and how the share of women falls at the top of each body.",
+      "description": "An open-data visualization of women in EU decision-making: one dot per person in each body, how the roles line up across countries, and how the share of women falls at the top of each body.",
       "line": "Charts of women in EU decision-making, one dot per person, from EIGE open data",
       "introText": "wipEU is an open data project on how the representation of women in positions of power and decision-making correlates across the European Union, and how it has changed over time.",
       "gridImages": [
@@ -276,15 +276,15 @@
         },
         {
           "src": "/images/projects/3-g7-v4.jpg",
-          "caption": "Two years at once: the dashed line marks where the women's seats ended in 2011, the shaded band the ground gained since."
+          "caption": "Two years in one chart: the dashed line marks where the women's seats ended in 2011, and the shaded band shows the seats women have gained since."
         },
         {
           "src": "/images/projects/3-g5-v4.jpg",
-          "caption": "The research question, answered: how closely six roles rank the EU-27 countries alike, for any year, with the scatter of the selected pair."
+          "caption": "How closely six roles rank the EU-27 countries alike, for any year, with the scatter plot of the selected pair."
         },
         {
           "src": "/images/projects/3-g6-v4.jpg",
-          "caption": "The higher the seat, the fewer the women: in six of eight bodies the top level has a smaller share of women than the level below."
+          "caption": "In six of eight bodies, the top level has a smaller share of women than the level below."
         },
         {
           "src": "/images/projects/3-g2-v4.jpg",
@@ -299,9 +299,9 @@
           "caption": "Country profiles: Italy against the EU-27 and parity across three datasets."
         }
       ],
-      "middleText": "We combined EIGE datasets across six areas (public administration, business and finance, politics, environment and climate change, education and research, law and institutions) into new mashup datasets, and assessed their quality, legal and ethical aspects as open data. In 2026 I redesigned the site around seats: a hemicycle for each body with one dot per real person, which can show a single country and the first year beside the latest. The site now answers its own question directly: rank correlations between six roles across the EU-27, for every year, with a scatter for each pair and a plain reading of how much to trust it. Alongside them sit a pace-to-parity projection, a country map and profiles.",
+      "middleText": "We combined EIGE datasets across six areas (public administration, business and finance, politics, environment and climate change, education and research, law and institutions) into new mashup datasets, and assessed their quality, legal and ethical aspects as open data. In 2026 I redesigned the site around seats: a hemicycle for each body with one dot per real person, which can show a single country and the first year beside the latest. For the research question, the site shows rank correlations between six roles across the EU-27 for every year, with a scatter plot for each pair and a plain explanation of how much to trust it. It also has a pace-to-parity projection, a country map and country profiles.",
       "highlightImage": "/images/projects/3-hl-v4.jpg",
-      "conclusionText": "The answer is looser than the question hoped: in 2022 only two of twelve pairs of roles from different areas line up more than chance would give, and one role, senior civil servants in environment ministries, runs the other way. What holds almost everywhere is a ceiling: in six of eight bodies women hold a smaller share of the top seats than of the level below. Final project for Open Access and Digital Ethics (2023/24, University of Bologna) with Salvatore Di Marzo and Matteo Guenci; I worked on the idea, data retrieval, the visualizations, the quality and legal analyses and the website. The mashup datasets are released under CC BY 4.0.",
+      "conclusionText": "Roles line up only loosely across countries. In 2022 only two of twelve pairs of roles from different areas line up more than chance would give, and one role, senior civil servants in environment ministries, runs the other way. In six of eight bodies, women hold a smaller share of the top seats than of the level below. Final project for Open Access and Digital Ethics (2023/24, University of Bologna) with Salvatore Di Marzo and Matteo Guenci. I worked on the idea, data retrieval, the visualizations, the quality and legal analyses and the website. The mashup datasets are released under CC BY 4.0.",
       "imageSrc": "/images/projects/3.jpg",
       "url": "https://alicepicco333.github.io/wipEU/",
       "category": "Archive",
@@ -320,22 +320,22 @@
       "reworkNote": "wipEU began as a group project with Salvatore Di Marzo and Matteo Guenci for Open Access and Digital Ethics (2023/24). I reworked it independently in 2026; the version shown here is that rework.",
       "accent": "#a12957",
       "summary": {
-        "brief": "Data on women in EU decision-making is scattered across EIGE tables, and headcounts hide how far each body is from parity.",
+        "brief": "Data on women in EU decision-making is scattered across EIGE tables, and headcounts alone do not show how far each body is from parity.",
         "role": "Idea, data retrieval, visualization, quality and legal analysis, website; the 2026 rework on my own.",
         "method": "EIGE datasets for six areas merged into mashups; shares computed from headcounts and checked against EIGE's own percentages; Spearman rank correlations across the EU-27 for every year.",
         "outcome": "No area reaches parity; roles line up only loosely across countries, and in six of eight bodies the top level has fewer women than the level below.",
         "stack": "D3.js, JavaScript, Python, EIGE open data"
       },
-      "shows": "A research question answered with the data rather than illustrated, with a plain reading of how far to trust each result.",
+      "shows": "A research question answered from the data, with a plain note on how far to trust each result.",
       "cardImage": "/images/projects/3-card-v5.jpg",
       "rank": 7,
       "accentHC": "#701e3c",
       "cardWebp": "/images/projects/3-card-v5-800.webp",
       "decisions": [
         {
-          "choice": "Answer the research question with rank correlations for every year, rather than illustrate it.",
-          "why": "The project asked whether women’s representation lines up across roles and countries; headcounts alone cannot say.",
-          "result": "The answer is looser than the question hoped: in 2022 only two of twelve pairs of roles from different areas line up more than chance would give."
+          "choice": "Answer the research question with rank correlations for every year.",
+          "why": "The project asked whether women’s representation lines up across roles and countries, and headcounts alone cannot answer that.",
+          "result": "In 2022 only two of twelve pairs of roles from different areas line up more than chance would give."
         },
         {
           "choice": "Compare each body’s top level with the level just below it.",
@@ -352,7 +352,7 @@
     {
       "id": "5",
       "title": "Glitching Materiality - @THEVOID",
-      "description": "Algorithmic performance: a real-time, live-coded visual system for the Institute of Network Cultures.",
+      "description": "Live-coded Hydra visuals for a performance with Karolis Lasys at the Institute of Network Cultures' Expanded Publishing Fest 2.",
       "line": "Live-coded visuals for Expanded Publishing Fest 2, Institute of Network Cultures",
       "introText": "A live coding performance with Karolis Lasys at Expanded Publishing Fest 2: Space-in / Space-out, organized by the Institute of Network Cultures in Amsterdam in 2024.",
       "gridImages": [],
@@ -380,7 +380,7 @@
         "outcome": "An 18-minute performance, recorded and published by the Institute of Network Cultures.",
         "stack": "Hydra · JavaScript"
       },
-      "shows": "Real-time interactive systems and collaboration: visuals generated and rewritten live, in dialogue with another performer.",
+      "shows": "Visuals written and changed live in Hydra, in response to Karolis Lasys’s sound during the performance.",
       "tileMotion": "/images/projects/5-loop-sm.webp",
       "cardImage": "/images/projects/5-card-v3.jpg",
       "rank": 11,
@@ -389,9 +389,9 @@
       "embedCaption": "The full recording, published by the Institute of Network Cultures.",
       "decisions": [
         {
-          "choice": "Write the visuals live in Hydra rather than play prepared material.",
+          "choice": "Write the visuals live in Hydra during the performance.",
           "why": "So they could respond to Karolis Lasys’s sound as it happened.",
-          "result": "An 18-minute performance in dialogue, recorded and published by the Institute of Network Cultures."
+          "result": "The 18-minute performance was recorded and published by the Institute of Network Cultures."
         }
       ],
       "embedPoster": "/images/projects/5-hl.jpg"
@@ -399,7 +399,7 @@
     {
       "id": "10",
       "title": "Collaboratory Creative Coding Jam",
-      "description": "A hands-on workshop on real-time visual programming for newcomers, closing with a collective live jam.",
+      "description": "A workshop for newcomers on writing visuals live in Hydra, ending with a collective live jam.",
       "line": "Hackers & Designers workshop on making visuals in Hydra, for newcomers",
       "introText": "A Hydra Video Synth workshop I proposed and led in the HDSC2024 open program of Hackers & Designers, at Het Wilde Weg in Amsterdam on 20 July 2024.",
       "gridImages": [
@@ -430,14 +430,14 @@
         "stack": "Hydra · OBS"
       },
       "short": "Creative Coding Jam",
-      "shows": "Teaching as opening the tools up: newcomers writing and performing real-time visuals in one afternoon.",
+      "shows": "Teaching live coding to newcomers, who wrote and performed their own visuals in one afternoon.",
       "cardImage": "/images/projects/10-card-v2.jpg",
       "rank": 12,
       "cardWebp": "/images/projects/10-card-v2-800.webp",
       "decisions": [
         {
           "choice": "Start from Hydra’s primitives, then close with a collective live jam.",
-          "why": "Most participants were new to live coding; a few building blocks were enough to start making visuals.",
+          "why": "Most participants were new to live coding. A few building blocks were enough to start making visuals.",
           "result": "Up to fifteen newcomers made visuals from scratch and performed together the same afternoon."
         }
       ]
@@ -447,7 +447,7 @@
       "title": "Teigetje & Woelrat",
       "description": "A bilingual collection website for an Amsterdam fashion and design label, from Figma design to a React build.",
       "line": "Dutch and English website for an Amsterdam fashion label, built in React",
-      "introText": "A collection website for Teigetje & Woelrat, an Amsterdam label working across fashion, design and interior art. I designed it in Figma and built it as a React site.",
+      "introText": "A collection website for Teigetje & Woelrat, an Amsterdam label working in fashion, design and interior art. I designed it in Figma and built it as a React site.",
       "gridImages": [
         {
           "src": "/images/projects/11-v2-g1.jpg",
@@ -487,13 +487,13 @@
       "collaborators": [],
       "accent": "#111111",
       "summary": {
-        "brief": "A collection website for an Amsterdam label working across fashion, design and interior art.",
+        "brief": "A collection website for an Amsterdam label working in fashion, design and interior art.",
         "role": "Design in Figma and front-end development.",
         "method": "Collection and archive pages with filters, the label's history as a timeline, English and Dutch throughout.",
         "outcome": "A bilingual site for the label's collection and archive.",
         "stack": "Figma, React, TypeScript, Vite"
       },
-      "shows": "A client commission taken from Figma to a working bilingual site, built around how visitors browse a label’s collection and its history.",
+      "shows": "A client commission, designed in Figma and built as a working bilingual site for browsing the label’s collection and its history.",
       "cardImage": "/images/projects/11-card-v3.jpg",
       "rank": 5,
       "accentHC": "#111111",
@@ -502,11 +502,11 @@
       "decisions": [
         {
           "choice": "Keep the current collection and the archive of past pieces apart, each with its own filters.",
-          "why": "The label’s work runs from 1972 to today; current pieces should not be buried among fifty years of past ones.",
-          "result": "Visitors browse what is available now, or explore the label’s history, without one getting in the way of the other."
+          "why": "The label’s work runs from 1972 to today. Current pieces should not be buried among fifty years of past ones.",
+          "result": "Visitors can browse what is available now or look through past collections, each on its own page."
         },
         {
-          "choice": "One language switch for the whole site, rather than separate Dutch and English pages.",
+          "choice": "One language switch that changes the whole site between Dutch and English.",
           "why": "Every page, filter and label exists in both languages, so switching should keep the visitor where they are."
         },
         {
@@ -519,7 +519,7 @@
     {
       "id": "12",
       "title": "The Meme Ontology",
-      "description": "An OWL 2 knowledge graph of 5,000 internet memes, grounded in bibliographic and iconological theory, with interactive visualizations, a SPARQL explorer and the full thesis online.",
+      "description": "An OWL 2 knowledge graph of 5,000 internet memes, based on bibliographic and iconological theory, with interactive visualizations, a SPARQL explorer and the full thesis online.",
       "line": "Knowledge graph of Know Your Meme entries, with charts and a query page",
       "introText": "MEMO is an ontology of internet memes, from my master's research Towards an Ontology of Memes (supervisor Fabio Vitali), which I began as a research intern at the Institute of Network Cultures in Amsterdam, for its Viral Image Cultures project.",
       "gridImages": [
@@ -548,7 +548,7 @@
           "caption": "SPARQL explorer with example queries over the knowledge graph."
         }
       ],
-      "middleText": "Following Lev Manovich's cultural analytics, it treats memes as a large dataset rather than isolated texts. Around 5,000 images and their metadata, scraped from Know Your Meme, are described in an OWL ontology informed by FRBR across three areas: visual content, cultural references and format. CLIP is used to classify them semi-automatically.",
+      "middleText": "Following Lev Manovich's cultural analytics, it studies memes as one large dataset. Around 5,000 images and their metadata, scraped from Know Your Meme, are described in an OWL ontology informed by FRBR across three areas: visual content, cultural references and format. CLIP is used to classify them semi-automatically.",
       "highlightImage": "/images/projects/memo/hero-v2.jpg",
       "conclusionText": "The ontology is published with LODE documentation, interactive visualizations of formats, platforms, periods and variants, and a SPARQL explorer with example queries, including links to Wikidata for regions and platforms.",
       "imageSrc": "/images/projects/12.jpg",
@@ -600,11 +600,11 @@
           }
         ],
         "context": {
-          "text": "Internet memes are one of the largest and least formally organized bodies of visual culture of the twenty-first century. Know Your Meme documents them in depth, but as a community wiki: there was no formal, theory-grounded model to classify meme templates, their visual properties and the way their variants transform them. MEMO (the MEMe Ontology) is that model, built and tested on a corpus of 5,000 entries.",
+          "text": "Internet memes are one of the largest and least formally organized bodies of visual culture of the twenty-first century. Know Your Meme documents them in depth as a community wiki. There was no formal model, based on theory, to classify meme templates, their visual properties and how their variants transform them. I built MEMO (the MEMe Ontology) as such a model and tested it on a corpus of 5,000 entries.",
           "goals": [
             {
               "title": "A formal model",
-              "text": "Extend bibliographic (FRBR/LRM) and iconological (Panofsky) frameworks so memes can be classified without flattening their cultural complexity."
+              "text": "Extend bibliographic (FRBR/LRM) and iconological (Panofsky) frameworks so memes can be classified as cultural and digital objects."
             },
             {
               "title": "Culture at corpus scale",
@@ -694,7 +694,7 @@
           },
           {
             "title": "Corpus visualizations",
-            "lead": "The first three views read the whole corpus: when formats appear, which ones draw attention and how platforms succeed each other.",
+            "lead": "The first three views cover the whole corpus: when formats appear, which ones get the most views and how platforms follow one another.",
             "kind": "figures",
             "items": [
               {
@@ -730,7 +730,7 @@
           },
           {
             "title": "Variants and transformation",
-            "lead": "The D0 sample and its variants show what the ontology’s Expression level adds: a meme’s views and its creative productivity are separate things. Karen has over 13,000 documented variants at 2 million views; Me Gusta has hundreds at 9 million.",
+            "lead": "Described at the ontology’s Expression level, the D0 sample and its variants show that a meme’s views and its creative productivity vary independently. Karen has over 13,000 documented variants and 2 million views. Me Gusta has hundreds of variants and 9 million views.",
             "kind": "figures",
             "items": [
               {
@@ -754,14 +754,14 @@
           },
           {
             "title": "Exploring the graph",
-            "lead": "Three views make the knowledge graph and the classifier tangible, rather than only summarising them.",
+            "lead": "Three views let you explore the knowledge graph and the classifier’s labels.",
             "kind": "figures",
             "items": [
               {
                 "src": "/images/projects/memo/viz-walk.jpg",
                 "wide": true,
                 "alt": "Force graph of memes and property chips expanding from one meme",
-                "caption": "Knowledge-graph walk: a meme opens into its properties and a property pulls in other memes that share it; each node links to a SPARQL query."
+                "caption": "Knowledge-graph walk: a meme opens into its properties, and a property brings in the other memes that share it. Each node links to a SPARQL query."
               },
               {
                 "src": "/images/projects/memo/viz-spectrum-wheel.jpg",
@@ -771,7 +771,7 @@
               {
                 "src": "/images/projects/memo/viz-confidence.jpg",
                 "alt": "Dot plot of CLIP confidence per image type with a threshold line",
-                "caption": "Classifier confidence: at a 0.80 threshold, 61.7% of CLIP labels would not survive."
+                "caption": "Classifier confidence: 61.7% of CLIP labels fall below a 0.80 threshold."
               }
             ],
             "verb": "playing"
@@ -796,7 +796,7 @@
           },
           {
             "title": "Visual identity",
-            "lead": "The site had to read as a thesis and as a meme archive at once. Titles use Impact, the typeface of the meme caption; the rest is quiet ink on paper, so the memes are the only colour. Memes from the corpus are used as graphic material: in title strips, on the home wall and in a random-meme card available on every page.",
+            "lead": "The site had to work as a thesis and as a meme archive at once. Titles use Impact, the typeface of meme captions. Everything else is dark text on a light background, so the memes are the only colour. Memes from the corpus are used as graphic material: in title strips, on the home wall and in a random-meme card on every page.",
             "kind": "phones",
             "items": [
               {
@@ -833,27 +833,27 @@
               },
               {
                 "id": "RQ2",
-                "title": "CLIP helps, but cannot be trusted alone",
-                "text": "Image-type labels are plausible (Cartoon 45.3%, Photograph 44.8%), but zero-shot classification always picks a label; 34.4% of subjects fell back to Unknown and the rest lack ground truth."
+                "title": "CLIP labels need checking",
+                "text": "Image-type labels are plausible (Cartoon 45.3%, Photograph 44.8%), but zero-shot classification always picks a label. For subjects, 34.4% fell back to Unknown and the rest lack ground truth."
               },
               {
                 "id": "RQ3",
-                "title": "Patterns only visible at scale",
-                "text": "Durable foundational formats, the move from static images to short-form video, and format as a predictor of reach."
+                "title": "Patterns across the whole corpus",
+                "text": "Some foundational formats stay in use, memes move from static images to short-form video, and format predicts reach."
               },
               {
                 "id": "RQ4",
                 "title": "Folksonomy as evidence",
-                "text": "Using Wikidata’s publisher property for platform keeps community attributions as assertions rather than claims of objective provenance."
+                "text": "Platform is recorded with Wikidata’s publisher property, so community attributions stay assertions and make no claim of objective provenance."
               }
             ],
             "verb": "counting"
           }
         ],
         "reflection": [
-          "The ontology works best where it is most theoretical: separating the template from its variants is what made the decoupling of views and variants visible at all.",
-          "The weakest layer is the automatic one. Next time I would run several classification passes with different prompts and keep only the labels they agree on, flagging the rest for review: fewer assertions, but ones the analysis can rely on.",
-          "Publishing the thesis, the data and the queries together turned a written argument into something people can check and explore themselves."
+          "The ontology works best in its most theoretical part. Separating the template from its variants is what made it possible to see that views and variants are decoupled.",
+          "The automatic layer is the weakest. Next time I would run several classification passes with different prompts, keep only the labels they agree on and flag the rest for review, so the analysis would rest on fewer assertions that it can rely on.",
+          "The thesis, the data and the queries are published together, so readers can check the argument and run their own queries."
         ],
         "links": [
           {
@@ -877,13 +877,13 @@
       "decisions": [
         {
           "choice": "Separate the meme template from its variants, following FRBR.",
-          "why": "Treating every image as the same kind of thing flattens how variants transform their template.",
-          "result": "It made the decoupling of views and variants visible, and led to a transformation typology that neither FRBR nor iconography provides."
+          "why": "If every image is treated as the same kind of thing, the model cannot record how a variant transforms its template.",
+          "result": "It showed that views and variants are decoupled, and led to a transformation typology that neither FRBR nor iconography provides."
         },
         {
           "choice": "Label all 5,000 images with CLIP, and annotate only 50 variants by hand.",
-          "why": "Hand annotation cannot scale to the corpus; zero-shot labels can.",
-          "result": "The automatic layer proved the weakest: next time I would keep only the labels several prompts agree on, and flag the rest for review."
+          "why": "There were too many images to annotate by hand, and CLIP’s zero-shot labels could cover all of them.",
+          "result": "The automatic layer was the weakest. Next time I would keep only the labels several prompts agree on, and flag the rest for review."
         }
       ]
     },
@@ -937,11 +937,11 @@
       "decisions": [
         {
           "choice": "Describe only what has been scanned.",
-          "why": "The records are for the digital copies: a description without images would promise material that is not there.",
+          "why": "The records are for the digital copies, so a description without images would point to material that is not there.",
           "result": "Four series are described; the one not yet digitized can be added when its scans exist."
         },
         {
-          "choice": "Take sizes, checksums and image data from the files themselves, not from the spreadsheets.",
+          "choice": "Take sizes, checksums and image data from the image files themselves.",
           "why": "Preservation depends on knowing that each file is exactly the one described.",
           "result": "Every one of the 9,882 images has a verified MD5 checksum and its real technical data."
         },
@@ -962,7 +962,7 @@
       "title": "else_if and 5PIC3, live visuals",
       "description": "Audio-reactive visuals written live in Hydra Video Synth and projected together with their code, performed solo as else_if and in 5PIC3, a duo with the musician SPITS.",
       "line": "Audio-reactive Hydra visuals coded live, solo as else_if and in the duo 5PIC3",
-      "introText": "else_if and 5PIC3 are two live-visual projects with the same method: audio-reactive visuals written in Hydra Video Synth during the set and projected together with their code. else_if is solo, with regular sets at venues including OT301, OCCII and EKKO. 5PIC3 is a duo with the musician SPITS and played at Kriterion and at Fulfillment Music Center. The photos and the recording on this page are from the 5PIC3 set at Fulfillment Music Center in January 2026.",
+      "introText": "else_if and 5PIC3 are two live-visual projects. In both, I write audio-reactive visuals in Hydra Video Synth during the set and project them together with their code. else_if is solo, with regular sets at venues including OT301, OCCII and EKKO. 5PIC3 is a duo with the musician SPITS and played at Kriterion and at Fulfillment Music Center. The photos and the recording on this page are from the 5PIC3 set at Fulfillment Music Center in January 2026.",
       "gridImages": [
         {
           "src": "/images/projects/14-g1.jpg",
@@ -981,7 +981,7 @@
           "caption": "Stretched purple, cyan and yellow bands near the end of the set."
         }
       ],
-      "middleText": "In 5PIC3, SPITS plays the music and the visuals are written live beside it. As is usual in live coding, the projected code lets the room watch the patches being typed and changed. The patches take their values from the music through Hydra's audio analysis, which splits the sound into frequency bands.",
+      "middleText": "In 5PIC3, SPITS plays the music and I write the visuals live. As is usual in live coding, the code is projected, so the audience can watch the patches being typed and changed. The patches take their values from the music through Hydra's audio analysis, which splits the sound into frequency bands.",
       "highlightImage": "/images/projects/14-hl.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/14.jpg",
@@ -1036,13 +1036,13 @@
     {
       "id": "15",
       "title": "Culture4All",
-      "description": "A data story on unequal access to culture in Italy, from ISTAT and Ministry of Culture open data: follow your region through every chart, from libraries and distance to reading over ten years.",
+      "description": "A data story on unequal access to culture in Italy, from ISTAT and Ministry of Culture open data, on libraries, distance to the nearest library and reading over ten years. Readers can follow one region through every chart.",
       "line": "Data story on libraries and reading in Italy's regions, from ISTAT open data",
       "introText": "Culture4All maps access to culture across Italy: where libraries, archives and museums are, how far people live from a library, how libraries are used, and how reading habits differ and change from region to region.",
       "gridImages": [
         {
           "src": "/images/projects/15-g1-v5.jpg",
-          "caption": "Counting libraries rewards big provinces; per inhabitant, the map changes."
+          "caption": "Raw library counts are highest in the big provinces. Per inhabitant, the map changes."
         },
         {
           "src": "/images/projects/15-g2-v5.jpg",
@@ -1062,11 +1062,11 @@
         },
         {
           "src": "/images/projects/15-g7-v5.jpg",
-          "caption": "How far is the nearest library? 3.5 million people live in a municipality without one, but for half of those municipalities one is within 3.9 km."
+          "caption": "Distance to the nearest library: 3.5 million people live in a municipality without one, but for half of those municipalities one is within 3.9 km."
         },
         {
           "src": "/images/projects/15-g8-v5.jpg",
-          "caption": "Reading from 2011 to 2021: the north-south gap narrowed because the north read less, not because the south read more."
+          "caption": "Reading from 2011 to 2021: the north-south gap narrowed because reading fell in the north. The south did not read more."
         },
         {
           "src": "/images/projects/15-g5-v5.jpg",
@@ -1075,7 +1075,7 @@
       ],
       "middleText": "Built on open data from ISTAT and the Ministry of Culture, the 2026 version is a data story on unequal access to culture. It sets ISTAT's rate of libraries per 10,000 inhabitants beside the raw counts, measures the straight-line distance from every municipality without a library to the nearest one, and follows reading habits from 2011 to 2021. Readers can follow one region through every chart. Each chart states its finding, explains how to read it in plain language and has a data table behind it.",
       "highlightImage": "/images/projects/15-hl-v5.jpg",
-      "conclusionText": "Distance is rarely the barrier: the widest gap is in how libraries are used, with southern libraries lending a fraction of what northern ones do, and reading is falling everywhere but Umbria. The data also has gaps: regions that run their own heritage, like Sicily, almost vanish from the Ministry's events data. Made for Information Visualization (2023/24, University of Bologna) with Corrado Consiglio and Salvatore Di Marzo, who gathered and cleaned the data; I designed the visualizations and built the site, and reworked it on my own in 2026 with D3.js and Python. A comprehension test plan for the charts is published in the repository.",
+      "conclusionText": "Distance is rarely what keeps people from a library. The widest gap is in how libraries are used, with southern libraries lending a fraction of what northern ones do. Reading is falling everywhere but Umbria. The data also has gaps. Regions that run their own heritage, such as Sicily, are almost missing from the Ministry's events data. Made for Information Visualization (2023/24, University of Bologna) with Corrado Consiglio and Salvatore Di Marzo, who gathered and cleaned the data. I designed the visualizations and built the site, and reworked it on my own in 2026 with D3.js and Python. A comprehension test plan for the charts is published in the repository.",
       "imageSrc": "/images/projects/15.jpg",
       "url": "https://alicepicco333.github.io/culture4all/",
       "category": "Archive",
@@ -1083,7 +1083,7 @@
         "Data Visualization",
         "Web Development"
       ],
-      "highlightCaption": "The opening screen: each book stands for 100 loans a year per public library. Emilia-Romagna's pile is about 101 books high; Campania's is one and a half, 68 times fewer.",
+      "highlightCaption": "The opening screen: each book stands for 100 loans a year per public library. Emilia-Romagna's pile is about 101 books high. Campania's is one and a half, 68 times fewer.",
       "date": "2024-06-04",
       "dateLabel": "2024 · reworked 2026",
       "context": "Information Visualization, 2023/24, MA Digital Humanities and Digital Knowledge, University of Bologna",
@@ -1091,7 +1091,7 @@
         "Corrado Consiglio",
         "Salvatore Di Marzo"
       ],
-      "reworkNote": "Culture4All began as a group project with Corrado Consiglio and Salvatore Di Marzo for Information Visualization (2023/24). I reworked it independently in 2026; the version shown here is that rework.",
+      "reworkNote": "Culture4All began as a group project with Corrado Consiglio and Salvatore Di Marzo for Information Visualization (2023/24). I reworked it on my own in 2026, and this page shows that version.",
       "accent": "#874529",
       "summary": {
         "brief": "Access to culture in Italy is unequal, but raw counts of libraries and museums mostly show where people live.",
@@ -1100,7 +1100,7 @@
         "outcome": "A data story: one municipality in four has no library, southern libraries lend a fraction of what northern ones do, and reading fell almost everywhere from 2011 to 2021.",
         "stack": "D3.js, GeoJSON, Python"
       },
-      "shows": "Data storytelling anyone can check: fair measures, findings stated plainly and a data table behind every chart.",
+      "shows": "Data storytelling with rates per inhabitant, a plain finding for every chart and a data table behind each one.",
       "cardImage": "/images/projects/15-card-v5.jpg",
       "rank": 5,
       "accentHC": "#6e3426",
@@ -1108,13 +1108,13 @@
       "decisions": [
         {
           "choice": "Show libraries per inhabitant beside the raw counts.",
-          "why": "Raw counts of libraries and museums mostly show where people live, not how well they are served.",
-          "result": "The charts compare access rather than population size."
+          "why": "Raw counts of libraries and museums mostly show where people live and say little about how well they are served.",
+          "result": "The charts compare access, corrected for population size."
         },
         {
           "choice": "Measure the straight-line distance from every municipality without a library to the nearest one.",
           "why": "To test whether distance is what keeps people from libraries.",
-          "result": "It rarely is: the widest gap is in how libraries are used, with southern libraries lending a fraction of what northern ones do."
+          "result": "Distance is rarely the reason. The widest gap is in how libraries are used, with southern libraries lending a fraction of what northern ones do."
         },
         {
           "choice": "Give every chart its finding in one sentence, a plain line on how to read it, and a data table.",
@@ -1150,7 +1150,7 @@
       "gridImages": [
         {
           "src": "/images/projects/17-g3-v3.jpg",
-          "caption": "The group's A0 ideation poster, which I designed: “Creating Meaningful Interactions in the Museum Space”, with our research question about teenage visitors, the target user and an example route across the museum floors. This is my restyle after the hand-in, in the visual identity of the app the poster led to."
+          "caption": "The group's A0 ideation poster, which I designed: “Creating Meaningful Interactions in the Museum Space”, with our research question about teenage visitors, the target user and an example walk across the museum floors. This is my restyle after the hand-in, in the visual identity of the app the poster led to."
         },
         {
           "src": "/images/projects/17-poster-concept-v2.jpg",
@@ -1158,7 +1158,7 @@
         },
         {
           "src": "/images/projects/17-poster-route-v2.jpg",
-          "caption": "Detail of the poster: an example route of eight stops on the museum's floor plans, two per floor, from the entrance upward."
+          "caption": "Detail of the poster: an example walk through eight rooms on the museum's floor plans, two per floor, from the entrance upward."
         }
       ],
       "highlightLoop": {
@@ -1174,7 +1174,7 @@
           "radius": "11.3% / 5.2%"
         }
       },
-      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. Two levels serve ages 12 to 14 and 15 to 18, and a leaderboard closes the visit. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed Rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
+      "middleText": "Teams of teenagers, with an adult host, follow hints from artwork to artwork. Each find earns one tile of a hidden mystery painting, such as Vermeer's Woman Reading a Letter, revealed bit by bit. At the end, all teams meet in front of the full painting. Hints are unlimited, and the first one at each artwork is free, or the first two for ages 12 to 14. Every hint after that lowers what the artwork is worth, and a team can always say “I can't find it”. Quiz questions and a group AI chat run alongside the hunt. Points come from looking and finding, with no timers and no points for speed. There are two levels, for ages 12 to 14 and 15 to 18, and the visit ends with a leaderboard. Visitors open the hunt as a web app from a QR code. I made the A0 ideation poster and four visual identity directions for the app, each built as a clickable prototype. The chosen direction was later renamed Rijkshunt. I then built coded prototypes of the player app and of the host app for the teacher or parent, which the group showed in its prototyping presentation. The group also made a paper prototype and a Wizard-of-Oz walkthrough. I later reworked the visual identity of both prototypes, because I found the earlier dark navy look, built like signage, flat and too serious for players aged 12 to 14. Right after joining, each team now picks a colour that fills its whole phone, and a colour another team already has shows that team's name and cannot be picked.",
       "highlightImage": "/images/projects/17-hl-v5.jpg",
       "conclusionText": "",
       "imageSrc": "/images/projects/17-hl-v5.jpg",
@@ -1194,7 +1194,7 @@
         "Kevin Zhang"
       ],
       "summary": {
-        "brief": "What makes a visit inside the Rijksmuseum rich, and which interface choices support it; we focused on teenagers who come in a group.",
+        "brief": "What makes a visit inside the Rijksmuseum rich, and which interface choices support it? We focused on teenagers who come in a group.",
         "role": "Designer and researcher in a team of five. My part so far: the A0 ideation poster, four visual identity directions, and coded prototypes of the player and host apps.",
         "method": "A persona (Rick, 12 to 18, visiting in a group), ideation on an A0 poster, game design, four visual identity directions built as clickable prototypes and, with the group, a paper prototype and a Wizard-of-Oz walkthrough.",
         "outcome": "In progress (2026/27): a game design for the hunt, the Rijkshunt identity, and coded prototypes of the player and host apps."
@@ -1206,11 +1206,11 @@
     {
       "id": "22",
       "title": "Collective Decision Making in Shared Spaces",
-      "description": "A shared room where people signal discreetly how it affects them, and a display shows the group's rule and who is still uncomfortable, never who asked.",
+      "description": "A shared room where people signal discreetly how it affects them, and a display shows the group's rule and who is still uncomfortable, without naming who asked.",
       "line": "MSc thesis on who gets a say in a room's settings, such as the light",
-      "introText": "Offices, libraries, study rooms and waiting rooms already decide whose comfort counts, but the decision stays hidden, and their technology is designed around a default occupant. This project asks how a shared adaptive space can make its decisions visible and open to challenge, so that people who usually stay silent have a say without being singled out.",
+      "introText": "In offices, libraries, study rooms and waiting rooms, the settings already favour some people's comfort, but nobody sees how that was decided, and the technology is designed around a default occupant. This project asks how a shared adaptive space can show its decisions and let people challenge them, so that those who usually stay silent have a say without being singled out.",
       "gridImages": [],
-      "middleText": "Asking for a change exposes a need in front of others, so those furthest from the default, such as women, trans and non-binary people, and neurodivergent and disabled people, often stay silent; even indoor-climate standards rest on the metabolic rate of an average adult man. In the concept, people signal discreetly how the space affects them, the room combines the signals with a rule the group can change, such as majority or most affected first, and a shared display shows the spread of needs, the rule and who is still uncomfortable, never who asked. The project follows research through design in four phases: interviews and observations, two co-design workshops, an iterative prototype, and a within-group study in one shared university room, with groups doing real work.",
+      "middleText": "Asking for a change means showing a need in front of others, so those furthest from the default, such as women, trans and non-binary people, and neurodivergent and disabled people, often stay silent. Even indoor-climate standards are based on the metabolic rate of an average adult man. In the concept, people signal discreetly how the space affects them. The room combines the signals with a rule the group can change, such as majority or most affected first, and a shared display shows the spread of needs, the rule and who is still uncomfortable, without naming who asked. The project follows research through design in four phases: interviews and observations, two co-design workshops, an iterative prototype, and a within-group study in one shared university room, with groups doing real work.",
       "highlightImage": "",
       "conclusionText": "",
       "imageSrc": "",
@@ -1225,12 +1225,12 @@
       "context": "Research project, “Visualizing Collective Decision-Making in Shared Adaptive Spaces: Agency, fairness and inclusion in Human-Building Interaction”, MSc Information Studies (Human-Computer Interaction), University of Amsterdam",
       "collaborators": [],
       "summary": {
-        "brief": "Asking a shared room for a change exposes a need in front of others.",
+        "brief": "Asking for a change in a shared room means showing a need in front of others.",
         "role": "Solo: research, design and study.",
         "method": "Research through design in four phases: interviews with people who share and manage university rooms, two co-design workshops, an iterative prototype, and a within-group study of agency, perceived fairness and comfort."
       },
       "short": "Collective Decision Making in Shared Spaces",
-      "shows": "Research through design on a question of fairness: who gets a say in a shared room, and how to give it without exposing anyone."
+      "shows": "Research through design on who gets a say in a shared room's settings, and how people can ask for a change without being singled out."
     },
     {
       "id": "18",
@@ -1243,7 +1243,7 @@
         {
           "section": "Worldbuilding",
           "src": "/images/projects/18-p01.jpg",
-          "caption": "Our midterm started from nuclear semiotics: warnings that must still work long after anyone can read them, the premise of the whole world."
+          "caption": "Our midterm, and the whole world, started from nuclear semiotics: warnings that must still work long after anyone can read them."
         },
         {
           "section": "Worldbuilding",
@@ -1253,12 +1253,12 @@
         {
           "section": "Worldbuilding",
           "src": "/images/projects/18-p03.jpg",
-          "caption": "We grounded the world in signals already present today, from repository disputes to gesture-controlled gloves, so the fiction stays tied to real debates."
+          "caption": "We based the world on signals that exist today, from repository disputes to gesture-controlled gloves, so the fiction stays close to real debates."
         },
         {
           "section": "Worldbuilding",
           "src": "/images/projects/18-p04.jpg",
-          "caption": "The science under the fiction: the builders marked danger in light we cannot see, and a glowing fungus became the warning we can read."
+          "caption": "The science behind the story: the builders marked danger in light humans cannot see, and a radiation-loving fungus that glows became the warning people can read."
         },
         {
           "section": "Persona",
@@ -1273,7 +1273,7 @@
         {
           "section": "Initial prototype",
           "src": "/images/projects/18-p07.jpg",
-          "caption": "Our initial prototype, built on the lab examples: a first glow detector and visor, and the open question of whether stated certainty gets over-trusted."
+          "caption": "Our initial prototype, built on the lab examples, with a first glow detector and visor. It left one question open: whether people trust a stated certainty too much."
         },
         {
           "section": "Junior, the rover",
@@ -1283,12 +1283,12 @@
         {
           "section": "Inputs",
           "src": "/images/projects/18-p09.jpg",
-          "caption": "The suit narrowed to a glove and a rover; each input gets one role, and the fixed rules never wait for the model."
+          "caption": "The suit narrowed to a glove and a rover. Each input has one role, and the fixed rules never wait for the model."
         },
         {
           "section": "Inputs",
           "src": "/images/projects/18-p11.jpg",
-          "caption": "The palm switch makes the squeeze a gate that says only “now”, with thresholds that ignore a brush and stop Junior on every switch."
+          "caption": "With the palm switch, a squeeze only means “now”. Its thresholds ignore a brush, and Junior stops on every switch."
         },
         {
           "section": "Inputs",
@@ -1303,7 +1303,7 @@
         {
           "section": "Marvin’s shift",
           "src": "/images/projects/18-p10.jpg",
-          "caption": "The second part: the 3D Junior, which runs the whole system, taking Marvin's shift from the first squeeze to the way home."
+          "caption": "The second part: the 3D Junior, which runs the whole system through Marvin's shift, from the first squeeze to the way home."
         },
         {
           "section": "Marvin’s shift",
@@ -1313,12 +1313,12 @@
         {
           "section": "Testing",
           "src": "/images/projects/18-p15.jpg",
-          "caption": "Glove tests with classmates and our logged response times measure how legible the inputs are, not yet what Marvin would experience."
+          "caption": "Glove tests with classmates and our logged response times measure how legible the inputs are. What Marvin would experience is still untested."
         },
         {
           "section": "What holds up",
           "src": "/images/projects/18-p16.jpg",
-          "caption": "What holds up, what each part runs, what comes next, and the question we end on: a confident Junior in a voice Marvin trusts."
+          "caption": "What holds up, what each part runs, what comes next, and our closing question about a confident Junior speaking in a voice Marvin trusts."
         },
         {
           "section": "Sources",
@@ -1355,7 +1355,7 @@
         "outcome": "Two working parts: an Arduino car that follows two hands and spoken commands, and a 3D Junior that runs the whole system with one hand.",
         "stack": "Arduino, Python, MediaPipe, Whisper, Gemma 3 4B (Ollama), XTTS v2, force-sensitive resistor"
       },
-      "shows": "Multimodal input designed as relations between channels, with fixed limits on what a language model may decide, prototyped on a physical car and in a 3D world.",
+      "shows": "Multimodal input where each channel has one role, with fixed limits on what a language model may decide, prototyped on a physical car and in a 3D world.",
       "cardImage": "/images/projects/18-card.jpg",
       "cardWebp": "/images/projects/18-card-800.webp",
       "homeCard": "/images/hero/card-18.webp",
@@ -2216,14 +2216,14 @@
       "id": "20",
       "tileMotion": "/images/projects/unobravo/motion-splash.mp4",
       "title": "Unobravo Redesign",
-      "description": "A research-led redesign of Unobravo's website and app that makes starting online therapy easier to understand, compare and trust.",
+      "description": "A redesign of Unobravo's website and app, based on interviews and user tests, that explains the service, matching, prices and privacy before the questionnaire and lets people compare therapists.",
       "line": "HCI course concept for an online therapy app, based on interviews and user tests",
-      "introText": "Unobravo connects people with therapists over video call. Its website tried to be a marketing page, a guide and an onboarding flow at once, and the app offered no explanation of the service at all. I redesigned both, from interviews to a tested Figma prototype. A concept redesign made for an HCI course; not affiliated with Unobravo.",
+      "introText": "Unobravo connects people with therapists over video call. Its website mixed marketing, a guide to the service and onboarding, and the app did not explain the service. I redesigned both, from interviews to a tested Figma prototype. It is a concept redesign for an HCI course and is not affiliated with Unobravo.",
       "gridImages": [],
-      "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It surfaced nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
+      "middleText": "The research combined interviews across three age groups, a competitor study of Serenis, expert reviews and think-aloud testing. It found nine usability issues: an overwhelming \"how it works\" page, calls to action that pushed people into the questionnaire before they understood the service, opaque therapist matching, scheduling that ignored stated preferences, a full test to repeat just to change therapist, no way to compare profiles, hidden pricing and privacy information, and an app whose navigation was buried in a sidebar.",
       "highlightImage": "/images/projects/unobravo/hero.jpg",
       "highlightAlt": "Three phones in a pink room between a lit lamp and an armchair: the welcome screen, a proposed therapist, and Home with the next appointment",
-      "conclusionText": "Over three iterations the design added a calmer home page, a real dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of the final version, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
+      "conclusionText": "Over three iterations the design added a home page where people can learn how the service works before they start, a dashboard with the next appointment and pricing, three therapist proposals with a \"why you match\" explanation, filters to compare profiles, and a way to change therapist by only updating preferences. In the summative test of version 2, all four participants completed every task with no errors, and the average SUS score rose from 75 on the original product to 91.25.",
       "imageSrc": "/images/projects/unobravo/hero.jpg",
       "url": "",
       "category": "Research and Design",
@@ -2257,15 +2257,15 @@
           }
         ],
         "context": {
-          "text": "Unobravo is a leading European online psychology service, founded in Italy in 2019, that matches people with licensed therapists over video call. Many potential users hesitate: they worry about privacy, doubt that online therapy can feel human, and don't understand how the matching works. The goal was to reduce that reluctance and make the service easy to understand and trust, across ages and levels of digital literacy.",
+          "text": "Unobravo is a leading European online psychology service, founded in Italy in 2019, that matches people with licensed therapists over video call. Many potential users hesitate: they worry about privacy, doubt that online therapy can feel human, and don't understand how the matching works. The goal was to make the service easy to understand and trust at any age and level of digital literacy, so that people hesitate less.",
           "goals": [
             {
               "title": "Transparency",
-              "text": "Explain data practices, pricing and the matching process clearly, so privacy concerns can be resolved rather than hidden in a footer."
+              "text": "Explain data practices, pricing and the matching process clearly, so people can settle their privacy concerns. In the original, privacy information was only in the footer."
             },
             {
               "title": "Personalization",
-              "text": "Adapt the journey to different needs and levels of readiness, from someone just exploring to someone ready to book."
+              "text": "Adapt the path through the service to different needs and levels of readiness, from someone just exploring to someone ready to book."
             }
           ]
         },
@@ -2273,7 +2273,7 @@
           {
             "meta": "Age × readiness to change",
             "title": "Segmentation",
-            "text": "Three age groups (25-34, 35-44, 45-55) crossed with the Stages of Change model. The focus segment: young adults in the Preparation stage."
+            "text": "Three age groups (25-34, 35-44, 45-55) crossed with the Stages of Change model. The focus segment was young adults in the Preparation stage."
           },
           {
             "meta": "8 interviews · 3 age groups",
@@ -2293,7 +2293,7 @@
           {
             "meta": "Blueprint · IA",
             "title": "Service blueprint and information architecture",
-            "text": "Mapped the current and proposed journeys for the website and app, then restructured the IA to separate explanation from conversion."
+            "text": "Mapped the current and proposed user paths through the website and app, then restructured the IA to keep explaining the service apart from starting the test."
           },
           {
             "meta": "Protagonist + 7 cast",
@@ -2318,7 +2318,7 @@
                 "People ask for help late, so the search happens under pressure",
                 "Too much choice blocks first-timers and anyone in distress",
                 "An introductory session is essential to check fit",
-                "Calm and warm, never clinical"
+                "A calm, warm tone that does not feel clinical"
               ]
             },
             {
@@ -2330,9 +2330,9 @@
                 "37, art teacher in Friuli. Long history of therapy, including online during COVID"
               ],
               "findings": [
-                "Therapy is valued, yet postponed until distress is unmanageable",
+                "People value therapy but put it off until distress is unmanageable",
                 "Trust comes from visible CVs, a clear approach and reviews",
-                "A questionnaire should help reflection, not feel like a test",
+                "A questionnaire should help people reflect, and it should not feel like a test",
                 "Prices must be clear and sustainable over time"
               ]
             },
@@ -2347,7 +2347,7 @@
               "findings": [
                 "Finding the right person takes trial and error",
                 "Seriousness and professionalism matter more than friendliness",
-                "Family and friends are the first gateway to help",
+                "People first turn to family and friends for help",
                 "Extra tools only if the therapist suggests them"
               ]
             }
@@ -2377,39 +2377,39 @@
           "quotesNote": "Translated from Italian.",
           "themes": [
             {
-              "title": "Help comes late, and in a hurry",
-              "text": "Almost everyone waits until things feel overwhelming, so the first visit happens under urgency and fatigue.",
+              "title": "People ask for help late",
+              "text": "Almost everyone waits until things feel overwhelming, so their first visit happens in a hurry, when they are already tired.",
               "design": "Emergency numbers before the first question, and a short guided path"
             },
             {
               "title": "Too much choice",
               "text": "Long therapist lists are impossible to judge without experience, and harder still when distressed.",
-              "design": "Three curated proposals with “why we suggest them”; browsing stays available"
+              "design": "Three proposals, each with “why we suggest them”, and the option to browse all profiles"
             },
             {
-              "title": "Fit over credentials",
+              "title": "Feeling listened to matters most",
               "text": "Feeling listened to matters more than age, gender or method, but people want to know the approach before they start.",
               "design": "Approach, experience and first slot on every card, plus a free introductory call"
             },
             {
-              "title": "Transparency builds trust",
+              "title": "People want to see how it works",
               "text": "CVs, clear prices, reviews and an honest explanation of how matching works.",
               "design": "Pricing on the home screen and a “why this match” note on each proposal"
             },
             {
-              "title": "Nothing should feel final",
-              "text": "Changing therapist or redoing the questionnaire without penalty lowers the fear of committing.",
+              "title": "People want to be able to change their choices",
+              "text": "People are less afraid to commit when they can change therapist or redo the questionnaire without penalty.",
               "design": "Change therapist without retaking the whole test"
             },
             {
-              "title": "Calm, not clinical",
-              "text": "Soft colours and rounded shapes; neither hospital-like nor a playful wellness app.",
+              "title": "A soft, calm look",
+              "text": "Soft colours and rounded shapes. People did not want a hospital look or a playful wellness app.",
               "design": "Cream backgrounds, rounded shapes and slow motion. The stronger colours came with the December 2026 refresh and have not been tested yet"
             }
           ]
         },
         "cast": {
-          "lead": "One protagonist and seven supporting personas, built from the interviews and spread across the three age segments and stages of change. Each is rated 1-5 on six traits, so the cast shows where the design has to stretch.",
+          "lead": "One protagonist and seven supporting personas, built from the interviews and spread across the three age segments and stages of change. Each is rated 1-5 on six traits, which shows the range of skills and needs the design has to work for.",
           "traits": [
             "Technical",
             "Domain",
@@ -2440,7 +2440,7 @@
               "summary": "Anxiety, panic attacks and poor sleep, mostly from work pressure. Friends in therapy encouraged him and he feels ready. He expects polished, personal apps and dislikes rigid, bureaucratic flows. He will invest time and money if the platform feels trustworthy and human.",
               "useCase": "On a Sunday morning Luca opens the app a friend recommended, filters for therapists who work on anxiety and stress, compares availability, takes the questionnaire and books a free introductory session for later that week.",
               "needs": [
-                "A clean, professional interface that still feels warm, not clinical",
+                "A clean, professional interface with a warm, non-clinical feel",
                 "Filters and recommendations tailored to anxiety and sleep",
                 "Booking with availability, cost and policies up front",
                 "Reassuring microcopy for a first-time therapy user"
@@ -2488,7 +2488,7 @@
               "job": "Freelance videographer, Florence",
               "scenario": "Unsure but interested",
               "photo": "/images/projects/unobravo/cast/alessandro.jpg",
-              "quote": "The hardest part isn’t talking, it’s believing that it’s safe to begin.",
+              "quote": "I want to know it is safe before I start.",
               "summary": "Digitally skilled but emotionally cautious. He opens the app, reads testimonials and closes it again. One bad first interaction could push him away for years.",
               "needs": [
                 "Signals that he can stop at any time",
@@ -2513,7 +2513,7 @@
               "job": "HR specialist, Rome",
               "scenario": "Picking up the thread",
               "photo": "/images/projects/unobravo/cast/sara.jpg",
-              "quote": "I’ve done the work before. What I’m looking for now is the right place to continue it.",
+              "quote": "I’ve been in therapy before. Now I want the right place to continue.",
               "summary": "Two past therapies, one good and one disappointing. She knows what she needs and leaves anything that feels generic or repetitive.",
               "needs": [
                 "Matching on approach and past experience",
@@ -2538,7 +2538,7 @@
               "job": "Marketing specialist, Berlin",
               "scenario": "Home without a place",
               "photo": "/images/projects/unobravo/cast/chiara.jpg",
-              "quote": "I’ve learned to live in another language, but I still need to feel understood in my own.",
+              "quote": "I live in another language, but I want therapy in Italian.",
               "summary": "Living abroad for six years, fluent in English and German but emotionally tied to Italian. Local therapy feels culturally distant.",
               "needs": [
                 "Native-language therapists",
@@ -2563,8 +2563,8 @@
               "job": "Maintenance supervisor, Veneto",
               "scenario": "Unfortunately skeptical",
               "photo": "/images/projects/unobravo/cast/marco.jpg",
-              "quote": "Trust is not built by promises, but by knowing who stands behind them.",
-              "summary": "Stress, irritability and loneliness he would not call psychological problems. He trusts credentials and institutions, not apps.",
+              "quote": "I want to know who is behind the service.",
+              "summary": "Stress, irritability and loneliness he would not call psychological problems. He trusts credentials and institutions more than apps.",
               "needs": [
                 "Visible credentials and a professional tone",
                 "Therapy framed as legitimate care",
@@ -2588,7 +2588,7 @@
               "job": "Part-time caretaker, southern Italy",
               "scenario": "Access without obstacles",
               "photo": "/images/projects/unobravo/cast/antonio.jpg",
-              "quote": "I don’t need something advanced. I need something I can rely on.",
+              "quote": "I need something simple that works every time.",
               "summary": "Ten years of chronic back pain and low mood. Limited mobility makes commuting hard, and complex interfaces frustrate him.",
               "needs": [
                 "Step-by-step guidance",
@@ -2613,8 +2613,8 @@
               "job": "Administrative employee",
               "scenario": "Before I fall apart",
               "photo": "/images/projects/unobravo/cast/paola.jpg",
-              "quote": "I don’t need the perfect solution. I need someone before I fall apart.",
-              "summary": "Recently divorced and in an unprecedented depressive episode. She cannot wait weeks or compare dozens of profiles; she needs someone now.",
+              "quote": "I need to talk to someone soon.",
+              "summary": "Recently divorced and in her first depressive episode. She cannot wait weeks or compare dozens of profiles. She needs someone now.",
               "needs": [
                 "A priority path with fast matching",
                 "Immediate human reassurance",
@@ -2693,15 +2693,15 @@
           "requirements": [
             {
               "id": "Req-1",
-              "title": "Build trust immediately, on several levels"
+              "title": "Show from the first screen why the service can be trusted"
             },
             {
               "id": "Req-2",
-              "title": "Let cognitive load scale with the person"
+              "title": "Let each person choose how much detail to see"
             },
             {
               "id": "Req-3",
-              "title": "Make personalisation meaningful, not decorative"
+              "title": "Personalise only where it helps the person"
             },
             {
               "id": "Req-4",
@@ -2709,27 +2709,27 @@
             },
             {
               "id": "Req-5",
-              "title": "Support different emotional entry points"
+              "title": "Work for people who arrive in different states of mind"
             },
             {
               "id": "Req-6",
-              "title": "Balance authority and warmth"
+              "title": "Look professional and feel warm"
             },
             {
               "id": "Req-7",
-              "title": "Treat accessibility as emotional as well as physical"
+              "title": "Plan accessibility for emotional and physical needs"
             },
             {
               "id": "Req-8",
-              "title": "Support urgency without chaos"
+              "title": "Give a fast route to people who need help now"
             },
             {
               "id": "Req-9",
-              "title": "Respect cultural and linguistic continuity"
+              "title": "Offer therapy in the person’s own language and culture"
             },
             {
               "id": "Req-10",
-              "title": "Mediate, never test"
+              "title": "Make the questionnaire help people reflect"
             }
           ],
           "photoNote": "The personas are fictional and their portraits were generated with AI."
@@ -2782,7 +2782,7 @@
             "title": "Pricing and privacy are hard to find",
             "impact": 4,
             "persistence": 3,
-            "evidence": "Users searched the wrong sections and misremembered prices; privacy lived only in the footer."
+            "evidence": "Users searched the wrong sections and misremembered prices. Privacy information was only in the footer."
           },
           {
             "id": "I08",
@@ -2800,13 +2800,13 @@
           }
         ],
         "urgency": {
-          "lead": "Every issue is plotted by impact and persistence (1-5). The upper-right corner is where the redesign had to start. Switch versions to see how the problems shrank after the first iteration.",
+          "lead": "Every issue is plotted by impact and persistence (1-5). The redesign started with the issues in the upper-right corner. Switch versions to see how the problems shrank after the first iteration.",
           "versions": [
             {
               "key": "original",
               "label": "Original product",
               "count": 9,
-              "note": "Four critical issues cluster in the top-right corner: the product fails early and keeps failing.",
+              "note": "Four critical issues sit in the top-right corner, with high impact and persistence.",
               "issues": [
                 {
                   "id": "I01",
@@ -2855,7 +2855,7 @@
                   "title": "Pricing and privacy are hard to find",
                   "impact": 4,
                   "persistence": 3,
-                  "evidence": "Users searched the wrong sections and misremembered prices; privacy lived only in the footer."
+                  "evidence": "Users searched the wrong sections and misremembered prices. Privacy information was only in the footer."
                 },
                 {
                   "id": "I08",
@@ -2923,8 +2923,8 @@
           {
             "id": "R01",
             "addresses": "I01, I02",
-            "title": "Separate explaining from converting",
-            "text": "A non-transactional “Scopri Unobravo” path explains the service, matching, costs and privacy before anyone is asked to start the test."
+            "title": "Explain the service before the test",
+            "text": "A “Scopri Unobravo” path explains the service, matching, costs and privacy before anyone is asked to start the test."
           },
           {
             "id": "R02",
@@ -2941,7 +2941,7 @@
           {
             "id": "R04",
             "addresses": "I04, I05",
-            "title": "Decouple preferences from matching",
+            "title": "Change preferences without a new test",
             "text": "Change schedule or preferences without retaking the full questionnaire."
           }
         ],
@@ -2975,7 +2975,7 @@
           {
             "src": "/images/projects/unobravo/flow-01-onboarding.jpg",
             "alt": "Five onboarding screens: a welcome screen with three therapist portraits and the line “It’s good that you’re here”; a choice between the full and the short matching questionnaire; the full questionnaire’s three sections; a privacy screen with two required consent boxes and one optional; and the two paths again, with a link to browse profiles instead.",
-            "caption": "01 · Onboarding and discovery: from first contact to an informed choice of path",
+            "caption": "01 · Onboarding and discovery: from the welcome screen to choosing a questionnaire or browsing profiles",
             "strings": [
               [
                 "È un bene che tu sia qui",
@@ -3068,7 +3068,7 @@
           {
             "src": "/images/projects/unobravo/flow-04-booking.jpg",
             "alt": "Five booking screens: three proposed therapists in a carousel, each with first slot, languages, experience and price; why this therapist was proposed, based on the questionnaire answers; a calendar to book the introductory session; the booking confirmation; and the payment summary with card, PayPal or Apple Pay.",
-            "caption": "04 · Proposals and booking: three explained proposals, free times under the calendar, clear payment",
+            "caption": "04 · Proposals and booking: three proposals with the reason for each, free times under the calendar, a payment summary",
             "strings": [
               [
                 "Le tue proposte",
@@ -3635,7 +3635,7 @@
           "colourMeta": "Base colours, and the tokens that use them"
         },
         "results": {
-          "text": "Four participants completed every task on version 2, working alone while recording their screen, with no errors. Scores also became more consistent as the design matured (variance fell from 58.33 to 29.69). Participants singled out the “why this therapist” explanation as what made the matching feel trustworthy. This test came before the visual refresh of December 2026.",
+          "text": "Four participants completed every task on version 2, working alone while recording their screen, with no errors. Scores were also closer together in later rounds (variance fell from 58.33 to 29.69). Participants singled out the “why this therapist” explanation as what made the matching feel trustworthy. This test came before the visual refresh of December 2026.",
           "sus": [
             {
               "label": "Original product",
@@ -3678,7 +3678,7 @@
           ]
         },
         "reflection": [
-          "The biggest change was structural, not visual: separating “understand the service” from “start the test” fixed three critical issues at once. For a mental-health service, trust comes from transparency: showing how matching works, what it costs and what happens to your data.",
+          "The biggest change was to the structure. Separating “understand the service” from “start the test” fixed three critical issues at once. For a mental-health service, trust depends on showing how matching works, what it costs and what happens to your data.",
           "The final version adds what a real product would need next: crisis support and health-data consent in the questionnaire, empty and error states, and the online session itself. The samples were small (three to four people per round), so the next step would be a larger test across all age segments."
         ],
         "views": {
@@ -3706,7 +3706,7 @@
               "key": "welcome",
               "label": "Welcome",
               "issues": "I01, I02",
-              "before": "The first screen: a decorative landscape, a language picker and two buttons, with no idea yet of what the service is.",
+              "before": "The first screen: a decorative landscape, a language picker and two buttons, and nothing yet about what the service is.",
               "after": "One welcome that shows the therapists and offers two clear paths: learn how it works, or start."
             },
             {
@@ -3735,7 +3735,7 @@
               "label": "Home",
               "issues": "I09",
               "before": "Navigation hidden in a sidebar and a list of generic next steps.",
-              "after": "The next appointment comes first, a short practice is suggested, and a floating tab bar reaches everything."
+              "after": "The next appointment comes first, a short practice is suggested, and a floating tab bar links every section."
             },
             {
               "key": "change",
@@ -3785,7 +3785,7 @@
         "outcome": "In the last test, on version 2 and before the visual refresh, the SUS score was 91.25, against 75 for the original app. All four participants completed every task.",
         "stack": "Figma, prototyping, SUS"
       },
-      "shows": "Trust through transparency: research, three iterations and a measured gain in usability.",
+      "shows": "How explaining matching, prices and privacy can build trust in an online therapy service: research, three iterations and a measured gain in usability.",
       "cardImage": "/images/projects/20-card-v12.jpg",
       "rank": 1,
       "accentHC": "#712316",
@@ -3794,7 +3794,7 @@
         {
           "choice": "Separate explaining the service from starting the test, instead of tidying the existing “How it works” page.",
           "why": "No tested user could explain how Unobravo works, and the calls to action dropped people into the questionnaire when they expected an explanation.",
-          "result": "One structural change fixed three critical issues at once; in the final test every participant understood the service in about a minute and a half."
+          "result": "One change to the structure fixed three critical issues at once. In the final test, every participant understood the service in about a minute and a half."
         },
         {
           "choice": "Always offer three therapists, each with a “why we chose this therapist for you” explanation.",
@@ -3816,9 +3816,9 @@
     {
       "id": "23",
       "title": "de Voertaal",
-      "description": "A free Dutch course for work, with lessons from zero to C1, that teaches each grammar rule before its exercises and draws sentences as blocks coloured by grammar.",
+      "description": "A free Dutch course for work, with lessons from zero to C1. Each grammar rule comes before its exercises, and sentences are drawn as blocks coloured by grammar.",
       "line": "Dutch course web app, zero to C1, where words are blocks coloured by grammar",
-      "introText": "de Voertaal is a free Dutch course in the browser, with lessons from zero to C1, for working in a Dutch-speaking company. I made it for myself in December 2026. There is no account: progress is saved on the device, the app can be installed on a phone, and the lessons open offline.",
+      "introText": "de Voertaal is a free Dutch course in the browser, with lessons from zero to C1, for working in a Dutch-speaking company. I made it for myself in December 2026. There is no account, and progress is saved on the device, the app can be installed on a phone, and the lessons open offline.",
       "screens": [
         {
           "src": "/images/projects/23-s1.jpg",
@@ -3863,19 +3863,19 @@
       "context": "Self-started project",
       "collaborators": [],
       "summary": {
-        "brief": "I wanted working Dutch, enough to be hired by a Dutch company, from a course that explains the grammar before it asks for it.",
+        "brief": "I wanted to learn Dutch for work, enough to be hired by a Dutch company, with each grammar rule explained before its exercises.",
         "role": "Solo, with Claude Code, an AI coding agent",
-        "method": "I set what the course had to be: each grammar rule before its exercises, Dutch for work, and clips from Dutch TV, film and memes instead of a mascot. Claude Code wrote the code and drafted the lessons under my direction.",
+        "method": "I set the requirements: each grammar rule comes before its exercises, the Dutch is for work, and the course has clips from Dutch TV, film and memes, with no mascot. Claude Code wrote the code and drafted the lessons from my instructions.",
         "outcome": "A public web app with lessons from A1 to C1. It has not been tested with users yet.",
         "stack": "TypeScript, React, Vite, Netlify"
       },
       "short": "Voertaal",
-      "shows": "How the grammar of a sentence can be the visual system of an app, from the word list to the course map.",
+      "shows": "How one colour code for grammar can run through a whole app, from the word list to the course map.",
       "rank": 3,
       "decisions": [
         {
           "choice": "Let colour mark the grammar.",
-          "why": "The sentence is the visual system of the app, so yellow is a verb in a rule, in the word list and in a game.",
+          "why": "The app's graphics are built from sentences, so yellow is a verb in a rule, in the word list and in a game.",
           "result": "The course map is drawn from the units' own sentences, one row of blocks for each."
         },
         {
@@ -3893,11 +3893,11 @@
     {
       "id": "21",
       "title": "Words of Gender",
-      "description": "A digital archive of women authors that follows how writers across five centuries wrote about the same gendered concepts.",
+      "description": "A digital archive of women authors from five centuries, tagged to show how they wrote about the same gendered concepts.",
       "line": "Online archive of women writers, tagged by themes such as beauty and marriage",
-      "introText": "Words of Gender is the prototype of an archive of women authors. Taking its lead from Vera Gheno's Parole d'altro genere (Rizzoli, 2023), it asks how different authors, in different historical and cultural contexts, have written about the same concepts tied to gender: beauty, grace, strength, independence, marriage, maternity.",
-      "middleText": "Excerpts from nine women authors spanning five centuries (1558 to 1958), in Italian, French and English, are encoded in TEI XML and linked to VIAF, Wikidata and WorldCat. The 2023 encoding tagged 172 passages with 27 concepts; in 2026 I reviewed every untagged occurrence of a concept word in context, tagged the 128 that are instances of the concept, kept them apart from the encoders' own tags, and recorded why the other 59 are not.",
-      "conclusionText": "The 2026 version turns the prototype into a reading edition: a reading view where up to four concepts are highlighted at once, never by color alone, with working English translations of all 127 French and Italian passages and the TEI of any passage on request; an author-by-concept matrix that opens every passage on a concept side by side; the concepts on a proportional time axis; a search across the texts and translations; and a timeline of first editions with each author's life and portrait from Wikidata.",
+      "introText": "Words of Gender is the prototype of an archive of women authors. Starting from Vera Gheno's Parole d'altro genere (Rizzoli, 2023), it asks how authors in different historical and cultural contexts wrote about the same concepts tied to gender: beauty, grace, strength, independence, marriage, maternity.",
+      "middleText": "Excerpts from nine women authors spanning five centuries (1558 to 1958), in Italian, French and English, are encoded in TEI XML and linked to VIAF, Wikidata and WorldCat. The 2023 encoding tagged 172 passages with 27 concepts. In 2026 I reviewed every untagged occurrence of a concept word in context, tagged the 128 that are instances of the concept and kept them apart from the encoders' own tags. For the other 59, I recorded why they are not instances of the concept.",
+      "conclusionText": "In 2026 I turned the prototype into a reading edition. In the reading view, up to four concepts can be highlighted at once, never by color alone, with working English translations of all 127 French and Italian passages and the TEI of any passage on request. In an author-by-concept matrix, all passages on one concept open side by side. The site also has the concepts on a proportional time axis, a search across the texts and translations, and a timeline of first editions with each author's life and portrait from Wikidata.",
       "gridImages": [
         {
           "src": "/images/projects/21-g1-v3.jpg",
@@ -3934,16 +3934,16 @@
         "Lucia Bertoldini",
         "Chiara Parravicini"
       ],
-      "reworkNote": "Words of Gender began as a group project with Nicole Liggeri, Lucia Bertoldini and Chiara Parravicini for Digital Text in the Humanities. I reworked it independently in 2026; the version shown here is that rework.",
+      "reworkNote": "Words of Gender began as a group project with Nicole Liggeri, Lucia Bertoldini and Chiara Parravicini for Digital Text in the Humanities. I reworked it on my own in 2026, and this page shows that version.",
       "accent": "#9c2f55",
       "summary": {
         "brief": "Women authors are under-represented in the literary canon and in course readings.",
         "role": "In a team of four: the TEI encoding of Claude Cahun’s L’Androgyne and Simone de Beauvoir’s Mémoires d’une jeune fille rangée, and work on the website; the 2026 rework on my own.",
         "method": "TEI XML excerpts linked to VIAF, Wikidata and WorldCat; 300 passages tagged with 27 concepts, 128 of them in a 2026 review of every occurrence.",
-        "outcome": "A reading edition of nine authors from 1558 to 1958 that follows each concept across texts.",
+        "outcome": "A reading edition of nine authors from 1558 to 1958, in which each concept can be followed across the texts.",
         "stack": "TEI, Python, JavaScript, Wikidata"
       },
-      "shows": "Following a theme across five centuries, with every editorial choice kept visible.",
+      "shows": "Following gendered concepts through five centuries of texts, with every tagging choice recorded on the site.",
       "cardImage": "/images/projects/21-card-v5.jpg",
       "rank": 9,
       "accentHC": "#70223d",
@@ -3956,7 +3956,7 @@
         },
         {
           "choice": "Highlight up to four concepts at once, never by colour alone.",
-          "why": "Colour alone fails readers who cannot tell the colours apart.",
+          "why": "Some readers cannot tell the colours apart.",
           "result": "Concepts can be compared within a passage without relying on colour vision."
         },
         {

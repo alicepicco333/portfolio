@@ -101,7 +101,7 @@ export function Interviews({ data }) {
 
       {themes.length > 0 && (
         <div className="flex flex-col gap-4">
-          <SubHead meta="Across all eight interviews">What we heard, and what it changed</SubHead>
+          <SubHead meta="Across all eight interviews">Themes and the design changes they led to</SubHead>
           <ol className="grid gap-x-6 gap-y-6 tablet:grid-cols-2 laptop:grid-cols-3">
             {themes.map((t, i) => (
               <li key={t.title} className="flex flex-col gap-2">
@@ -414,7 +414,7 @@ function CastChart({ members, traits, notes, clusters }) {
 
 const ROLE_GROUPS = [
   { role: "Primary", title: "Primary supporting cast", meta: "Close to the target, with a sharper need" },
-  { role: "Secondary", title: "Secondary cast", meta: "Further from the target; they test the edges" },
+  { role: "Secondary", title: "Secondary cast", meta: "Further from the target, to test the design at its limits" },
   { role: "Edge case", title: "Edge case", meta: "Acute crisis: the design must not get in the way" },
 ];
 
@@ -448,7 +448,7 @@ export function Cast({ data }) {
 
       {requirements.length > 0 && (
         <div className="flex flex-col gap-4">
-          <SubHead meta="From the cast card">Requirements the cast adds up to</SubHead>
+          <SubHead meta="From the cast card">Requirements from the whole cast</SubHead>
           <ol className="grid gap-x-6 tablet:grid-cols-2">
             {requirements.map((r) => (
               <li key={r.id} className="grid grid-cols-[64px_1fr] gap-2 py-1.5 text-[16px]">
