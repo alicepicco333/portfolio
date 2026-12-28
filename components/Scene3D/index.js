@@ -594,6 +594,10 @@ const paint = (el, n) => {
   el.dataset.wall = rgb;
   el.style.setProperty("--sc-bg", rgb);
   if (page) page.style.setProperty("--bone", rgb);
+  // the area past the page edge (the bounce when scrolling) and the phone's browser bar take the same light;
+  // the homepage puts them back when it closes
+  document.documentElement.style.backgroundColor = `rgb(${rgb})`;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#" + rgb.split(" ").map((v) => (+v).toString(16).padStart(2, "0")).join(""));
   const dark = String(isDark(n));
   el.dataset.dark = dark;
   if (page) page.dataset.dark = dark;

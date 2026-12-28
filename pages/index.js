@@ -285,6 +285,16 @@ const Objects = ({ projects, about }) => {
   useIsomorphicLayoutEffect(() => {
     if (view) document.documentElement.dataset.view = view;
   }, [view]);
+  // the 3D room tints the page edge and the browser bar with the light of the hour; leaving the homepage
+  // gives them back their theme colour
+  useEffect(
+    () => () => {
+      const h = document.documentElement;
+      h.style.removeProperty("background-color");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", h.dataset.theme === "dark" ? "#0E0E10" : "#D5D6DB");
+    },
+    []
+  );
   useEffect(
     () => () => {
       delete document.documentElement.dataset.view;
