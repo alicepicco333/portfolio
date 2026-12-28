@@ -280,4 +280,7 @@ html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 .sc-labels li.is-under:hover, .sc-labels li.is-under:focus-within, .sc-labels li.is-under:has(.is-on) { opacity: 1; }
 /* a label that has to make room goes on two lines before it moves (Scene3D Labels) */
 .sc-labels li.is-wrap .sc-w { display: block; }
+/* a label beside its thing (the poster over the name) lines up with the thing's edge, on two lines */
+.sc-labels li[data-side="left"], .sc-labels li[data-side="left"] a { text-align: right; }
+.sc-labels li[data-side] .sc-w { display: block; }
 .ob-live .sc-labels li { transition: opacity 200ms; }

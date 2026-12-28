@@ -97,14 +97,14 @@ const Wall = ({ live, hot, api }) => {
 const EVERY = [
   { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
   { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
-  { id: "11", p: [-4.55, 0.1], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
+  { id: "11", p: [-4.0, 1.0], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
   { id: "23", p: [0, 1.32], r: 0, s: PHONE_S, foot: [0.08, 1.28], B: VoertaalPhone },
   { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
   { id: "20", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: UnobravoPhone },
   { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
-  // the print hangs on the wall by the switch; its name is anchored just behind the wall, so where the two names meet the
-  // switch's, which is nearer, keeps its place
-  { id: "12", p: [-5.35, -3.47], r: 0, s: 1, foot: [-0.9, -0.2], up: 0, fixed: true, wrap: true, B: MemePrint },
+  // the poster is taped over the end of the name, high on the wall; under it are the letters, so its name stands to its
+  // left (side), level with its top and below the tape, clear of the letters and the dot of the i
+  { id: "12", p: [4.74, -3.47], r: 0, s: 1, foot: [-1.3, 0.03], up: 3.74, fixed: true, side: "left", B: MemePrint },
   { id: "18", p: [2.66, 1.8], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
 ];
 
@@ -431,8 +431,11 @@ const Labels = ({ api, live }) => {
       const o = off.current[id] || (off.current[id] = { to: 0, now: 0, two: false });
       const shape = (two) => {
         const [w, h] = (two ? twos : sizes).current[id] || [el.offsetWidth, el.offsetHeight];
+        // a label at the side of its thing ends where the thing starts
+        const at = el.dataset.side === "left" ? p.x - w / 2 : p.x;
         // kept whole on the screen (the open one is kept so where its thing is)
-        return { two, w, h, x: p.hot ? p.x : Math.max(w / 2 + GAP, Math.min(size.width - w / 2 - GAP, p.x)), lift: Math.min(0, floor - (p.y + h)) };
+        const x = p.hot && !el.dataset.side ? at : Math.max(w / 2 + GAP, Math.min(size.width - w / 2 - GAP, at));
+        return { two, w, h, x, lift: Math.min(0, floor - (p.y + h)) };
       };
       const one = shape(false);
       let s = one;
@@ -667,10 +670,11 @@ const Light = ({ api, live, stage }) => {
   );
 };
 
-// a name that may wrap breaks before its last word, so it goes on two lines as "The Meme / Ontology"
+// a name that may wrap breaks before its last word, so it goes on two lines as "The Meme / Ontology"; a name at the side
+// of its thing always does, so it stays narrow
 const Title = ({ t, name }) => {
   const cut = name.lastIndexOf(" ");
-  if (!t.wrap || cut < 0) return name;
+  if (!(t.wrap || t.side) || cut < 0) return name;
   return (
     <>
       {name.slice(0, cut)} <span className="sc-w">{name.slice(cut + 1)}</span>
@@ -862,6 +866,7 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
           <li
             key={t.id}
             data-wrap={t.wrap ? "1" : undefined}
+            data-side={t.side}
             ref={(el) => {
               api.current.labels[t.id] = el;
             }}

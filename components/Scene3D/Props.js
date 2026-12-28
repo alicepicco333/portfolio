@@ -43,230 +43,8 @@ export const faceGeo = (shape, w, h) => {
   return geo;
 };
 
-// Teigetje & Woelrat: a thick scarf folded on itself, with the woven label that closes their site sewn on it
-const YARN = ["#1a1aff", "#0e0e10", "#4b4fd6", "#8c8cff"];
-export const Knit = ({ live, hot }) => {
-  const lab = useRef();
-  const invalidate = useThree((s) => s.invalidate);
-  const knit = useMemo(() => {
-    // one repeat of the stitches, in stripes of their colours
-    const [x, t] = canvasTex(512, 1024);
-    const sw = 32;
-    const sh = 22;
-    for (let r = 0; r * sh < 1024; r++) {
-      const y = r * sh;
-      const band = [0, 0, 0, 0, 2, 3, 3, 2, 0, 0, 1, 1][Math.floor((r / 47) * 12) % 12];
-      x.fillStyle = "#07071a";
-      x.fillRect(0, y, 512, sh);
-      for (let c = 0; c * sw < 512; c++) {
-        x.fillStyle = YARN[band];
-        [-1, 1].forEach((k) => {
-          x.beginPath();
-          x.ellipse(c * sw + sw / 2 + k * 7, y + sh / 2, 6.4, 15, k * 0.5, 0, Math.PI * 2);
-          x.fill();
-        });
-        x.strokeStyle = "rgba(255,255,255,0.14)";
-        x.lineWidth = 2;
-        [-1, 1].forEach((k) => {
-          x.beginPath();
-          x.moveTo(c * sw + sw / 2 + k * 3, y + sh + 1);
-          x.lineTo(c * sw + sw / 2 + k * 11, y - 1);
-          x.stroke();
-        });
-      }
-    }
-    t.wrapS = THREE.RepeatWrapping;
-    t.wrapT = THREE.RepeatWrapping;
-    return t;
-  }, []);
-  const [lx, label] = useMemo(() => canvasTex(720, 410), []);
-  useEffect(() => {
-    // the label's EB Garamond is a self-hosted subset of just these letters (@font-face in _document.js)
-    let live = true;
-    const paint = () => {
-      lx.fillStyle = "#0b0b0c";
-      lx.fillRect(0, 0, 720, 410);
-      lx.fillStyle = "rgba(255,255,255,0.05)";
-      for (let y = 0; y < 410; y += 6) lx.fillRect(0, y, 720, 2); // the weave
-      lx.strokeStyle = "#fff";
-      lx.lineWidth = 9;
-      lx.strokeRect(36, 36, 648, 338);
-      lx.fillStyle = "#0b0b0c";
-      lx.fillRect(330, 20, 60, 34);
-      lx.fillStyle = "#fff";
-      lx.save();
-      lx.translate(342, 8);
-      lx.scale(0.3, 0.3);
-      lx.fill(new Path2D(TULIP), "evenodd");
-      lx.restore();
-      lx.textAlign = "center";
-      lx.font = '500 78px "EB Garamond", Georgia, serif';
-      ["Knitted Art", "Teigetje & Woelrat®", "Amsterdam"].forEach((t, i) => lx.fillText(t, 360, 146 + i * 92, 610));
-      label.needsUpdate = true;
-      invalidate();
-    };
-    document.fonts.load('500 78px "EB Garamond"', "Knit").then(() => live && paint(), () => {});
-    paint();
-    return () => {
-      live = false;
-    };
-  }, [lx, label, invalidate]);
-  // one long strip of thick knit, folded back and forth on itself: five layers, so two fat folds face you, and the first end
-  // comes out underneath with its fringe on the table
-  const [cloth, fringe, sewn] = useMemo(() => {
-    const W = 2.4;
-    const T = 0.25; // how thick the knit is
-    const STEP = 0.262; // from one layer to the next
-    const R = STEP / 2;
-    const y = (n) => T / 2 + 0.01 + n * STEP;
-    // the strip seen from the side: z to the right (towards you), y up. The lower fold comes a little further forward
-    const q = new THREE.Path();
-    const LOW = 0.95;
-    const HIGH = 0.79;
-    const turn = (z, n, front) => q.lineTo(z, y(n)).absarc(z, y(n) + R, R, -Math.PI / 2, Math.PI / 2, !front);
-    q.moveTo(1.14, y(0));
-    turn(-0.86, 0, false);
-    turn(LOW, 1, true);
-    turn(-0.93, 2, false);
-    turn(HIGH, 3, true);
-    q.lineTo(-0.82, y(4));
-    const L = q.getLength();
-    const N = 260;
-    const pts = q.getSpacedPoints(N);
-    // the strip cut across: a long shape with round edges
-    const ring = [];
-    const h = T / 2;
-    const A = 30;
-    const C = 7;
-    for (let i = 0; i <= C; i++) ring.push([-1, -Math.cos((i / C) * (Math.PI / 2)) * 1, Math.sin((i / C) * (Math.PI / 2))]);
-    for (let i = 1; i < A; i++) ring.push([-1 + (2 * i) / A, 0, 1]);
-    for (let i = 0; i <= C * 2; i++) ring.push([1, Math.sin((i / (C * 2)) * Math.PI), Math.cos((i / (C * 2)) * Math.PI)]);
-    for (let i = 1; i < A; i++) ring.push([1 - (2 * i) / A, 0, -1]);
-    for (let i = 0; i <= C; i++) ring.push([-1, -Math.sin((i / C) * (Math.PI / 2)), -Math.cos((i / C) * (Math.PI / 2))]);
-    const M = ring.length;
-    // the stitches run on round the edges: u follows the outline of the cut, and the outline holds a whole number
-    // of repeats, so the stitches meet where it closes
-    const per = [0];
-    const at = ([a, round, side]) => [a * (W / 2 - h) + round * h, side * h];
-    for (let j = 1; j < M; j++) {
-      const [x0, y0] = at(ring[j - 1]);
-      const [x1, y1] = at(ring[j]);
-      per.push(per[j - 1] + Math.hypot(x1 - x0, y1 - y0));
-    }
-    const P = per[M - 1] + Math.hypot(at(ring[M - 1])[0] - at(ring[0])[0], at(ring[M - 1])[1] - at(ring[0])[1]);
-    const reps = Math.round((P / W) * 2.2);
-    const pos = new Float32Array((N + 1) * M * 3);
-    const uv = new Float32Array((N + 1) * M * 2);
-    // where two layers touch, the wool is in shadow: each edge is light along its middle and darker towards the
-    // layers above and below it, so the folds read as separate thick rolls from the side
-    const col = new Float32Array((N + 1) * M * 3);
-    const idx = [];
-    // no two layers lie quite alike: each is a little off to one side
-    const aside = (k) => Math.sin(k * 15.5 + 1.2) * 0.075 + Math.sin(k * 41) * 0.014;
-    for (let i = 0; i <= N; i++) {
-      const k = i / N;
-      const p0 = pts[Math.max(0, i - 1)];
-      const p1 = pts[Math.min(N, i + 1)];
-      const l = Math.hypot(p1.x - p0.x, p1.y - p0.y) || 1;
-      const nz = -(p1.y - p0.y) / l;
-      const ny = (p1.x - p0.x) / l;
-      const end = Math.min(1, Math.min(k, 1 - k) / 0.01);
-      const t = Math.sqrt(1 - (1 - end) ** 2) * (1 + Math.sin(k * 31) * 0.04);
-      const half = W / 2 - h + Math.sin(k * 17) * 0.02;
-      for (let j = 0; j < M; j++) {
-        const [a, round, side] = ring[j];
-        const x = a * half + round * h + aside(k);
-        // the wool gives: soft waves, fuller in the middle than at the edges
-        const give = (Math.sin(x * 3.1 + k * 40) * 0.009 + Math.sin(x * 7.3 - k * 27) * 0.006) * (pts[i].y > 0.16 ? 1 : 0.4);
-        const full = 1 + 0.1 * (1 - a * a);
-        const off = side * h * t * full + give;
-        const o = (i * M + j) * 3;
-        pos[o] = x;
-        pos[o + 1] = Math.max(0.004, pts[i].y + ny * off);
-        pos[o + 2] = pts[i].x + nz * off;
-        uv[(i * M + j) * 2] = (per[j] / P) * reps;
-        const crease = round !== 0 ? 1 - 0.5 * Math.abs(side) ** 2.2 : 0.9;
-        col[o] = crease;
-        col[o + 1] = crease;
-        col[o + 2] = crease;
-        uv[(i * M + j) * 2 + 1] = 0.2 - (k * L) / 3.1;
-        if (i < N && j < M - 1) {
-          const c = i * M + j;
-          idx.push(c, c + 1, c + M, c + 1, c + M + 1, c + M);
-        }
-      }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    // the fringe: tufts of yarn knotted into the end, lying on the table
-    const first = pts[0];
-    const list = [];
-    const F = 24;
-    const rnd = (i) => Math.abs(Math.sin(i * 78.233 + 1.7) * 43758.5453) % 1;
-    const YARNS = ["#1a1aff", "#1a1aff", "#8c8cff", "#0e0e10"].map((c) => new THREE.Color(c));
-    for (let i = 0; i < F; i++) {
-      const x = -W / 2 + 0.07 + (i / (F - 1)) * (W - 0.14) + aside(0);
-      const c = YARNS[Math.floor(rnd(i) * 4)];
-      const put = (m) => {
-        const n = m.attributes.position.count;
-        const col = new Float32Array(n * 3);
-        for (let v = 0; v < n; v++) col.set([c.r, c.g, c.b], v * 3);
-        m.setAttribute("color", new THREE.BufferAttribute(col, 3));
-        list.push(m.toNonIndexed());
-      };
-      put(new THREE.SphereGeometry(0.046, 8, 6).scale(1, 1, 1.2).translate(x, first.y - 0.01, first.x + 0.02));
-      for (let j = 0; j < 3; j++) {
-        const a = rnd(i * 3 + j + 40) - 0.5;
-        const len = 0.36 + rnd(i * 3 + j) * 0.07;
-        const dx = (j - 1) * 0.03 + a * 0.05;
-        const way = [[0, -0.01, 0.02], [dx * 0.5, -0.035, 0.1], [dx * 1.1, -0.1, 0.2], [dx * 1.7 + a * 0.04, -0.118, len + 0.02]].map(([u, v, w]) => new THREE.Vector3(x + u, first.y + v, first.x + w));
-        put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(way), 7, 0.018, 5));
-      }
-    }
-    const f = mergeGeometries(list);
-    const r = R + h + 0.012;
-    return [g, f, { y: y(3) + R + r * 0.8, z: HIGH + r * 0.62 }];
-  }, []);
-  useFrame((_, dt) => {
-    // pointed at, the label lifts off the folds along its sewn edge
-    lab.current.rotation.x = ease(lab.current.rotation.x, hot && live ? -0.85 : -0.4, dt, 6);
-  });
-  return (
-    <>
-      {/* the pointer finds the scarf by its box: its 45,000 stitched triangles are only drawn */}
-      <mesh geometry={cloth} castShadow receiveShadow raycast={() => null}>
-        <meshStandardMaterial map={knit} bumpMap={knit} bumpScale={2} roughness={1} vertexColors />
-      </mesh>
-      <Hit s={[2.57, 1.34, 2.44]} p={[0.02, 0.67, 0.01]} />
-      <mesh geometry={fringe} castShadow raycast={() => null}>
-        <meshStandardMaterial vertexColors roughness={1} />
-      </mesh>
-      <group ref={lab} position={[-0.04, sewn.y, sewn.z]} scale={0.74}>
-        <mesh position={[0, -0.41, 0.012]} castShadow>
-          <boxGeometry args={[1.5, 0.855, 0.02]} />
-          <meshStandardMaterial color="#0b0b0c" roughness={0.9} />
-        </mesh>
-        <mesh position={[0, -0.41, 0.0235]}>
-          <planeGeometry args={[1.5, 0.855]} />
-          <meshStandardMaterial map={label} roughness={0.85} />
-        </mesh>
-        {[-0.66, -0.4, -0.13, 0.13, 0.4, 0.66].map((x) => (
-          <mesh key={x} position={[x, -0.015, 0.03]}>
-            <boxGeometry args={[0.1, 0.022, 0.012]} />
-            <meshBasicMaterial color="#f4f4f7" />
-          </mesh>
-        ))}
-      </group>
-    </>
-  );
-};
-
-const TULIP =
-  "M60 154C92 154 112 130 111 94C110 66 106 44 99 24C93 36 86 44 77 49C73 36 68 22 60 8C52 22 47 36 43 49C34 44 27 36 21 24C14 44 10 66 9 94C8 130 28 154 60 154ZM63 140C70 118 74 84 76 55C85 84 81 118 63 140ZM57 140C50 118 46 84 44 55C35 84 39 118 57 140Z";
+// Teigetje & Woelrat: the knitted scarf has its own file
+export { Knit } from "./Knit";
 
 // The three phones on the table, each with a recording of its app in use, the app's own press states and screen changes
 // included. The clips play while the room is awake and one round longer (Pace), or while the phone is pointed at, and stop
@@ -544,14 +322,15 @@ export const Switch = ({ live, hot, api }) => {
   );
 };
 
-// The Meme Ontology: Doge, printed from Know Your Meme (design/objects/meme_print.py) and taped to the wall next to the
-// switch. Three strips of black gaffer tape, the tape of gigs and projector set-ups, hold it; the fourth corner has come
-// loose and curls off the wall, further when pointed at. It hangs just in front of the name painted on the wall (its place
-// is in index.js), so the paint never shows through, and low enough that the tape stays clear of the black letters.
-const PRINT_W = 1.35;
-const PRINT_H = PRINT_W / Math.SQRT2; // A-paper
-const PRINT_Y = 0.66;
-const LOOSE = 0.45; // how far in from the loose corner the paper has left the wall
+// The Meme Ontology: a poster of the meme graph (design/objects/meme_poster.py) taped over the end of the name painted on
+// the wall, the way posters go up over lettering. Three strips of black gaffer tape, the tape of gigs and projector
+// set-ups, hold it; the fourth corner has come loose and curls off the wall, further when pointed at, and shows the
+// letter under it. It hangs just in front of the paint (its place is in index.js), so the letters never show through, and
+// its shade falls on them.
+const PRINT_W = 1.9;
+const PRINT_H = (PRINT_W * 9) / 16; // low enough to stay clear of the menu on short screens
+const PRINT_Y = 3.15; // its lower edge over about the top quarter of the letters, the c's opening left open
+const LOOSE = 0.5; // how far in from the loose corner the paper has left the wall
 const TAPE = [
   [-1, 1, 0.5],
   [1, 1, -0.44],
@@ -575,42 +354,60 @@ const curl = (geo, flat, k) => {
   geo.computeVertexNormals();
 };
 export const MemePrint = ({ live, hot }) => {
-  const print = useTex("/images/objects/meme-print.webp");
+  const print = useTex("/images/objects/meme-poster.webp");
   const roll = useRef(0);
   const invalidate = useThree((s) => s.invalidate);
   const [paper, flat, tape, tapeTex, under] = useMemo(() => {
-    const g = new THREE.PlaneGeometry(PRINT_W, PRINT_H, 24, 17);
+    const g = new THREE.PlaneGeometry(PRINT_W, PRINT_H, 24, 14);
     const p = g.attributes.position;
     // held at three corners, the sheet stands a little off the wall in the middle
     for (let i = 0; i < p.count; i++) p.setZ(i, 0.008 * (1 - (p.getX(i) / (PRINT_W / 2)) ** 2) * (1 - (p.getY(i) / (PRINT_H / 2)) ** 2));
     const f = Float32Array.from(p.array);
     curl(g, f, 0.9);
-    // gaffer tape, torn by hand at both ends, a little crooked: matte black cloth with its threads just showing
-    const [x, t] = canvasTex(128, 40);
+    // gaffer tape, torn by hand at both ends, a little crooked: matte black cloth. The tear is ragged, with a loose fibre
+    // at each end, and the cloth has a faint grain; a fixed seed, so it tears the same way every time
+    const [x, t] = canvasTex(256, 80);
+    let seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     x.fillStyle = "#232327";
     x.beginPath();
-    x.moveTo(6, 0);
-    for (let y = 0; y <= 40; y += 5) x.lineTo(y % 10 ? 2 : 8, y);
-    for (let y = 40; y >= 0; y -= 5) x.lineTo(y % 10 ? 126 : 120, y);
+    x.moveTo(8 + rnd() * 12, 0);
+    for (let y = 4 + rnd() * 2; y < 80; y += 4 + rnd() * 2) x.lineTo(8 + rnd() * 12, y);
+    x.lineTo(8 + rnd() * 12, 80);
+    x.lineTo(236 + rnd() * 12, 80);
+    for (let y = 76 - rnd() * 2; y > 0; y -= 4 + rnd() * 2) x.lineTo(236 + rnd() * 12, y);
+    x.lineTo(236 + rnd() * 12, 0);
+    x.closePath();
     x.fill();
-    x.clip();
-    x.fillStyle = "rgba(255,255,255,0.05)";
-    for (let i = 1; i < 128; i += 3) x.fillRect(i, 0, 1, 40);
-    for (let j = 1; j < 40; j += 3) x.fillRect(0, j, 128, 1);
+    x.strokeStyle = "#232327";
+    x.lineWidth = 2.6;
+    x.lineCap = "round";
+    [[16, 26, -1], [240, 55, 1]].forEach(([fx, fy, d]) => {
+      x.beginPath();
+      x.moveTo(fx, fy);
+      x.quadraticCurveTo(fx + d * 9, fy + 5, fx + d * 17, fy + 2);
+      x.stroke();
+    });
+    const cloth = x.getImageData(0, 0, 256, 80);
+    for (let i = 0; i < cloth.data.length; i += 4) {
+      const n = (rnd() - 0.5) * 12;
+      for (let c = 0; c < 3; c++) cloth.data[i + c] = Math.max(0, Math.min(255, cloth.data[i + c] + n));
+    }
+    x.putImageData(cloth, 0, 0);
     const strips = TAPE.map(([sx, sy, a], i) =>
-      new THREE.PlaneGeometry(0.38 + i * 0.03, 0.12)
+      new THREE.PlaneGeometry(0.42 + i * 0.03, 0.13)
         .rotateZ(a)
-        .translate(sx * (PRINT_W / 2 - 0.045), sy * (PRINT_H / 2 - 0.035), 0.004)
+        .translate(sx * (PRINT_W / 2 - 0.05), sy * (PRINT_H / 2 - 0.04), 0.004)
     );
-    // the shadow the sheet leaves on the wall where it lies close to it, deeper under the loose corner, which stands off
-    // the wall (the sheet casts none of its own: a cast shadow drew a line where the wall meets the floor)
-    const [c, u] = canvasTex(64, 48);
-    const img = c.createImageData(64, 48);
+    // the shadow the sheet leaves on the wall and the letters where it lies close to them, deeper under the loose corner,
+    // which stands off the wall (the sheet casts none of its own: a cast shadow drew a line where the wall meets the floor)
+    const [c, u] = canvasTex(64, 36);
+    const img = c.createImageData(64, 36);
     const edge = (v, n, m) => Math.min(1, Math.max(0, Math.min(v, n - 1 - v) / m));
-    for (let j = 0; j < 48; j++)
+    for (let j = 0; j < 36; j++)
       for (let i = 0; i < 64; i++) {
-        const a = edge(i, 64, 7) * edge(j, 48, 7);
-        const near = Math.max(0, 1 - Math.hypot(i - 52, j - 37) / 12) ** 2;
+        const a = edge(i, 64, 6) * edge(j, 36, 6);
+        const near = Math.max(0, 1 - Math.hypot(i - 53, j - 27) / 10) ** 2;
         img.data[(j * 64 + i) * 4 + 3] = Math.round(255 * Math.min(1, 0.66 * a * a * (3 - 2 * a) + 0.5 * near));
       }
     c.putImageData(img, 0, 0);
@@ -627,8 +424,9 @@ export const MemePrint = ({ live, hot }) => {
     }
   });
   return (
-    <group position={[0, PRINT_Y, 0]} rotation={[0, 0, -0.035]}>
-      <mesh position={[0.02, -0.03, -0.008]} raycast={() => null}>
+    <group position={[0, PRINT_Y, 0]} rotation={[0, 0, -0.03]}>
+      {/* drawn after the painted letters (also transparent), so its shade lies on them */}
+      <mesh position={[0.02, -0.03, -0.008]} renderOrder={1} raycast={() => null}>
         <planeGeometry args={[PRINT_W + 0.2, PRINT_H + 0.2]} />
         <meshBasicMaterial map={under} color="#0e0e10" transparent opacity={0.45} depthWrite={false} toneMapped={false} />
       </mesh>
@@ -776,6 +574,9 @@ const NAME = "alice picco";
 const EM = 2.62;
 const GAP = -0.045;
 const NIGHTBLUE = new THREE.Color("#8c8cff");
+// the last letters, the "co" the meme poster is taped over (MemePrint, placed in index.js), are held by it: they do not
+// lean away from the pointer, so they never slide out from under the tape
+const HELD = 2;
 const makeLetters = () => {
   const P = 360;
   const font = `600 ${P}px "Inter Tight", sans-serif`;
@@ -815,7 +616,8 @@ export const Name = ({ api, live }) => {
       const b = Math.max(0, Math.min(1, (t.current - i * 0.07) / 0.8));
       const rise = (1 - (1 - b) ** 4 - 1) * 4;
       const dx = m.userData.x * set.k * 0.15 - pointer.x;
-      const near = live ? Math.max(0, 1 - Math.abs(dx) / 0.28) * Math.max(0, Math.min(1, pointer.y * 1.6)) : 0;
+      const held = i >= g.current.children.length - HELD;
+      const near = live && !held ? Math.max(0, 1 - Math.abs(dx) / 0.28) * Math.max(0, Math.min(1, pointer.y * 1.6)) : 0;
       m.position.y = ease(m.position.y, (live ? rise : 0) + near * 0.16, live ? dt : 1, 10);
       m.rotation.z = ease(m.rotation.z, -Math.sign(dx) * near * 0.13, live ? dt : 1, 8);
       const ink = nameAt(api.current.nightNow);
