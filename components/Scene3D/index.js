@@ -92,29 +92,38 @@ const Wall = ({ live, hot, api }) => {
   );
 };
 
-// One scale for the whole table, 1 unit = 10 cm, about true for what fits in two hands: the rover (20 cm here) and the
-// folded scarf (16 x 20 cm). It bends two ways. What you read and press is bigger: the phones (15 cm, 2.3 high) by half
-// again, so their screens stay legible, the switch plate by a fifth, so it is easy to hit. What is bigger than that shrinks
-// the more the bigger it is: the bronze plaque (45 cm) to about 0.4, the poster (an A2 print) to about 0.3, the projection
-// screen (a real one is about 2 m wide, here 23 cm) to about 0.12. At true size each would hide the name and the things
-// behind it, so these are not to be scaled back up to a common ratio. s brings each thing to that. The weight crosses the
-// middle: the screen and the poster at the back on the right, the scarf and the rover in front on the left; the bronze
-// stands on the right in front, beside the screen, not under it, with free floor before it. The plate's three lines of
-// name need the floor below it free, so nothing tall stands at the back on the left.
+// One scale for the whole table, 1 unit = 10 cm, about true for what fits in two hands: the rover (22 cm here) and the
+// folded scarf (15 x 19 cm). It bends two ways. What you read and press is bigger: the phones (15 cm, 2.3 high) by half
+// again, so their screens stay legible; the switch plate only a little, as it hangs over a letter of the name and may
+// hide no more than the top of it. What is bigger than that shrinks the more the bigger it is: the bronze plaque
+// (45 cm) to about 0.4, the poster (an A2 print) to about 0.3, the projection screen (a real one is about 2 m wide,
+// here 18 cm) to about 0.1. At true size each would hide the name and the things behind it, so these are not to be
+// scaled back up to a common ratio. s brings each thing to that.
+// The table mirrors around the page's centre line: the two standing phones side by side on it, Voertaal lying in front.
+// Each side has one thing on the wall, one tall and one low, at the height and depth of its pair across the line: the
+// plate and the poster high on the wall (y lifts the plate to the poster's height), the plate over the "c" of alice as
+// the poster is over the "co" of picco: it hides the top of the c only, clear of the l and of the dot of the i, and its
+// name runs to its right on two lines, above the letters and short of the dot of the other i. The screen and the bronze
+// at the back, the rover and the scarf in front. The screen, the strongest colour, stands on the left, across from the
+// bronze and the poster; Unobravo's dark red stands right of the middle, so each quarter of the picture carries about
+// as much as the one across from it. Within a pair the sizes lean towards each other (the screen a little under its
+// scale and the bronze a little over it, the rover a little over and the scarf a little under), so the two of a pair
+// stand about as high and as wide as each other. Angles, not places, keep it from looking like a shelf: the two phones
+// lean the same way, as if one hand put them down, the rover's nose points at them, the bronze faces the room.
 // The line shown with the name is the project's own (portfolio.json, "line"); live coding opens a page of its own, so it
 // carries its line here
 const EVERY = [
-  { id: "14", p: [3.12, -2.6], r: -0.2, s: 0.7, foot: [0, 0.45], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
-  { id: "22", p: [-4.3, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
-  { id: "11", p: [-2.5, 1.26], r: 0.2, s: 0.66, foot: [0.45, 1.25], B: Knit },
-  { id: "23", p: [-0.1, 1.55], r: 0.45, s: PHONE_S, foot: [-0.6, 1.28], B: VoertaalPhone },
-  { id: "17", p: [0.75, -1.15], r: -0.08, s: PHONE_S, foot: [0.26, 0.3], B: HaltePhone },
-  { id: "20", p: [-1.0, -1.15], r: 0.08, s: PHONE_S, foot: [0.1, 0.2], B: UnobravoPhone },
-  { id: "0", p: [4.2, 0.85], r: -0.45, s: 0.72, foot: [0, 0.6], B: Bronze },
+  { id: "14", p: [-3.5, -2.65], r: 0.2, s: 0.55, foot: [0.45, 0.3], wrap: true, B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
+  { id: "22", p: [-2.9, -3.5], r: 0, s: 0.55, foot: [0.77, 0], y: 2.1, up: 3.8, fixed: true, side: "right", B: Switch },
+  { id: "11", p: [3.0, 1.15], r: -0.2, s: 0.62, foot: [-0.4, 1.2], B: Knit },
+  { id: "23", p: [0, 1.68], r: 0.2, s: PHONE_S, foot: [-0.55, 1.28], B: VoertaalPhone },
+  { id: "17", p: [-0.875, -1.62], r: 0.14, s: PHONE_S, foot: [0.02, 0.25], B: HaltePhone },
+  { id: "20", p: [0.875, -1.62], r: 0.02, s: PHONE_S, foot: [0.2, 0.25], wrap: true, B: UnobravoPhone },
+  { id: "0", p: [3.5, -2.65], r: 0, s: 0.82, foot: [0, 0.8], up: 0.07, B: Bronze },
   // the poster is taped over the end of the name, high on the wall; under it are the letters, so its name stands to its
   // left (side), level with its top and below the tape, clear of the letters and the dot of the i
   { id: "12", p: [4.74, -3.47], r: 0, s: 1, foot: [-1.3, 0.03], up: 3.74, fixed: true, side: "left", B: MemePrint },
-  { id: "18", p: [-4.46, 0.45], r: 0, s: 0.6, foot: [0, 0.95], B: Car },
+  { id: "18", p: [-3.1, 1.5], r: -0.35, s: 0.65, foot: [0, 1.0], B: Car },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -255,7 +264,8 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       if (b >= 0.55 && sq.current === 0) sq.current = 1;
     } else {
       o.visible = true;
-      o.position.set(ease(ox, x, dt, k), ease(o.position.y, lift.current + (hot && live && !t.fixed && !lift.current ? 0.07 : 0), dt, k), ease(o.position.z, z, dt, k));
+      // y hangs a thing on the wall higher than it is built
+      o.position.set(ease(ox, x, dt, k), ease(o.position.y, (t.y || 0) + lift.current + (hot && live && !t.fixed && !lift.current ? 0.07 : 0), dt, k), ease(o.position.z, z, dt, k));
     }
     vel.current = ease(vel.current, lift.current ? (o.position.x - ox) / Math.max(dt, 0.004) : 0, dt, 8);
     tilt.current.rotation.z = live ? Math.max(-0.35, Math.min(0.35, -vel.current * 0.035)) : 0;
@@ -372,10 +382,12 @@ const Labels = ({ api, live }) => {
   const sizes = useRef({});
   // the sizes on two lines, of the labels that may wrap
   const twos = useRef({});
+  // and open: kept apart, or a label that wraps would come back from being open with its open size as its closed one
+  const opens = useRef({});
   const off = useRef({});
   useEffect(() => {
     const keep = (el) => {
-      (el.classList.contains("is-wrap") ? twos : sizes).current[el.dataset.id] = [el.offsetWidth, el.offsetHeight];
+      (el.querySelector("a.is-on") ? opens : el.classList.contains("is-wrap") ? twos : sizes).current[el.dataset.id] = [el.offsetWidth, el.offsetHeight];
     };
     const ro = new ResizeObserver((all) => {
       all.forEach((e) => keep(e.target));
@@ -410,7 +422,9 @@ const Labels = ({ api, live }) => {
   }, [api, invalidate]);
   useFrame((_, dt) => {
     const pos = api.current.lpos;
-    const ids = Object.keys(pos).sort((a, b) => (pos[b].hot ? 1 : 0) - (pos[a].hot ? 1 : 0) || pos[a].d - pos[b].d);
+    // the open label first, then nearest first; a label that can take two lines gives way to the ones that cannot
+    const wraps = (id) => (api.current.labels[id] && api.current.labels[id].dataset.wrap ? 1 : 0);
+    const ids = Object.keys(pos).sort((a, b) => (pos[b].hot ? 1 : 0) - (pos[a].hot ? 1 : 0) || wraps(a) - wraps(b) || pos[a].d - pos[b].d);
     const taken = [];
     const GAP = 6;
     // a closed label keeps the page's side margin, as the logo and the clock do (--pad: clamp(16px, 2.2vw, 32px))
@@ -450,9 +464,9 @@ const Labels = ({ api, live }) => {
       const p = pos[id];
       const o = off.current[id] || (off.current[id] = { to: 0, now: 0, two: false });
       const shape = (two) => {
-        const [w, h] = (two ? twos : sizes).current[id] || [el.offsetWidth, el.offsetHeight];
-        // a label at the side of its thing ends where the thing starts
-        const at = el.dataset.side === "left" ? p.x - w / 2 : p.x;
+        const [w, h] = (p.hot && opens.current[id]) || (two ? twos : sizes).current[id] || [el.offsetWidth, el.offsetHeight];
+        // a label at the side of its thing ends where the thing starts (left), or starts where it ends (right)
+        const at = el.dataset.side === "left" ? p.x - w / 2 : el.dataset.side === "right" ? p.x + w / 2 : p.x;
         // kept whole on the screen (the open one is kept so where its thing is)
         const x = p.hot && !el.dataset.side ? at : Math.max(w / 2 + EDGE, Math.min(size.width - w / 2 - EDGE, at));
         return { two, w, h, x, lift: Math.min(0, floor - (p.y + h)) };
@@ -465,14 +479,16 @@ const Labels = ({ api, live }) => {
         const two = el.dataset.wrap && twos.current[id] ? shape(true) : null;
         // its own place under the thing first, on one line, then on two (and on two it may slide a little sideways); then
         // down, away from the name above the table; up only a little. The place it already has comes before the steps, so
-        // a label does not flicker between two equally good places. Anywhere but its own place on one line, it must also
-        // keep off the nearer things.
-        const ok = ([q, dy]) => p.y + dy + q.h <= floor && free(q.x, p.y + dy, q.w, q.h) && ((q === one && dy === one.lift) || clear(id, q.x, p.y + dy, q.w, q.h));
+        // a label does not flicker between two equally good places. Anywhere but its own place (on one line or on two, as
+        // a box round a lying thing is far bigger than the thing), it must also keep off the nearer things.
+        const ok = ([q, dy]) =>
+          p.y + dy + q.h <= floor && free(q.x, p.y + dy, q.w, q.h) && ((q === one && dy === one.lift) || (q === two && dy === two.lift) || clear(id, q.x, p.y + dy, q.w, q.h));
         const home = [one, one.lift];
         const fit = ok(home)
           ? home
           : [
-              ...(two ? [0, -4, 4, -8, 8, -12, 12, -16, 16, -24, 24, -32, 32].map((d) => [{ ...two, x: Math.max(two.w / 2 + EDGE, Math.min(size.width - two.w / 2 - EDGE, two.x + d)) }, two.lift]) : []),
+              ...(two ? [[two, two.lift]] : []),
+              ...(two ? [-4, 4, -8, 8, -12, 12, -16, 16, -24, 24, -32, 32].map((d) => [{ ...two, x: Math.max(two.w / 2 + EDGE, Math.min(size.width - two.w / 2 - EDGE, two.x + d)) }, two.lift]) : []),
               [o.two && two ? two : one, o.to],
               [one, one.lift + step],
               [one, one.lift + 2 * step],
@@ -724,7 +740,7 @@ const SHUT = { transition: "none" };
 
 const Title = ({ t, name }) => {
   const cut = name.lastIndexOf(" ");
-  if (!(t.wrap || t.side) || cut < 0) return name;
+  if (!(t.wrap || t.side === "left") || cut < 0) return name;
   return (
     <>
       {name.slice(0, cut)} <span className="sc-w">{name.slice(cut + 1)}</span>

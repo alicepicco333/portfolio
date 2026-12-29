@@ -134,7 +134,9 @@
 .sc-turn button:active, .ob-switch button:active, .sc-reset:active { transform: translateY(2px); }
 .sc-turn, .sc-reset, .ob-switch button:not([aria-pressed="true"]) { color: rgb(var(--ink)); }
 
-.sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
+/* "in progress" runs on after the name, on its last line, in every label: the plate's two-line name has no room for a third */
+.sc-labels em { display: inline; white-space: nowrap; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
+.sc-labels em::before { content: " "; font-family: "Inter Tight", sans-serif; }
 .sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }
 
 /* ——— brutalist pass: one size of small text, very large type, no boxes ——— */
@@ -282,5 +284,6 @@ html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 .sc-labels li.is-wrap .sc-w { display: block; }
 /* a label beside its thing (the poster over the name) lines up with the thing's edge, on two lines */
 .sc-labels li[data-side="left"], .sc-labels li[data-side="left"] a { text-align: right; }
+.sc-labels li[data-side="right"], .sc-labels li[data-side="right"] a { text-align: left; }
 .sc-labels li[data-side] .sc-w { display: block; }
 .ob-live .sc-labels li { transition: opacity 200ms; }
