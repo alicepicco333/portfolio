@@ -28,7 +28,7 @@ const Bronze = ({ live, hot }) => {
     <>
       <mesh position={[0, 0.15, 0]} castShadow receiveShadow>
         <boxGeometry args={[1.25, 0.3, 0.8]} />
-        <meshStandardMaterial color="#1a1aff" roughness={0.6} />
+        <meshStandardMaterial color="#3a3b40" roughness={0.8} />
       </mesh>
       <group ref={g} position={[0, 0.3 + h / 2, 0]} rotation={[0, -0.25, 0]}>
         <mesh castShadow raycast={() => null}>
@@ -92,20 +92,29 @@ const Wall = ({ live, hot, api }) => {
   );
 };
 
-// One scale for the whole table (a phone is 2.3 high): s brings each thing to it. The line shown with the name is
-// the project's own (portfolio.json, "line"); live coding opens a page of its own, so it carries its line here
+// One scale for the whole table, 1 unit = 10 cm, about true for what fits in two hands: the rover (20 cm here) and the
+// folded scarf (16 x 20 cm). It bends two ways. What you read and press is bigger: the phones (15 cm, 2.3 high) by half
+// again, so their screens stay legible, the switch plate by a fifth, so it is easy to hit. What is bigger than that shrinks
+// the more the bigger it is: the bronze plaque (45 cm) to about 0.4, the poster (an A2 print) to about 0.3, the projection
+// screen (a real one is about 2 m wide, here 23 cm) to about 0.12. At true size each would hide the name and the things
+// behind it, so these are not to be scaled back up to a common ratio. s brings each thing to that. The weight crosses the
+// middle: the screen and the poster at the back on the right, the scarf and the rover in front on the left; the bronze
+// stands on the right in front, beside the screen, not under it, with free floor before it. The plate's three lines of
+// name need the floor below it free, so nothing tall stands at the back on the left.
+// The line shown with the name is the project's own (portfolio.json, "line"); live coding opens a page of its own, so it
+// carries its line here
 const EVERY = [
-  { id: "14", p: [3.2, -2.5], r: -0.16, s: 0.6, foot: [0, 0.05], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
-  { id: "22", p: [-3.4, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
-  { id: "11", p: [-4.0, 1.0], r: 0.26, s: 0.56, foot: [0, 1.0], B: Knit },
-  { id: "23", p: [0, 1.32], r: 0, s: PHONE_S, foot: [0.08, 1.28], B: VoertaalPhone },
-  { id: "17", p: [1.02, -1.15], r: -0.08, s: PHONE_S, foot: [0.2, 0.3], B: HaltePhone },
-  { id: "20", p: [-0.86, -1.15], r: 0.08, s: PHONE_S, foot: [-0.24, 0.3], B: UnobravoPhone },
-  { id: "0", p: [4.75, -0.6], r: -0.25, s: 0.8, foot: [0, 0.6], B: Bronze },
+  { id: "14", p: [3.12, -2.6], r: -0.2, s: 0.7, foot: [0, 0.45], B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
+  { id: "22", p: [-4.3, -3.5], r: 0, s: 0.62, foot: [0, 0], up: 0.5, fixed: true, B: Switch },
+  { id: "11", p: [-2.5, 1.26], r: 0.2, s: 0.66, foot: [0.45, 1.25], B: Knit },
+  { id: "23", p: [-0.1, 1.55], r: 0.45, s: PHONE_S, foot: [-0.6, 1.28], B: VoertaalPhone },
+  { id: "17", p: [0.75, -1.15], r: -0.08, s: PHONE_S, foot: [0.26, 0.3], B: HaltePhone },
+  { id: "20", p: [-1.0, -1.15], r: 0.08, s: PHONE_S, foot: [0.1, 0.2], B: UnobravoPhone },
+  { id: "0", p: [4.2, 0.85], r: -0.45, s: 0.72, foot: [0, 0.6], B: Bronze },
   // the poster is taped over the end of the name, high on the wall; under it are the letters, so its name stands to its
   // left (side), level with its top and below the tape, clear of the letters and the dot of the i
   { id: "12", p: [4.74, -3.47], r: 0, s: 1, foot: [-1.3, 0.03], up: 3.74, fixed: true, side: "left", B: MemePrint },
-  { id: "18", p: [2.66, 1.8], r: 0, s: 0.8, foot: [0, 1.2], B: Car },
+  { id: "18", p: [-4.46, 0.45], r: 0, s: 0.6, foot: [0, 0.95], B: Car },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -326,9 +335,18 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       onPointerDown={down}
       onPointerOver={(e) => {
         e.stopPropagation();
+        // what is under the pointer in the scene, for a label the pointer leaves (see the labels below)
+        api.current.over = t.id;
         if (!api.current.dragging) setHot(t.id);
       }}
-      onPointerOut={() => setHot((h) => (h === t.id ? null : h))}
+      onPointerOut={() => {
+        if (api.current.over === t.id) api.current.over = null;
+        // the name stays open a moment after the pointer leaves the thing, so it can cross the floor to the name and
+        // click it; it closes only if by then the pointer is on neither (another thing takes over at once, as before)
+        setTimeout(() => {
+          if (api.current.onLabel !== t.id && api.current.over !== t.id) setHot((h) => (h === t.id ? null : h));
+        }, 200);
+      }}
     >
       <group ref={tilt}>
         <group scale={t.s}>
@@ -395,6 +413,8 @@ const Labels = ({ api, live }) => {
     const ids = Object.keys(pos).sort((a, b) => (pos[b].hot ? 1 : 0) - (pos[a].hot ? 1 : 0) || pos[a].d - pos[b].d);
     const taken = [];
     const GAP = 6;
+    // a closed label keeps the page's side margin, as the logo and the clock do (--pad: clamp(16px, 2.2vw, 32px))
+    const EDGE = Math.min(32, Math.max(16, size.width * 0.022));
     const free = (x, y, w, h) => taken.every((r) => Math.abs(x - r.x) >= (w + r.w) / 2 + GAP || y + h + GAP <= r.y || y >= r.y + r.h + GAP);
     // where a thing is on the screen, worked out only when a label needs it, once a frame
     const fills = (q) => {
@@ -434,7 +454,7 @@ const Labels = ({ api, live }) => {
         // a label at the side of its thing ends where the thing starts
         const at = el.dataset.side === "left" ? p.x - w / 2 : p.x;
         // kept whole on the screen (the open one is kept so where its thing is)
-        const x = p.hot && !el.dataset.side ? at : Math.max(w / 2 + GAP, Math.min(size.width - w / 2 - GAP, at));
+        const x = p.hot && !el.dataset.side ? at : Math.max(w / 2 + EDGE, Math.min(size.width - w / 2 - EDGE, at));
         return { two, w, h, x, lift: Math.min(0, floor - (p.y + h)) };
       };
       const one = shape(false);
@@ -452,7 +472,7 @@ const Labels = ({ api, live }) => {
         const fit = ok(home)
           ? home
           : [
-              ...(two ? [0, -4, 4, -8, 8, -12, 12, -16, 16, -24, 24, -32, 32].map((d) => [{ ...two, x: Math.max(two.w / 2 + GAP, Math.min(size.width - two.w / 2 - GAP, two.x + d)) }, two.lift]) : []),
+              ...(two ? [0, -4, 4, -8, 8, -12, 12, -16, 16, -24, 24, -32, 32].map((d) => [{ ...two, x: Math.max(two.w / 2 + EDGE, Math.min(size.width - two.w / 2 - EDGE, two.x + d)) }, two.lift]) : []),
               [o.two && two ? two : one, o.to],
               [one, one.lift + step],
               [one, one.lift + 2 * step],
@@ -467,10 +487,22 @@ const Labels = ({ api, live }) => {
         }
         if (!under) taken.push({ x: s.x, y: p.y + o.to, w: s.w, h: s.h });
       } else o.to = one.lift;
+      // where the closed label sits
+      if (!p.hot) [o.rest, o.h, o.h1] = [o.to, s.h, one.h];
       o.two = s.two;
       o.now = live ? ease(o.now, o.to, dt, 10) : o.to;
       if (Math.abs(o.now - o.to) > 0.5) moving = true;
       else o.now = o.to;
+      // a label opened under the pointer moves to its open place (up off the bottom strip, or back to its own place), so
+      // its name reaches back over where the closed label was: the label does not slide out from under the pointer and close
+      const mine = p.hot && api.current.onLabel === id && o.rest !== undefined;
+      const reach = mine ? `${Math.max(0, o.rest + o.h - o.h1 - o.now).toFixed(0)}px ${Math.max(0, o.now - 3 - o.rest).toFixed(0)}px` : "0px 0px";
+      if (el.dataset.reach !== reach) {
+        el.dataset.reach = reach;
+        const [down, up] = reach.split(" ");
+        el.style.setProperty("--reach", down);
+        el.style.setProperty("--reach-up", up);
+      }
       const at = `translate(${s.x.toFixed(1)}px, ${(p.y + o.now).toFixed(1)}px) translate(-50%, 0)`;
       if (el.dataset.at !== at) {
         el.dataset.at = at;
@@ -672,6 +704,24 @@ const Light = ({ api, live, stage }) => {
 
 // a name that may wrap breaks before its last word, so it goes on two lines as "The Meme / Ontology"; a name at the side
 // of its thing always does, so it stays narrow
+// An open label holds the pointer only on its name: the line under it lets the pointer through to the scene, so it never
+// stands between the pointer and the thing behind it, and moving off the name hands the pointer to that thing. The name
+// reaches over the open label's padding (6px 12px 8px in objects.css), so a pointer at the edge of the closed label is
+// still on the name once it opens, and the label does not flicker; it also reaches over where the closed label was, if the
+// open one moved (--reach and --reach-up, set by the labels below). None of these boxes animate: under reduced motion the
+// page gives every property a 0.01ms transition, which holds the old box for a frame, and a pointer at the edge would
+// land on the old one and close the label
+const HEAD = { display: "block", transition: "none" };
+const HEAD_ON = {
+  display: "block",
+  pointerEvents: "auto",
+  margin: "calc(-6px - var(--reach-up, 0px)) -12px calc(-4px - var(--reach, 0px))",
+  padding: "calc(6px + var(--reach-up, 0px)) 12px calc(4px + var(--reach, 0px))",
+  transition: "none",
+};
+const THROUGH = { pointerEvents: "none", transition: "none" };
+const SHUT = { transition: "none" };
+
 const Title = ({ t, name }) => {
   const cut = name.lastIndexOf(" ");
   if (!(t.wrap || t.side) || cut < 0) return name;
@@ -745,6 +795,8 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
         delete page.dataset.dark;
         page.style.removeProperty("--bone");
       }
+      // forget the painted colour, so a remount (React's double start in development) paints the wall again
+      delete el.dataset.wall;
       window.removeEventListener("scroll", read);
     };
   }, []);
@@ -882,11 +934,21 @@ const Scene3D = ({ projects, live, short, dark, onFail }) => {
               onKeyDown={(e) => key(e, t.id)}
               onFocus={() => setHot(t.id)}
               onBlur={() => setHot(null)}
-              onMouseEnter={() => setHot(t.id)}
-              onMouseLeave={() => setHot(null)}
+              onMouseEnter={() => {
+                api.current.onLabel = t.id;
+                setHot(t.id);
+              }}
+              // off the name, the pointer belongs to whatever thing is under it, if any
+              onMouseLeave={() => {
+                if (api.current.onLabel === t.id) api.current.onLabel = null;
+                setHot(api.current.over ?? null);
+              }}
+              style={hot === t.id ? THROUGH : SHUT}
             >
-              <Title t={t} name={t.name || short(projects.find((p) => p.id === t.id))} />
-              {projects.find((p) => p.id === t.id).category === "Work in Progress" && <em>in progress</em>}
+              <span style={hot === t.id ? HEAD_ON : HEAD}>
+                <Title t={t} name={t.name || short(projects.find((p) => p.id === t.id))} />
+                {projects.find((p) => p.id === t.id).category === "Work in Progress" && <em>in progress</em>}
+              </span>
               <small>{t.line || projects.find((p) => p.id === t.id).line}</small>
             </a>
           </li>

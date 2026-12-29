@@ -226,7 +226,7 @@
    no name placeholder, so nothing jumps when the list arrives */
 html[data-view="list"] .ob-page main { padding-top: 72px; }
 html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
-.sc-stage { height: 100svh; min-height: 640px; }
+.sc-stage { height: 100svh; min-height: 560px; }
 .ob-page[data-dark="true"] { --bone: 14 14 16; --ink: 236 237 240; --paper: 28 28 33; --olive: 150 150 255; --graphite: 170 170 180; color-scheme: dark; }
 .ob-page[data-dark="false"] { --bone: 213 214 219; --ink: 14 14 16; --paper: 236 237 240; --olive: 26 26 255; color-scheme: light; }
 .ob-page .sc-labels .is-on { background: #1a1aff; color: #fff; }

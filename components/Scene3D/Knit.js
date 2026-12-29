@@ -32,19 +32,21 @@ const smooth = (a, b, x) => {
 };
 
 // The yarn, all in one place: change these to re-dye the scarf, its stripes and its fringe together. Each colour is
-// spun from three fibres of a slightly different shade and hue (see the chart), so no stitch is a flat colour
+// spun from three fibres of a slightly different shade and hue (see the chart), so no stitch is a flat colour. They are
+// Teigetje & Woelrat's own knitwear colours, taken from their photographs: the soft lime of their rib turtlenecks, the
+// black of their rib top (a charcoal), and a brick between their brick cloak and trousers
 const YARN_COLOURS = {
-  blue: "#1a1aff",
-  charcoal: "#232326",
-  violet: "#4b4fd6",
-  lilac: "#8c8cff",
+  lime: "#9cb13a",
+  charcoal: "#24282a",
+  brick: "#84362a",
 };
-const YARN = [YARN_COLOURS.blue, YARN_COLOURS.charcoal, YARN_COLOURS.violet, YARN_COLOURS.lilac];
-// the stripes, in twelfths of a repeat along the scarf, by their place in YARN
-const BAND = [0, 0, 0, 0, 2, 3, 3, 2, 0, 0, 1, 1];
+const YARN = [YARN_COLOURS.lime, YARN_COLOURS.charcoal, YARN_COLOURS.brick];
+// the stripes, in 24ths of a repeat along the scarf, by their place in YARN: a lime ground, crossed by two black
+// stripes with a narrower brick one between them
+const BAND = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 1, 1, 1, 0];
 const REPEAT = 2.43;
-// where in the repeat the first end starts: in a blue band, the colour of its fringe; and the lilac band lies on the
-// upper fold, behind the label, as it did
+// where in the repeat the first end starts: in the lime, the colour of its fringe; and the label sits on lime, on the
+// upper fold, clear of the black and brick
 const PHASE = 0.2;
 
 const W = 2.4; // the strip's width
@@ -412,9 +414,10 @@ const build = () => {
   const colSin = Array.from({ length: COLS }, (_, c) => [Math.sin(c * 0.05), Math.cos(c * 0.05)]);
   for (let r = 0; r < ROWS; r++) {
     const q = (PHASE + ((r + 0.5) / ROWS) * L) / REPEAT;
-    const twelfth = Math.floor(q * 12);
-    const nudge = (rnd(twelfth * 3.7) - 0.5) * 0.12;
-    const band = BAND[(((Math.floor((q + nudge / 12) * 12) % 12) + 12) % 12)];
+    const NB = BAND.length;
+    const slot = Math.floor(q * NB);
+    const nudge = (rnd(slot * 3.7) - 0.5) * 0.5;
+    const band = BAND[((Math.floor(q * NB + nudge) % NB) + NB) % NB];
     bands.push(band);
     const rs = Math.sin(r * 0.31);
     const rc = Math.cos(r * 0.31);
@@ -451,11 +454,9 @@ const build = () => {
     return new THREE.Vector3(...[0, 1, 2].map((k) => p[i * 6 + k] * (1 - w) + q[i * 6 + k] * w));
   };
 
-  // the fringe: tufts of the end's own yarn (now and then of the next stripe's), knotted into the first end at even
-  // steps and bound with a turn of yarn, falling over it to the table and lying there side by side, a little askew,
-  // as they fell. One has been pushed aside
+  // the fringe: tufts of the end's own yarn, knotted into the first end at even steps and bound with a turn of yarn,
+  // falling over it to the table and lying there side by side, a little askew, as they fell. One has been pushed aside
   const endBand = bands[0];
-  const nextBand = bands.find((b) => b !== endBand) ?? endBand;
   const parts = [];
   const paint = (g, c) => {
     const n = g.attributes.position.count;
@@ -476,7 +477,7 @@ const build = () => {
     const len = 0.34 + r(6) * 0.14;
     const bend = (r(7) - 0.5) * 0.5;
     const twisted = r(8) < 0.3;
-    const tones = fibres[r(9) < 0.15 ? nextBand : endBand];
+    const tones = fibres[endBand];
     const ground = 0.04;
     // the clump's middle line: out of the knit, down over the end, then along the table, bending as it lies
     const way = [root.clone().addScaledVector(out, -0.03), root.clone().addScaledVector(flat, 0.05).add(new THREE.Vector3(0, -0.012, 0))];
