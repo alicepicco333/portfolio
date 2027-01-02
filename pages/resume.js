@@ -29,7 +29,7 @@ const Entries = ({ items }) => (
         <span className="flex flex-col gap-1">
           <span className="text-[18px] font-semibold leading-snug">
             {e.link ? (
-              <Link href={e.link} className="underline underline-offset-4">
+              <Link href={e.link} className="-my-[10px] inline-block py-[10px] underline decoration-olive decoration-2 underline-offset-4 hover:text-olive">
                 {e.name}
               </Link>
             ) : (
