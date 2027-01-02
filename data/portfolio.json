@@ -974,7 +974,7 @@
       "title": "else_if and 5PIC3, live visuals",
       "description": "Audio-reactive visuals written live in Hydra Video Synth and projected together with their code, performed solo as else_if and in 5PIC3, a duo with the musician SPITS.",
       "line": "Audio-reactive Hydra visuals coded live, solo as else_if and in the duo 5PIC3",
-      "introText": "else_if and 5PIC3 are two live-visual projects. In both, I write audio-reactive visuals in Hydra Video Synth during the set and project them together with their code. else_if is solo, with regular sets at venues including OT301, OCCII and EKKO. 5PIC3 is a duo with the musician SPITS and played at Kriterion and at Fulfillment Music Center. The photos and the recording on this page are from the 5PIC3 set at Fulfillment Music Center in January 2026.",
+      "introText": "else_if and 5PIC3 are two live-visual projects. In both, I write audio-reactive visuals in Hydra Video Synth during the set and project them together with their code. else_if is solo, with sets at venues including OCCII and EKKO. 5PIC3 is a duo with the musician SPITS and played at Kriterion and at Fulfillment Music Center. The photos and the recording on this page are from the 5PIC3 set at Fulfillment Music Center in December 2025.",
       "gridImages": [
         {
           "src": "/images/projects/14-g1.jpg",
@@ -1004,10 +1004,10 @@
         "Hydra",
         "Performance"
       ],
-      "highlightCaption": "5PIC3 at Fulfillment Music Center, January 2026. Blue and lilac shapes fill the wall, with the code at the top left and the performers at the table below.",
-      "date": "2026-01-30",
+      "highlightCaption": "5PIC3 at Fulfillment Music Center, December 2025. Blue and lilac shapes fill the wall, with the code at the top left and the performers at the table below.",
+      "date": "2025-12-01",
       "dateLabel": "2024 - present",
-      "context": "Solo sets as else_if at OT301, OCCII and EKKO. 5PIC3 at Kriterion and Fulfillment Music Center",
+      "context": "Solo sets as else_if at OCCII and EKKO. 5PIC3 at Kriterion and Fulfillment Music Center",
       "teamLabel": "Solo and duo",
       "collaborators": [
         "SPITS (music, 5PIC3)"
@@ -1029,7 +1029,7 @@
       "embed": "https://odysee.com/$/embed/@alicepicco:0/5pic3_livingFull:d",
       "embedAspect": "4 / 3",
       "embedTitle": "full set",
-      "embedCaption": "The full 5PIC3 set with the musician SPITS, recorded at Fulfillment Music Center in January 2026 (Odysee).",
+      "embedCaption": "The full 5PIC3 set with the musician SPITS, recorded at Fulfillment Music Center in December 2025 (Odysee).",
       "decisions": [
         {
           "choice": "Project the code together with the visuals.",
@@ -4125,8 +4125,7 @@
       { "id": "p5", "date": "Nov 2025", "name": "5PIC3 live set", "detail": "Duo with the musician SPITS", "where": "Kriterion, Amsterdam" },
       { "id": "p6", "date": "Sep 2025", "name": "Set with Supermarkt", "detail": "Live visuals as else_if", "where": "OCCII, Amsterdam" },
       { "id": "p7", "date": "Jul 2024", "name": "Glitching Materiality", "detail": "Live-coded audiovisual set with Karolis Lasys for the research stream THE VOID", "where": "Institute of Network Cultures, Amsterdam" },
-      { "id": "p8", "date": "Apr 2024", "name": "Expanded Publishing Fest 2", "detail": "Live visuals", "where": "Institute of Network Cultures, Amsterdam" },
-      { "id": "p9", "date": "2024 - Present", "name": "Regular sets as else_if", "detail": "", "where": "OT301, Amsterdam" }
+      { "id": "p8", "date": "Apr 2024", "name": "Expanded Publishing Fest 2", "detail": "Live visuals", "where": "Institute of Network Cultures, Amsterdam" }
     ],
     "workshops": [
       { "id": "w1", "date": "Jul 2024", "name": "Collaboratory Creative Coding Jam", "detail": "A Hydra workshop and group jam in the HDSC2024 open programme of Hackers & Designers. Proposed and led.", "where": "Het Wilde Weg, Amsterdam", "link": "/projects/10/" },
