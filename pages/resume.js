@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Seo from "../components/Seo";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -17,6 +18,30 @@ const Section = ({ label, children }) => (
     </h2>
     <div className="laptop:col-span-3">{children}</div>
   </section>
+);
+
+// performances and workshops: date, what it was (linked when it has a project page), where
+const Entries = ({ items }) => (
+  <ol>
+    {items.map((e) => (
+      <li key={e.id} className="grid break-inside-avoid gap-1 py-4 print:py-2 tablet:grid-cols-[200px_1fr_220px] tablet:gap-4">
+        <span className="fu-meta text-fieldgrey">{e.date}</span>
+        <span className="flex flex-col gap-1">
+          <span className="text-[18px] font-semibold leading-snug">
+            {e.link ? (
+              <Link href={e.link} className="underline underline-offset-4">
+                {e.name}
+              </Link>
+            ) : (
+              e.name
+            )}
+          </span>
+          {e.detail && <span className="text-[16px] leading-snug text-graphite">{e.detail}</span>}
+        </span>
+        <span className="fu-meta text-graphite tablet:text-right">{e.where}</span>
+      </li>
+    ))}
+  </ol>
 );
 
 const Resume = () => {
@@ -102,6 +127,19 @@ const Resume = () => {
             ))}
           </ol>
         </Section>
+
+        {resume.performances?.length > 0 && (
+          <Section label="Selected performances">
+            {resume.performancesNote && <p className="max-w-[720px] pb-2 text-[16px] leading-snug text-graphite">{resume.performancesNote}</p>}
+            <Entries items={resume.performances} />
+          </Section>
+        )}
+
+        {resume.workshops?.length > 0 && (
+          <Section label="Selected workshops">
+            <Entries items={resume.workshops} />
+          </Section>
+        )}
 
         {resume.certifications?.length > 0 && (
           <Section label="Certifications">
