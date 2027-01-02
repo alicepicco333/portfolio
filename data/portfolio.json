@@ -367,8 +367,8 @@
         "Performance"
       ],
       "highlightCaption": "Still from the recording: archive photographs of early computers under live-coded text, around the word 'Material'.",
-      "date": "2024-07-01",
-      "dateLabel": "Jul 2024",
+      "date": "2024-04-01",
+      "dateLabel": "Apr 2024",
       "context": "Expanded Publishing Fest 2: Space-in / Space-out, Institute of Network Cultures, Amsterdam",
       "collaborators": [
         "Karolis Lasys"
@@ -4124,12 +4124,10 @@
       { "id": "p3", "date": "Dec 2025", "name": "5PIC3 live set", "detail": "Duo with the musician SPITS", "where": "Fulfillment Music Center", "link": "/projects/14/" },
       { "id": "p5", "date": "Nov 2025", "name": "5PIC3 live set", "detail": "Duo with the musician SPITS", "where": "Kriterion, Amsterdam" },
       { "id": "p6", "date": "Sep 2025", "name": "Set with Supermarkt", "detail": "Live visuals as else_if", "where": "OCCII, Amsterdam" },
-      { "id": "p7", "date": "Jul 2024", "name": "Glitching Materiality", "detail": "Live-coded audiovisual set with Karolis Lasys for the research stream THE VOID", "where": "Institute of Network Cultures, Amsterdam" },
-      { "id": "p8", "date": "Apr 2024", "name": "Expanded Publishing Fest 2", "detail": "Live visuals", "where": "Institute of Network Cultures, Amsterdam" }
+      { "id": "p7", "date": "Apr 2024", "name": "Glitching Materiality", "detail": "Live-coded audiovisual set with Karolis Lasys for the research stream THE VOID, at Expanded Publishing Fest 2", "where": "Institute of Network Cultures, Amsterdam", "link": "/projects/5/" }
     ],
     "workshops": [
-      { "id": "w1", "date": "Jul 2024", "name": "Collaboratory Creative Coding Jam", "detail": "Hydra workshop and group jam in the HDSC2024 open programme of Hackers & Designers, proposed and led", "where": "Het Wilde Weg, Amsterdam", "link": "/projects/10/" },
-      { "id": "w2", "date": "Jun 2024", "name": "Live-coding workshop", "detail": "Workshop host", "where": "/etc Eclectic Tech Carnival" }
+      { "id": "w1", "date": "Jul 2024", "name": "Collaboratory Creative Coding Jam", "detail": "Hydra workshop and group jam in the HDSC2024 open programme of Hackers & Designers, proposed and led", "where": "Het Wilde Weg, Amsterdam", "link": "/projects/10/" }
     ],
     "certifications": [
       {
