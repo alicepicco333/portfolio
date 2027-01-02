@@ -134,9 +134,8 @@
 .sc-turn button:active, .ob-switch button:active, .sc-reset:active { transform: translateY(2px); }
 .sc-turn, .sc-reset, .ob-switch button:not([aria-pressed="true"]) { color: rgb(var(--ink)); }
 
-/* "in progress" runs on after the name, on its last line, in every label: the plate's two-line name has no room for a third */
-.sc-labels em { display: inline; white-space: nowrap; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
-.sc-labels em::before { content: " "; font-family: "Inter Tight", sans-serif; }
+/* "in progress" stands on its own line under the name, in every label, so it never reads as part of a title */
+.sc-labels em { display: block; font: 13px "JetBrains Mono", monospace; letter-spacing: 0; }
 .sc-labels li { width: max-content; max-width: 230px; white-space: normal; text-align: center; line-height: 1.2; }
 
 /* ——— brutalist pass: one size of small text, very large type, no boxes ——— */
@@ -283,7 +282,5 @@ html[data-view="list"] .ob-page .sc-wait { visibility: hidden; }
 /* a label that has to make room goes on two lines before it moves (Scene3D Labels) */
 .sc-labels li.is-wrap .sc-w { display: block; }
 /* a label beside its thing (the poster over the name) lines up with the thing's edge, on two lines */
-.sc-labels li[data-side="left"], .sc-labels li[data-side="left"] a { text-align: right; }
-.sc-labels li[data-side="right"], .sc-labels li[data-side="right"] a { text-align: left; }
-.sc-labels li[data-side] .sc-w { display: block; }
+.sc-labels li[data-side]:not([data-wrap]) .sc-w { display: block; }
 .ob-live .sc-labels li { transition: opacity 200ms; }

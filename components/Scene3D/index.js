@@ -92,38 +92,43 @@ const Wall = ({ live, hot, api }) => {
   );
 };
 
-// One scale for the whole table, 1 unit = 10 cm, about true for what fits in two hands: the rover (22 cm here) and the
-// folded scarf (15 x 19 cm). It bends two ways. What you read and press is bigger: the phones (15 cm, 2.3 high) by half
-// again, so their screens stay legible; the switch plate only a little, as it hangs over a letter of the name and may
-// hide no more than the top of it. What is bigger than that shrinks the more the bigger it is: the bronze plaque
-// (45 cm) to about 0.4, the poster (an A2 print) to about 0.3, the projection screen (a real one is about 2 m wide,
-// here 18 cm) to about 0.1. At true size each would hide the name and the things behind it, so these are not to be
-// scaled back up to a common ratio. s brings each thing to that.
+// the phones a tenth over the size they are built at (PHONE_S), all three the same
+const HANDS = PHONE_S * 1.1;
+// One scale for the whole table, 1 unit = 10 cm, about true for what fits in two hands: the rover (23 cm here) and the
+// folded scarf (16 x 20 cm). It bends two ways. What you read and press is bigger: the phones (15 cm, here about 25) by
+// two thirds again, so their screens stay legible and they stay the largest handheld things for their size; the switch
+// plate only a little, as it hangs over a letter of the name. What is bigger than that shrinks the more the bigger it
+// is: the bronze plaque (45 cm) to about 0.4, the poster (an A2 print) to about 0.35, the projection screen (a real one
+// is about 2 m wide, here 23 cm) to about 0.12. The screen is a big thing shown small, so it has the most room to grow
+// and is the one grown most, with its code still readable. At true size each would hide the name and the things behind
+// it, so these are not to be scaled back up to a common ratio. s brings each thing to that.
 // The table mirrors around the page's centre line: the two standing phones side by side on it, Voertaal lying in front.
 // Each side has one thing on the wall, one tall and one low, at the height and depth of its pair across the line: the
-// plate and the poster high on the wall (y lifts the plate to the poster's height), the plate over the "c" of alice as
-// the poster is over the "co" of picco: it hides the top of the c only, clear of the l and of the dot of the i, and its
-// name runs to its right on two lines, above the letters and short of the dot of the other i. The screen and the bronze
-// at the back, the rover and the scarf in front. The screen, the strongest colour, stands on the left, across from the
-// bronze and the poster; Unobravo's dark red stands right of the middle, so each quarter of the picture carries about
-// as much as the one across from it. Within a pair the sizes lean towards each other (the screen a little under its
-// scale and the bronze a little over it, the rover a little over and the scarf a little under), so the two of a pair
-// stand about as high and as wide as each other. Angles, not places, keep it from looking like a shelf: the two phones
-// lean the same way, as if one hand put them down, the rover's nose points at them, the bronze faces the room.
+// plate and the poster high on the wall (y lifts each to the same height), the plate over the "c" of alice as the
+// poster is over the "co" of picco, each with its name beside it, centred on its face and raised only off the letters;
+// the screen and the bronze at the back; the rover and the scarf in front. The group keeps inside the name with even
+// gaps: in the back row the screen and the bronze stand about twice as far from the phones as the phones from each
+// other, in the front row the rover and the scarf about as far from Voertaal on either side. Depth is not squeezed, as
+// the names stand between the rows. The screen, the strongest colour, stands on the left, across from the bronze and
+// the poster; the phones stand a little right of the middle, so each quarter of the picture carries about as much as
+// the one across from it. Within a pair the sizes lean towards each other (the bronze over its scale to answer the
+// grown screen, the rover a little over and the scarf a little under), so the two of a pair stand about as high and as
+// wide as each other. Angles, not places, keep it from looking like a shelf: the two phones lean the same way, as if
+// one hand put them down, the rover's nose points at them, the bronze faces the room.
 // The line shown with the name is the project's own (portfolio.json, "line"); live coding opens a page of its own, so it
 // carries its line here
 const EVERY = [
-  { id: "14", p: [-3.5, -2.65], r: 0.2, s: 0.55, foot: [0.45, 0.3], wrap: true, B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
-  { id: "22", p: [-2.9, -3.5], r: 0, s: 0.55, foot: [0.77, 0], y: 2.1, up: 3.8, fixed: true, side: "right", B: Switch },
-  { id: "11", p: [3.0, 1.15], r: -0.2, s: 0.62, foot: [-0.4, 1.2], B: Knit },
-  { id: "23", p: [0, 1.68], r: 0.2, s: PHONE_S, foot: [-0.55, 1.28], B: VoertaalPhone },
-  { id: "17", p: [-0.875, -1.62], r: 0.14, s: PHONE_S, foot: [0.02, 0.25], B: HaltePhone },
-  { id: "20", p: [0.875, -1.62], r: 0.02, s: PHONE_S, foot: [0.2, 0.25], wrap: true, B: UnobravoPhone },
-  { id: "0", p: [3.5, -2.65], r: 0, s: 0.82, foot: [0, 0.8], up: 0.07, B: Bronze },
+  { id: "14", p: [-3.55, -2.7], r: 0.2, s: 0.72, foot: [0.415, 0.28], wrap: true, B: Wall, name: "Live coding", to: "/live-coding", line: "Hydra performances, a workshop and an offline tool for writing visuals live" },
+  { id: "22", p: [-2.9, -3.5], r: 0, s: 0.58, foot: [0.77, 0], y: 1.99, up: 3.15, low: 3.06, fixed: true, side: "right", br: "in Shared Spaces", B: Switch },
+  { id: "11", p: [3.1, 1.15], r: -0.2, s: 0.66, foot: [-0.36, 1.3], B: Knit },
+  { id: "23", p: [0.3, 1.75], r: 0.2, s: HANDS, foot: [-0.55, 1.28], B: VoertaalPhone },
+  { id: "17", p: [-0.675, -2.1], r: 0.14, s: HANDS, foot: [0.35, 0.25], B: HaltePhone },
+  { id: "20", p: [1.075, -2.1], r: 0.02, s: HANDS, foot: [0.2, 0.25], wrap: true, B: UnobravoPhone },
+  { id: "0", p: [3.25, -2.45], r: 0, s: 0.86, foot: [0, 0.61], up: 0.07, B: Bronze },
   // the poster is taped over the end of the name, high on the wall; under it are the letters, so its name stands to its
   // left (side), level with its top and below the tape, clear of the letters and the dot of the i
-  { id: "12", p: [4.74, -3.47], r: 0, s: 1, foot: [-1.3, 0.03], up: 3.74, fixed: true, side: "left", B: MemePrint },
-  { id: "18", p: [-3.1, 1.5], r: -0.35, s: 0.65, foot: [0, 1.0], B: Car },
+  { id: "12", p: [4.62, -3.47], r: 0, s: 1.15, foot: [-1.29, 0.03], y: -0.56, up: 3.07, low: 3.06, stop: 1.63, fixed: true, side: "left", wrap: true, B: MemePrint },
+  { id: "18", p: [-2.85, 1.8], r: -0.35, s: 0.68, foot: [0, 0.85], B: Car },
 ];
 
 // ?only=18 draws one thing alone on nothing, to make the flat pictures for phones
@@ -285,7 +290,14 @@ const Thing = ({ t, live, hot, setHot, api }) => {
       // the box the thing fills, so another label pushed out of its place does not land on it (Labels projects it)
       if (!box.current && born.current >= 1) box.current = measure(o, tilt.current);
       // where the label wants to be; Labels below places them all together, so they do not cover each other
-      api.current.lpos[t.id] = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot, o, box: box.current };
+      const at = { x: lx, y: ((1 - v.y) / 2) * size.height, d: v.z, hot, o, box: box.current };
+      // a name on the wall beside its thing: low is the height of the letters' tops it must stay above, stop is where
+      // along the wall (the dot of an i) it must not reach
+      if (t.low != null) {
+        at.low = ((1 - v.set(o.position.x + fx, t.low, o.position.z + fz).project(camera).y) / 2) * size.height;
+        if (t.stop != null) at.stop = ((v.set(t.stop, t.low, o.position.z + fz).project(camera).x + 1) / 2) * size.width;
+      }
+      api.current.lpos[t.id] = at;
     }
   });
 
@@ -469,6 +481,9 @@ const Labels = ({ api, live }) => {
         const at = el.dataset.side === "left" ? p.x - w / 2 : el.dataset.side === "right" ? p.x + w / 2 : p.x;
         // kept whole on the screen (the open one is kept so where its thing is)
         const x = p.hot && !el.dataset.side ? at : Math.max(w / 2 + EDGE, Math.min(size.width - w / 2 - EDGE, at));
+        // a name on the wall is centred on its thing's face (up is the face's middle), raised only as far as it must be
+        // to stay off the letters of the name below it, and never under the header's text
+        if (p.low != null) return { two, w, h, x, lift: Math.max(53 - p.y, Math.min(-h / 2, p.low - 2 - p.y - h)) };
         return { two, w, h, x, lift: Math.min(0, floor - (p.y + h)) };
       };
       const one = shape(false);
@@ -482,7 +497,10 @@ const Labels = ({ api, live }) => {
         // a label does not flicker between two equally good places. Anywhere but its own place (on one line or on two, as
         // a box round a lying thing is far bigger than the thing), it must also keep off the nearer things.
         const ok = ([q, dy]) =>
-          p.y + dy + q.h <= floor && free(q.x, p.y + dy, q.w, q.h) && ((q === one && dy === one.lift) || (q === two && dy === two.lift) || clear(id, q.x, p.y + dy, q.w, q.h));
+          p.y + dy + q.h <= floor &&
+          free(q.x, p.y + dy, q.w, q.h) &&
+          (p.stop == null || q.x - q.w / 2 >= p.stop + 16) &&
+          ((q === one && dy === one.lift) || (q === two && dy === two.lift) || clear(id, q.x, p.y + dy, q.w, q.h));
         const home = [one, one.lift];
         const fit = ok(home)
           ? home
@@ -739,8 +757,9 @@ const THROUGH = { pointerEvents: "none", transition: "none" };
 const SHUT = { transition: "none" };
 
 const Title = ({ t, name }) => {
-  const cut = name.lastIndexOf(" ");
-  if (!(t.wrap || t.side === "left") || cut < 0) return name;
+  // br: the words the second line starts with, so a long name breaks between phrases; otherwise before the last word
+  const cut = t.br ? name.indexOf(t.br) - 1 : name.lastIndexOf(" ");
+  if (!(t.wrap || t.br) || cut < 0) return name;
   return (
     <>
       {name.slice(0, cut)} <span className="sc-w">{name.slice(cut + 1)}</span>
